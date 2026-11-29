@@ -73,37 +73,14 @@ img{display:block}
 /* фон: fixed, картинка отдельным слоем — её opacity ведёт скролл (1 → 0) */
 .bg-fix{position:fixed;top:0;left:0;right:0;height:900px;pointer-events:none;z-index:0}
 .bg-img{position:absolute;inset:0;will-change:opacity}
-/* Hero (Schedule 3.0, hero-section 11024:19272) = картинка + 3 градиента, как
-   в Figma. С 29.11.2026 градиенты не запечены в JPG, а наложены CSS-слоями
-   размером «ширина × 628» — фейды всегда считаются от высоты hero 628, на
-   любой ширине экрана (раньше на широком экране запечённый фейд тянулся
-   вместе с картинкой и уезжал за табы и карточки). Картинка — кроп исходника
-   ровно как CROP-заливка Figma, на любой ширине 1440×628 и прижата вправо:
-   игроки того же размера, что в макете, и фейд проходит по тому же месту
-   (по грудь), а не режет по шею. Шире 1440 слева — её же левый столбец,
-   растянутый по ширине (край ровный тёмно-фиолетовый, шва нет); градиенты
-   лежат поверх всей ширины. (Вариант «растёт по ширине» 29.11.2026 резал
-   игроков по шею на широких экранах.) Слои сверху вниз (как fills Figma снизу вверх):
-   1) левое затемнение #0E0F0F: .9 у левого края → .5 на 50% → 0 на 70%;
-   2) верх #080E12: .826 → 0 к 121px (19.27%);
-   3) низ #080E12: 0 на 60% → 1 на 94% и до низа.
-   Figma смешивает цвет к прозрачному чёрному без премультипликации —
-   промежуточные стопы 2–3 это повторяют (сверено попиксельно с экспортом
-   кадра: средняя разница 0.6/255). Фон, шторка и уголки шапки таблицы
-   используют одно правило; прозрачность картинки ведёт JS (1 → 0). */
+/* Картинка hero (Schedule 3.0, hero-section 11024:19272): фон с игроками
+   и все три градиента запечены в один JPG 1440×628 @2x. Ширина max(100vw,
+   1440px): на 1440 пиксель в пиксель, шире — тянется, уже — держит масштаб
+   и прижата вправо (игроки справа остаются в кадре). Фон, шторка и уголки
+   шапки таблицы считают размер одинаково; прозрачность ведёт JS (1 → 0). */
 .bg-img,.cover-img,.cbg-img{opacity:var(--img-o,1);
-  background-image:
-    linear-gradient(to right,rgba(14,15,15,.9) 0%,rgba(14,15,15,.5) 50%,rgba(14,15,15,0) 70%),
-    linear-gradient(to bottom,rgba(7,12,15,.826) 0%,rgba(6,11,14,.75) 1.77%,rgba(4,7,9,.5) 7.6%,
-      rgba(2,4,5,.25) 13.44%,rgba(0,0,0,0) 19.27%),
-    linear-gradient(to bottom,rgba(0,0,0,0) 60.03%,rgba(2,4,5,.25) 68.53%,rgba(4,7,9,.5) 77.02%,
-      rgba(6,11,14,.75) 85.51%,#080E12 94%),
-    url("assets/pl/hero-pl-raw.jpg"),url("assets/pl/hero-pl-raw-edge.png");
-  background-repeat:no-repeat;
-  background-position:left top,left top,left top,right top,left top;
-  background-size:100% 628px,100% 628px,100% 628px,1440px 628px,100% 628px}
-/* слой фона — ровно высота hero */
-.bg-img,.cover-img{bottom:auto;height:628px}
+  background-image:url("assets/pl/hero-pl.jpg");background-repeat:no-repeat;
+  background-position:right top;background-size:max(100vw,1440px) auto}
 .bg-grad{display:none}
 /* padding, а не margin-top у .stack: топбар fixed и hero absolute вне потока,
    margin первого потокового ребёнка схлопнулся бы через .frame-in и сдвинул кадр */
@@ -119,7 +96,7 @@ img{display:block}
   height:var(--cover-h,var(--head-top,140.33px));
   z-index:70;pointer-events:none;overflow:hidden;
   background:var(--semantic-base-surface-full-color-default)}
-.cover-img,.cover-grad{position:absolute;top:0;left:0;right:0;height:628px}
+.cover-img,.cover-grad{position:absolute;top:0;left:0;right:0;height:900px}
 .cover-img{will-change:opacity}
 .cover-grad{display:none}
 
