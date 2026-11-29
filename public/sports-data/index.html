@@ -74,13 +74,18 @@ img{display:block}
 .bg-fix{position:fixed;top:0;left:0;right:0;height:900px;pointer-events:none;z-index:0}
 .bg-img{position:absolute;inset:0;will-change:opacity}
 /* Картинка hero (Schedule 3.0, hero-section 11024:19272): фон с игроками
-   и все три градиента запечены в один JPG 1440×628 @2x. Ширина max(100vw,
-   1440px): на 1440 пиксель в пиксель, шире — тянется, уже — держит масштаб
-   и прижата вправо (игроки справа остаются в кадре). Фон, шторка и уголки
-   шапки таблицы считают размер одинаково; прозрачность ведёт JS (1 → 0). */
+   и все три градиента запечены в один JPG 1440×628 @2x. На любой ширине
+   картинка ровно 1440×628, как в Figma, прижата вправо (игроки справа
+   в кадре); ниже 628 — чистый фон страницы #080E12. Шире 1440 слева
+   продлевается её же левым столбцом (он однородный, ~#0E0E10, внизу уходит
+   в #080E12), поэтому шва нет. До 29.11.2026 шире 1440 картинка тянулась
+   по ширине и на 2560 вырастала до 1116 в высоту — игроки просвечивали за
+   хедером тура и карточками. Фон, шторка и уголки шапки таблицы считают
+   размер одинаково; прозрачность ведёт JS (1 → 0). */
 .bg-img,.cover-img,.cbg-img{opacity:var(--img-o,1);
-  background-image:url("assets/pl/hero-pl.jpg");background-repeat:no-repeat;
-  background-position:right top;background-size:max(100vw,1440px) auto}
+  background-image:url("assets/pl/hero-pl.jpg"),url("assets/pl/hero-pl-edge.png");
+  background-repeat:no-repeat,no-repeat;
+  background-position:right top,left top;background-size:1440px 628px,100% 628px}
 .bg-grad{display:none}
 /* padding, а не margin-top у .stack: топбар fixed и hero absolute вне потока,
    margin первого потокового ребёнка схлопнулся бы через .frame-in и сдвинул кадр */
@@ -831,14 +836,14 @@ img{display:block}
       <!-- Navigation: sticky-полоса -->
       <div class="navstrip" id="navstrip">
         <div class="tabs">
-          <!-- Tabs / Rounded-corners 11024:19296; кликабельны Schedule и Table (третий) -->
+          <!-- Tabs / Rounded-corners 11024:19296: порядок как в Figma (Table последним, 29.11.2026); кликабельны Schedule и Table -->
           <div class="tag"><div class="tag-ic"><img src="assets/pl/tab-home.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Home</span></div>
           <div class="tag tag-active tag-sw" id="tabSchedule" role="button" tabindex="0"><div class="tag-ic">
             <img src="assets/pl/tab-schedule.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Schedule</span></div>
-          <div class="tag tag-sw" id="tabStandings" role="button" tabindex="0"><div class="tag-ic">
-            <img src="assets/pl/tab-table.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Table</span></div>
           <div class="tag"><div class="tag-ic"><img src="assets/pl/tab-originals.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Originals</span></div>
           <div class="tag"><div class="tag-ic"><img src="assets/pl/tab-games.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Games</span></div>
+          <div class="tag tag-sw" id="tabStandings" role="button" tabindex="0"><div class="tag-ic">
+            <img src="assets/pl/tab-table.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Table</span></div>
         </div>
       </div>
 
