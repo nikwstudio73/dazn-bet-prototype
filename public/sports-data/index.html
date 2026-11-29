@@ -621,34 +621,31 @@ img{display:block}
 /* ---------------- Schedule (Schedule 3.0, экран 11024:19307) ----------------
    Карточка тянется на любую ширину: колонки статуса 140, команды делят
    остаток поровну, центр счёта min 152 — общая ось для всех стейтов. */
-.sc-outer{display:flex;flex-direction:column;gap:var(--spacer-xl);
-  padding:0 var(--gutter);margin-top:var(--spacer-xs)}
-/* селектор месяцев: календарь 56 + табы 100×64, стрелки поверх третьего
-   таба (x 262 от начала табов, как в макете); весь блок — opacity 0.3 */
-.sc-months{display:flex;align-items:center;gap:var(--spacer-md);height:64px;opacity:.3}
-.sc-cal{width:56px;height:56px;flex:0 0 56px;display:flex;align-items:center;justify-content:center;
-  border:0;border-radius:8px;background:rgba(249,250,250,.04);cursor:pointer}
-.sc-cal img{width:32px;height:32px}
-.sc-mnav{position:relative;display:flex;height:64px}
-.sc-month{width:100px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:8px 12px;border:0;border-bottom:2px solid transparent;border-radius:8px;background:none;cursor:pointer;
-  font-family:inherit;color:var(--semantic-base-text-default)}
-.sc-month b{font-weight:var(--weight-bold);font-size:16px;line-height:21px}
-.sc-month span{font-weight:400;font-size:14px;line-height:21px;color:#C5C7CA}
-.sc-month.on{border-bottom-color:#F7FF1A;border-radius:0}
-.sc-month.on b,.sc-month.on span{color:#F7FF1A}
-.sc-mctl{position:absolute;left:262px;top:0;width:115px;height:64px;display:flex;align-items:center;
-  justify-content:flex-end;gap:var(--spacer-xs);padding:16px 0 16px 64px;
-  background:linear-gradient(to left,#080E12 0%,rgba(8,14,18,.95) 61%,rgba(8,14,18,0) 100%)}
+/* хедер тура вплотную к полосе табов, как в макете: гасим gap 24 общего .stack */
+.sc-outer{display:flex;flex-direction:column;gap:var(--spacer-xl);padding:0 var(--gutter);
+  margin-top:calc(-1 * var(--spacer-lg))}
+/* хедер тура 11055:14551: 94 (p12 0), группа 307 строго по центру страницы,
+   сезон — справа по краю гаттера */
+.sc-week{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 0}
+.sc-wnav{grid-column:2;display:flex;align-items:center;gap:48px}
+.sc-wtab{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:70px;padding:0 12px;white-space:nowrap}
+.sc-wtab b{font-weight:var(--weight-bold);font-size:20px;line-height:1.38;color:var(--semantic-base-text-default)}
+.sc-wtab span{font-weight:400;font-size:14px;line-height:1.5;color:#C5C7CA}
 .sc-arrow{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;
-  border:1px solid #3D4549;border-radius:50%;background:rgba(8,14,18,.64);cursor:pointer}
+  border:1px solid rgba(249,250,250,.1);border-radius:50%;background:rgba(8,14,18,.64);cursor:pointer}
 .sc-arrow img{width:16px;height:16px}
-.sc-arrow.off{opacity:.32}
+.sc-season{grid-column:3;justify-self:end;display:flex;align-items:center;gap:6px;
+  padding:10px 12px 10px 16px;border:1px solid rgba(249,250,250,.2);border-radius:9999px;
+  background:none;cursor:pointer;font-family:inherit;font-weight:var(--weight-bold);font-size:14px;
+  line-height:1.5;color:var(--semantic-base-text-default);white-space:nowrap}
+.sc-season svg{display:block;flex:0 0 20px}
 .sc-outer[hidden]{display:none}
 /* день: 4% белого, r18, p24, g24 */
 .sc-day{display:flex;flex-direction:column;gap:var(--spacer-lg);padding:var(--spacer-lg);
   border-radius:18px;background:rgba(249,250,250,.04)}
-.sc-dayh{text-align:center;font-weight:var(--weight-bold);font-size:24px;line-height:1.32;
+/* заголовок дня — heading/h6 (18 Bold), с 29.11.2026; было 24 */
+.sc-dayh{text-align:center;font-weight:var(--weight-bold);font-size:18px;line-height:1.38;
   color:var(--semantic-base-text-default)}
 .sc-dayh span{color:var(--semantic-base-text-subtle)}
 .sc-tiles{display:flex;flex-direction:column;gap:var(--spacer-md)}
@@ -2004,15 +2001,14 @@ img{display:block}
 
       <!-- вью Schedule 1:1 по экрану 11024:19307 (Schedule 3.0) -->
       <div class="sc-outer" id="viewSchedule">
-        <!-- .months 11024:19864 (в макете весь блок на opacity 0.3) -->
-        <div class="sc-months">
-          <button class="sc-cal" aria-label="Calendar"><img src="assets/pl/ic-calendar.png" alt="" width="32" height="32"></button>
-          <div class="sc-mnav"><button class="sc-month"><b>Oct</b><span>2026</span></button><button class="sc-month on"><b>Nov</b><span>2026</span></button><button class="sc-month"><b>Dec</b><span>2026</span></button>
-            <div class="sc-mctl">
-              <button class="sc-arrow off" aria-label="Previous"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
-              <button class="sc-arrow" aria-label="Next"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
-            </div>
+        <!-- хедер тура 11055:14551: навигация по турам по центру, сезон справа -->
+        <div class="sc-week">
+          <div class="sc-wnav">
+            <button class="sc-arrow" aria-label="Previous matchweek"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
+            <div class="sc-wtab"><b>Matchweek 12</b><span>Nov 27 - Nov 29</span></div>
+            <button class="sc-arrow" aria-label="Next matchweek"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
           </div>
+          <button class="sc-season" type="button"><span>Season 2026/27</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <section class="sc-day">
           <h2 class="sc-dayh"><b>Friday,</b> <span>Nov 27</span></h2>
@@ -2170,13 +2166,6 @@ img{display:block}
   }
   tabS.addEventListener('click', function(){ setView('standings'); });
   tabC.addEventListener('click', function(){ setView('schedule'); });
-  // месяцы расписания: визуальное переключение активного
-  document.querySelectorAll('.sc-month').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('.sc-month').forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-    });
-  });
 
   function onScroll(){
     var y = window.scrollY;
