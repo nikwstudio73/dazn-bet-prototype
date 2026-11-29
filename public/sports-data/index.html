@@ -660,11 +660,13 @@ img{display:block}
    снизу разделитель 1px border/full-color/subtle #242D33 — шапка стоит на
    линии и читается как заголовок списка. Навигация по центру (gap 32), сезон
    справа. До первого дня 24 (между днями 32). При скролле прилипает под
-   табами на подложке цвета страницы — дни уходят под неё. */
+   табами; подложка цвета страницы появляется только в припине (.is-stuck),
+   иначе полоса резала картинку hero, пока та ещё не погасла. */
 .sc-week{position:sticky;top:var(--strip-bottom,140px);z-index:40;
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 24px;
-  border-bottom:1px solid #242D33;background:var(--semantic-base-surface-full-color-default);
+  border-bottom:1px solid #242D33;background:transparent;
   margin-bottom:calc(var(--spacer-lg) - var(--spacer-xl))}
+.sc-week.is-stuck{background:var(--semantic-base-surface-full-color-default)}
 .sc-wnav{grid-column:2;display:flex;align-items:center;gap:32px}
 .sc-wtab{display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:0 12px;white-space:nowrap}
@@ -2178,6 +2180,7 @@ img{display:block}
   var table   = document.getElementById('table');
   var hud     = document.getElementById('hud');
   var TOPBAR  = 64;
+  var week    = document.querySelector('.sc-week');
 
   function layout(){
     // sticky-top шапки таблицы (и высота шторки) = топбар + высота полосы
@@ -2227,6 +2230,9 @@ img{display:block}
     var pi = Math.min(1, y / (D * 0.5));
     document.documentElement.style.setProperty('--img-o', (1 - pi).toFixed(3));
     hero.style.opacity  = Math.max(0, 1 - y / (D * 0.62)).toFixed(3);
+    // подложка хедера тура — только когда он прилип под табами
+    if (week) week.classList.toggle('is-stuck',
+      week.getBoundingClientRect().top <= TOPBAR + strip.offsetHeight + 0.5);
     hud.textContent = window.innerWidth + '\u00d7' + window.innerHeight
       + ' \u00b7 table ' + Math.round(table.getBoundingClientRect().width)
       + ' \u00b7 y ' + Math.round(y)
