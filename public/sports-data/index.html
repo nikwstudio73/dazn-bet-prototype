@@ -41,6 +41,10 @@
   --font-primary-font:"DAZN Oscine"; --weight-bold:700;
   --topbar-h:64px;
   --head-top:140.33px; /* пересчитывается в JS: 64 + высота полосы табов */
+  /* высота hero: 628 на 1440×900 (как в Figma); на больших экранах hero
+     масштабируется целиком — по меньшему из ширины и высоты экрана
+     (628/1440 = 43.611vw, 628/900 = 69.778vh), меньше 628 не бывает */
+  --hero-h:max(628px,min(43.611vw,69.778vh));
   /* Капа страницы НЕТ намеренно: меняется только таб на живой странице
      DAZN, а её сетка full-bleed — контент от гуттера до гуттера, таблица
      прижата к левому гуттеру (замерено на проде 06.08.2026: tableContainer
@@ -71,19 +75,20 @@ img{display:block}
   background-color:var(--semantic-base-surface-full-color-default);
 }
 /* фон: fixed, картинка отдельным слоем — её opacity ведёт скролл (1 → 0) */
-.bg-fix{position:fixed;top:0;left:0;right:0;height:900px;pointer-events:none;z-index:0}
+.bg-fix{position:fixed;top:0;left:0;right:0;height:var(--hero-h);pointer-events:none;z-index:0}
 .bg-img{position:absolute;inset:0;will-change:opacity}
 /* Hero (Schedule 3.0, hero-section 11024:19272) = картинка + 3 градиента, как
    в Figma. С 29.11.2026 градиенты не запечены в JPG, а наложены CSS-слоями
    размером «ширина × 628» — фейды всегда считаются от высоты hero 628, на
    любой ширине экрана (раньше на широком экране запечённый фейд тянулся
    вместе с картинкой и уезжал за табы и карточки). Картинка — кроп исходника
-   ровно как CROP-заливка Figma, на любой ширине 1440×628 и прижата вправо:
-   игроки того же размера, что в макете, и фейд проходит по тому же месту
-   (по грудь), а не режет по шею. Шире 1440 слева — её же левый столбец,
-   растянутый по ширине (край ровный тёмно-фиолетовый, шва нет); градиенты
-   лежат поверх всей ширины. (Вариант «растёт по ширине» 29.11.2026 резал
-   игроков по шею на широких экранах.) Слои сверху вниз (как fills Figma снизу вверх):
+   ровно как CROP-заливка Figma, прижата вправо. Hero масштабируется целиком
+   (картинка, градиенты и высота — всё от --hero-h): на 1440×900 это 1440×628
+   как в макете, на больших экранах растёт по меньшему из ширины и высоты,
+   поэтому фейд всегда проходит по груди игроков, а табы, хедер тура и дни
+   сдвигаются вниз вместе с низом hero. Шире картинки слева — её же левый
+   столбец, растянутый по ширине (край ровный, шва нет); градиенты лежат
+   поверх всей ширины. Слои сверху вниз (как fills Figma снизу вверх):
    1) левое затемнение #0E0F0F: .9 у левого края → .5 на 50% → 0 на 70%;
    2) верх #080E12: .826 → 0 к 121px (19.27%);
    3) низ #080E12: 0 на 60% → 1 на 94% и до низа.
@@ -101,13 +106,14 @@ img{display:block}
     url("assets/pl/hero-pl-raw.jpg"),url("assets/pl/hero-pl-raw-edge.png");
   background-repeat:no-repeat;
   background-position:left top,left top,left top,right top,left top;
-  background-size:100% 628px,100% 628px,100% 628px,1440px 628px,100% 628px}
+  background-size:100% var(--hero-h),100% var(--hero-h),100% var(--hero-h),auto var(--hero-h),100% var(--hero-h)}
 /* слой фона — ровно высота hero */
-.bg-img,.cover-img{bottom:auto;height:628px}
+.bg-img,.cover-img{bottom:auto;height:var(--hero-h)}
 .bg-grad{display:none}
 /* padding, а не margin-top у .stack: топбар fixed и hero absolute вне потока,
    margin первого потокового ребёнка схлопнулся бы через .frame-in и сдвинул кадр */
-.frame-in{position:relative;z-index:1;padding-top:548px}
+/* табы — низ hero: 628 − 80 = 548 на 1440×900 */
+.frame-in{position:relative;z-index:1;padding-top:calc(var(--hero-h) - 80px)}
 
 /* «Шторка» над линией шапки таблицы: фиксированная плашка 0..head-top,
    которая рисует ровно те же пиксели, что и фон страницы (та же картинка
@@ -119,7 +125,7 @@ img{display:block}
   height:var(--cover-h,var(--head-top,140.33px));
   z-index:70;pointer-events:none;overflow:hidden;
   background:var(--semantic-base-surface-full-color-default)}
-.cover-img,.cover-grad{position:absolute;top:0;left:0;right:0;height:628px}
+.cover-img,.cover-grad{position:absolute;top:0;left:0;right:0;height:var(--hero-h)}
 .cover-img{will-change:opacity}
 .cover-grad{display:none}
 
@@ -151,8 +157,10 @@ img{display:block}
 .tb-avatar{width:36px;height:36px}
 
 /* ---------------- hero-текст (.hero-content 11024:19274) ---------------- */
-/* топбар вне потока, поэтому top — от верха страницы: 48 + 196 = 244 */
-.wrap{position:absolute;left:var(--gutter);top:244px;width:439px;
+/* топбар вне потока, поэтому top — от верха страницы: 48 + 196 = 244;
+   привязан к низу hero (628 − 244 = 384), чтобы при масштабе текст держал
+   расстояние до табов */
+.wrap{position:absolute;left:var(--gutter);top:calc(var(--hero-h) - 384px);width:439px;
   max-width:calc(100% - var(--gutter)*2);display:flex;flex-direction:column;gap:var(--spacer-xs);
   align-items:flex-start;will-change:opacity}
 .hero-logo{width:64px;height:64px}
