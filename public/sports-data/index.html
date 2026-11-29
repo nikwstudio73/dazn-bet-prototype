@@ -719,8 +719,12 @@ img{display:block}
 .sc-min i{width:4px;height:4px;border-radius:50%;background:currentColor}
 .sc-ft{font-weight:var(--weight-bold);font-size:18px;line-height:1.38;
   color:var(--semantic-base-text-default)}
-/* .Schedule/Actions: колокольчик 38 + действие, gap 8, по правому краю */
-.sc-actions{display:flex;align-items:center;gap:var(--spacer-xs)}
+/* .Schedule/Actions: фиксированные 130 (колокольчик 38 + gap 8 + Watch 84),
+   действие заполняет остаток — колокольчики во всех строках на одной оси:
+   Watch и «Watch on» = 84, Watch Replay без колокольчика = 130 (29.11.2026) */
+.sc-actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacer-xs);
+  width:130px;flex:0 0 130px}
+.sc-actions>.sc-watch,.sc-actions>.sc-partner{flex:1 1 0;min-width:0}
 .sc-bell{position:relative;width:38px;height:38px;flex:0 0 38px;border:0;border-radius:100px;
   background:rgba(249,250,250,.08);cursor:pointer}
 .sc-bell i{position:absolute;left:9px;top:9px;width:20px;height:20px;background-color:#F9FAFA;
@@ -731,7 +735,7 @@ img{display:block}
 .sc-bell[aria-pressed="true"] .nb-o{opacity:0}
 .sc-bell[aria-pressed="true"] .nb-f{opacity:1}
 /* .Schedule/Watch action: Watch (surface/inverse) / Watch Replay (fill/overlay-2) — 40, p0 12, g6, pill */
-.sc-watch{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;
+.sc-watch{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 12px;
   border:0;border-radius:var(--round-corners-radius-full);background:#F9FAFA;cursor:pointer;
   font-family:inherit;font-weight:var(--weight-bold);font-size:12px;line-height:1;
   letter-spacing:.01em;color:#080E12;white-space:nowrap}
