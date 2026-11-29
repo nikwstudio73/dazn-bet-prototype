@@ -698,11 +698,13 @@ img{display:block}
 .sc-home .sc-tname{text-align:right}
 .sc-logo{width:56px;height:56px;flex:0 0 56px}
 .sc-logo img{width:56px;height:56px;display:block}
-/* .Match/Score: зона min 60 × 32. Time — текст без плашки; Live — инверсная
-   плашка (surface/inverse), проигравшего нет; FT — fill/overlay-2, цифра
-   проигравшего text/tertiary. Цифры min 12 по центру (как моноширинные) */
-.sc-score{flex:0 0 auto;min-width:60px;height:32px;display:flex;align-items:center;
-  justify-content:center;gap:6px}
+/* .Match/Score: зона FIXED 72 × 32 во всех стейтах (влезает «22 – 22» = 65),
+   плашка внутри по тексту и по центру; больше 72 (трёхзначный) — выходит
+   на зазоры симметрично, гербы не двигаются. Time — текст без плашки; Live —
+   инверсная плашка (surface/inverse), проигравшего нет; FT — fill/overlay-2,
+   цифра проигравшего text/tertiary. Плашка p0 8, gap 2, r6; цифры min 12. */
+.sc-zone{flex:0 0 72px;width:72px;height:32px;display:flex;align-items:center;justify-content:center}
+.sc-score{flex:0 0 auto;height:32px;display:flex;align-items:center;justify-content:center;gap:2px}
 .sc-score.is-live,.sc-score.is-ft{padding:0 8px;border-radius:6px}
 .sc-score.is-live{background:#F9FAFA}
 .sc-score.is-ft{background:rgba(249,250,250,.08)}
@@ -2052,7 +2054,7 @@ img{display:block}
               <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Nottingham Forest</span><span class="sc-logo"><img src="assets/schedule/club-nottingham-forest.png" alt=""></span></div>
-                <div class="sc-score is-ft"><b class="sc-n sc-lose">1</b><span class="sc-dash">-</span><b class="sc-n">2</b></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n sc-lose">1</b><span class="sc-dash">-</span><b class="sc-n">2</b></div></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-chelsea.png" alt=""></span><span class="sc-tname">Chelsea</span></div>
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
@@ -2066,7 +2068,7 @@ img{display:block}
               <div class="sc-col sc-col-l"><span class="sc-min"><i></i>51’</span></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Leeds United</span><span class="sc-logo"><img src="assets/schedule/club-leeds-united.png" alt=""></span></div>
-                <div class="sc-score is-live"><b class="sc-n">1</b><span class="sc-dash">-</span><b class="sc-n">0</b></div>
+                <div class="sc-zone"><div class="sc-score is-live"><b class="sc-n">1</b><span class="sc-dash">-</span><b class="sc-n">0</b></div></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-coventry-city.png" alt=""></span><span class="sc-tname">Coventry City</span></div>
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><div class="sc-partner"><span>Watch on</span><img src="assets/schedule/bc-bbc.png" alt="BBC Sport" width="64" height="24"></div></div></div>
@@ -2075,7 +2077,7 @@ img{display:block}
               <div class="sc-col sc-col-l"><span class="sc-min"><i></i>51’</span></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Manchester United</span><span class="sc-logo"><img src="assets/schedule/club-manchester-united.png" alt=""></span></div>
-                <div class="sc-score is-live"><b class="sc-n">2</b><span class="sc-dash">-</span><b class="sc-n">1</b></div>
+                <div class="sc-zone"><div class="sc-score is-live"><b class="sc-n">2</b><span class="sc-dash">-</span><b class="sc-n">1</b></div></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-brentford.png" alt=""></span><span class="sc-tname">Brentford</span></div>
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
@@ -2084,7 +2086,7 @@ img{display:block}
               <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Ipswich Town</span><span class="sc-logo"><img src="assets/schedule/club-ipswich-town.png" alt=""></span></div>
-                <div class="sc-score is-time"><span class="sc-time">17:30</span></div>
+                <div class="sc-zone"><span class="sc-time">17:30</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-aston-villa.png" alt=""></span><span class="sc-tname">Aston Villa</span></div>
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
@@ -2098,7 +2100,7 @@ img{display:block}
               <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Everton</span><span class="sc-logo"><img src="assets/schedule/club-everton.png" alt=""></span></div>
-                <div class="sc-score is-time"><span class="sc-time">12:00</span></div>
+                <div class="sc-zone"><span class="sc-time">12:00</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-liverpool.png" alt=""></span><span class="sc-tname">Liverpool</span></div>
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
@@ -2107,7 +2109,7 @@ img{display:block}
               <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Brighton &amp; Hove Albion</span><span class="sc-logo"><img src="assets/schedule/club-brighton-hove-albion.png" alt=""></span></div>
-                <div class="sc-score is-time"><span class="sc-time">14:05</span></div>
+                <div class="sc-zone"><span class="sc-time">14:05</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-newcastle-united.png" alt=""></span><span class="sc-tname">Newcastle United</span></div>
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
@@ -2116,7 +2118,7 @@ img{display:block}
               <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Crystal Palace</span><span class="sc-logo"><img src="assets/schedule/club-crystal-palace.png" alt=""></span></div>
-                <div class="sc-score is-time"><span class="sc-time">14:05</span></div>
+                <div class="sc-zone"><span class="sc-time">14:05</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-hull-city.png" alt=""></span><span class="sc-tname">Hull City</span></div>
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
@@ -2125,7 +2127,7 @@ img{display:block}
               <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Fulham</span><span class="sc-logo"><img src="assets/schedule/club-fulham.png" alt=""></span></div>
-                <div class="sc-score is-time"><span class="sc-time">14:05</span></div>
+                <div class="sc-zone"><span class="sc-time">14:05</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-afc-bournemouth.png" alt=""></span><span class="sc-tname">Bournemouth</span></div>
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
@@ -2134,7 +2136,7 @@ img{display:block}
               <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Sunderland</span><span class="sc-logo"><img src="assets/schedule/club-sunderland.png" alt=""></span></div>
-                <div class="sc-score is-time"><span class="sc-time">14:05</span></div>
+                <div class="sc-zone"><span class="sc-time">14:05</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-tottenham-hotspur.png" alt=""></span><span class="sc-tname">Tottenham Hotspur</span></div>
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
@@ -2143,7 +2145,7 @@ img{display:block}
               <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Arsenal</span><span class="sc-logo"><img src="assets/schedule/club-arsenal.png" alt=""></span></div>
-                <div class="sc-score is-time"><span class="sc-time">16:30</span></div>
+                <div class="sc-zone"><span class="sc-time">16:30</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-manchester-city.png" alt=""></span><span class="sc-tname">Manchester City</span></div>
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><div class="sc-partner"><span>Watch on</span><img src="assets/schedule/bc-espn.png" alt="ESPN" width="64" height="24"></div></div></div>
@@ -2210,7 +2212,10 @@ img{display:block}
     var p = Math.min(1, y / D);
     // 1 → 0: к припину табов картинка пропадает совсем (фидбек 27.11.2026,
     // было 0.3 по кадру 27:10244); одна переменная ведёт фон, шторку и уголки шапки
-    document.documentElement.style.setProperty('--img-o', (1 - p).toFixed(3));
+    // 30.11.2026: картинка гаснет к половине пути до припина табов — раньше
+    // хедер тура (Matchweek / Season) успевал заехать на лица и терялся
+    var pi = Math.min(1, y / (D * 0.5));
+    document.documentElement.style.setProperty('--img-o', (1 - pi).toFixed(3));
     hero.style.opacity  = Math.max(0, 1 - y / (D * 0.62)).toFixed(3);
     hud.textContent = window.innerWidth + '\u00d7' + window.innerHeight
       + ' \u00b7 table ' + Math.round(table.getBoundingClientRect().width)
