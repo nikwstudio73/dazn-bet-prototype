@@ -721,11 +721,12 @@ img{display:block}
 .sc-min i{width:4px;height:4px;border-radius:50%;background:currentColor}
 .sc-ft{font-weight:var(--weight-bold);font-size:18px;line-height:1.38;
   color:var(--semantic-base-text-default)}
-/* .Schedule/Actions: фиксированные 130 (колокольчик 38 + gap 8 + Watch 84),
+/* .Schedule/Actions: фиксированные 134 (колокольчик 38 + gap 12 + Watch 84),
    действие заполняет остаток — колокольчики во всех строках на одной оси:
-   Watch и «Watch on» = 84, Watch Replay без колокольчика = 130 (29.11.2026) */
-.sc-actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacer-xs);
-  width:130px;flex:0 0 130px}
+   Watch и «Watch on» = 84, Watch Replay без колокольчика = 134
+   (29.11.2026; gap 8 → 12 по Figma 30.11.2026) */
+.sc-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;
+  width:134px;flex:0 0 134px}
 .sc-actions>.sc-watch,.sc-actions>.sc-partner{flex:1 1 0;min-width:0}
 .sc-bell{position:relative;width:38px;height:38px;flex:0 0 38px;border:0;border-radius:100px;
   background:rgba(249,250,250,.08);cursor:pointer}
