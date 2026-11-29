@@ -652,15 +652,22 @@ img{display:block}
 /* ---------------- Schedule (Schedule 3.0, экран 11024:19307) ----------------
    Карточка тянется на любую ширину: колонки статуса 140, команды делят
    остаток поровну, центр счёта min 152 — общая ось для всех стейтов. */
-/* хедер тура вплотную к полосе табов, как в макете: гасим gap 24 общего .stack */
+/* body 11024:19307 начинается сразу под hero с отступом 32 (p-top body);
+   общий .stack даёт 24 — добавляем 8 */
 .sc-outer{display:flex;flex-direction:column;gap:var(--spacer-xl);padding:0 var(--gutter);
-  margin-top:calc(-1 * var(--spacer-lg))}
-/* хедер тура 11055:14551: 94 (p12 0), группа 307 строго по центру страницы,
-   сезон — справа по краю гаттера */
-.sc-week{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 0}
-.sc-wnav{grid-column:2;display:flex;align-items:center;gap:48px}
+  margin-top:var(--spacer-xs)}
+/* хедер тура (body 11024:19307, 30.11.2026): во всю ширину контента, p16 24,
+   снизу разделитель 1px border/full-color/subtle #242D33 — шапка стоит на
+   линии и читается как заголовок списка. Навигация по центру (gap 32), сезон
+   справа. До первого дня 24 (между днями 32). При скролле прилипает под
+   табами на подложке цвета страницы — дни уходят под неё. */
+.sc-week{position:sticky;top:var(--strip-bottom,140px);z-index:40;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 24px;
+  border-bottom:1px solid #242D33;background:var(--semantic-base-surface-full-color-default);
+  margin-bottom:calc(var(--spacer-lg) - var(--spacer-xl))}
+.sc-wnav{grid-column:2;display:flex;align-items:center;gap:32px}
 .sc-wtab{display:flex;flex-direction:column;align-items:center;justify-content:center;
-  height:70px;padding:0 12px;white-space:nowrap}
+  padding:0 12px;white-space:nowrap}
 .sc-wtab b{font-weight:var(--weight-bold);font-size:20px;line-height:1.38;color:var(--semantic-base-text-default)}
 .sc-wtab span{font-weight:400;font-size:14px;line-height:1.5;color:#C5C7CA}
 .sc-arrow{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;
@@ -2184,6 +2191,8 @@ img{display:block}
     var noHead = view === 'schedule';
     var coverH = noHead ? (TOPBAR + strip.offsetHeight) : (TOPBAR + strip.offsetHeight + gap);
     document.documentElement.style.setProperty('--cover-h', coverH + 'px');
+    // низ полосы табов в припине — сюда прилипает хедер тура в Schedule
+    document.documentElement.style.setProperty('--strip-bottom', (TOPBAR + strip.offsetHeight) + 'px');
   }
 
   // ---- переключение вью: Schedule (по умолчанию, как в макете) / Table ----
