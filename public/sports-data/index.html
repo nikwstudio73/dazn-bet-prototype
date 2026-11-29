@@ -78,9 +78,18 @@ img{display:block}
    1440px): на 1440 пиксель в пиксель, шире — тянется, уже — держит масштаб
    и прижата вправо (игроки справа остаются в кадре). Фон, шторка и уголки
    шапки таблицы считают размер одинаково; прозрачность ведёт JS (1 → 0). */
+/* Шире 1440 картинка растёт, и её запечённый нижний фейд уезжает ниже табов —
+   хедер тура (Matchweek) терялся на майках игроков. Поверх картинки — фейд
+   в #080E12, который всегда заканчивается на 628 (низ hero в Figma), ниже —
+   сплошной фон. Начало фейда растёт с шириной: на 1440 его нет (там
+   запечённый фейд и так непрозрачен с 590), к ~2000 он доходит до 377 —
+   это те же 60% → 100% высоты hero, что у нижнего градиента Figma.
+   Решение 29.11.2026: без плашки под хедером. */
 .bg-img,.cover-img,.cbg-img{opacity:var(--img-o,1);
-  background-image:url("assets/pl/hero-pl.jpg");background-repeat:no-repeat;
-  background-position:right top;background-size:max(100vw,1440px) auto}
+  background-image:linear-gradient(to bottom,rgba(8,14,18,0) max(377px,calc(628px - (100vw - 1440px) * .45)),
+      #080E12 628px),url("assets/pl/hero-pl.jpg");
+  background-repeat:no-repeat,no-repeat;
+  background-position:left top,right top;background-size:100% 100%,max(100vw,1440px) auto}
 .bg-grad{display:none}
 /* padding, а не margin-top у .stack: топбар fixed и hero absolute вне потока,
    margin первого потокового ребёнка схлопнулся бы через .frame-in и сдвинул кадр */
