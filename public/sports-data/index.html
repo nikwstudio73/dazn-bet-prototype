@@ -652,107 +652,62 @@ img{display:block}
   color:var(--semantic-base-text-default)}
 .sc-dayh span{color:var(--semantic-base-text-subtle)}
 .sc-tiles{display:flex;flex-direction:column;gap:var(--spacer-md)}
-/* карточка 88: 4% белого, r12, gap 8 */
+/* .desktop-schedule-card 11090:725: 88, fill/overlay-1, r12, gap 8 */
 .sc-card{display:flex;align-items:center;gap:var(--spacer-xs);height:88px;
   border-radius:12px;background:rgba(249,250,250,.04);overflow:hidden}
-.sc-col{width:140px;flex:0 0 140px;align-self:stretch;display:flex;
-  flex-direction:column;justify-content:center}
-.sc-col-l{align-items:flex-start;padding-left:var(--spacer-md)}
-.sc-col-r{align-items:flex-end;padding-right:var(--spacer-md)}
+/* статус-колонки 152 fixed (padding 16) — центр одинаков во всех стейтах */
+.sc-col{width:152px;flex:0 0 152px;align-self:stretch;display:flex}
+.sc-col-l{flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;
+  padding:0 var(--spacer-md)}
+.sc-col-r{align-items:center;justify-content:flex-end;padding-right:var(--spacer-md)}
 .sc-card.is-live .sc-col-l{background:linear-gradient(90deg,rgba(209,36,36,.1),rgba(209,36,36,0))}
 .sc-content{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:var(--spacer-xs)}
+/* .Match/Team: имя heading/h6 + герб 56 (нативный размер логотипа DS), gap 8 */
 .sc-team{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:var(--spacer-xs)}
 .sc-tname{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  font-weight:var(--weight-bold);font-size:18px;line-height:1.55;
+  font-weight:var(--weight-bold);font-size:18px;line-height:1.38;
   color:var(--semantic-base-text-default)}
 .sc-home .sc-tname{text-align:right}
-.sc-logo{width:64px;height:64px;flex:0 0 64px}
-.sc-logo img{width:64px;height:64px;display:block}
-/* центр: 48 | 40 | 48, gap 8 → min 152; шире — растёт симметрично */
-.sc-center{flex:0 0 auto;min-width:152px;height:40px;display:flex;align-items:center;
-  justify-content:center;gap:var(--spacer-xs)}
-.sc-cell{min-width:48px;height:40px;display:flex;align-items:center;justify-content:center}
-.sc-slot{min-width:40px;height:40px;display:flex;align-items:center;justify-content:center}
-.sc-score{font-weight:var(--weight-bold);font-size:32px;line-height:1.32;
+.sc-logo{width:56px;height:56px;flex:0 0 56px}
+.sc-logo img{width:56px;height:56px;display:block}
+/* .Match/Score: зона min 60 × 32. Time — текст без плашки; Live — инверсная
+   плашка (surface/inverse), проигравшего нет; FT — fill/overlay-2, цифра
+   проигравшего text/tertiary. Цифры min 12 по центру (как моноширинные) */
+.sc-score{flex:0 0 auto;min-width:60px;height:32px;display:flex;align-items:center;
+  justify-content:center;gap:6px}
+.sc-score.is-live,.sc-score.is-ft{padding:0 8px;border-radius:6px}
+.sc-score.is-live{background:#F9FAFA}
+.sc-score.is-ft{background:rgba(249,250,250,.08)}
+.sc-n{min-width:12px;text-align:center;font-weight:var(--weight-bold);font-size:20px;line-height:1.38;
   color:var(--semantic-base-text-default)}
-.sc-score.sc-lose{color:#8D9295}
-.sc-dash{font-weight:var(--weight-bold);font-size:24px;line-height:1.32;color:#C5C7CA}
-.sc-time{font-weight:400;font-size:18px;line-height:1.55;color:#C5C7CA}
-/* live-пилюля: 16, p0 6, gap 2, r32, #D12424, точка 4 */
-.sc-live{display:inline-flex;align-items:center;gap:2px;height:16px;padding:0 6px;
-  border-radius:32px;background:#D12424;font-weight:var(--weight-bold);font-size:12px;
+.sc-score.is-live .sc-n{color:#080E12}
+.sc-n.sc-lose{color:#8D9295}
+.sc-dash{font-weight:var(--weight-bold);font-size:20px;line-height:1.38;color:#8D9295}
+.sc-time{font-weight:var(--weight-bold);font-size:18px;line-height:1.38;color:#C5C7CA}
+/* .Schedule/Status: live-минута (20, p4 6, gap 2, r32, #D12424, 14 Bold) / лейбл FT (h6) */
+.sc-min{display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 6px;
+  border-radius:32px;background:#D12424;font-weight:var(--weight-bold);font-size:14px;
   line-height:1;letter-spacing:.01em;color:var(--semantic-base-text-default);white-space:nowrap}
-.sc-live i{width:4px;height:4px;border-radius:50%;background:currentColor}
-/* левая колонка: Notify Me (38, p0 12, g4, 8% белого, pill) / лейбл FT */
-.sc-notify{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;height:38px;padding:0 12px;
-  border:0;border-radius:100px;background-color:rgba(249,250,250,.08);cursor:pointer;
-  overflow:hidden;white-space:nowrap;
-  font-family:inherit;font-weight:var(--weight-bold);font-size:12px;line-height:1.52;
+.sc-min i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.sc-ft{font-weight:var(--weight-bold);font-size:18px;line-height:1.38;
   color:var(--semantic-base-text-default)}
-/* анимация уведомлений (кадры 11019:9295). Три состояния:
-   off  — 98: контурный колокольчик, «Notify Me», фон 8%
-   on   — 135: залитый, «Notifications on», фон 4%, справа отступ 16
-   icon — 44: залитый белый, без текста, фон 8% (в кадре была жёлтая)
-   Ширины меряются JS по тексту; длительности и кривые — в JS (TUNE). */
-.sc-notify[data-s="on"]{background-color:rgba(249,250,250,.04);padding-right:16px}
-/* конец — белая иконка (фидбек 27.11.2026, в кадре была жёлтая #F7FF1A на #FBED7D 15%) */
-.sc-notify[data-s="icon"]{background-color:rgba(249,250,250,.08)}
-.nb-ic{position:relative;width:20px;height:20px;flex:0 0 20px}
-.nb-ic i{position:absolute;inset:0;background-color:#F9FAFA;
-  -webkit-mask:var(--m) center/20px 20px no-repeat;mask:var(--m) center/20px 20px no-repeat}
+/* .Schedule/Actions: колокольчик 38 + действие, gap 8, по правому краю */
+.sc-actions{display:flex;align-items:center;gap:var(--spacer-xs)}
+.sc-bell{position:relative;width:38px;height:38px;flex:0 0 38px;border:0;border-radius:100px;
+  background:rgba(249,250,250,.08);cursor:pointer}
+.sc-bell i{position:absolute;left:9px;top:9px;width:20px;height:20px;background-color:#F9FAFA;
+  -webkit-mask:var(--m) center/20px 20px no-repeat;mask:var(--m) center/20px 20px no-repeat;
+  transition:opacity .15s linear}
 .nb-o{--m:url("assets/pl/bell-outline.png")}
 .nb-f{--m:url("assets/pl/bell-filled.png");opacity:0}
-.sc-notify[data-s="on"] .nb-o,.sc-notify[data-s="icon"] .nb-o{opacity:0}
-.sc-notify[data-s="on"] .nb-f,.sc-notify[data-s="icon"] .nb-f{opacity:1}
-.nb-txt{position:relative;align-self:stretch;flex:1 1 auto;min-width:0}
-.nb-t{position:absolute;left:0;top:50%;transform:translateY(-50%)}
-.nb-t1{opacity:0}
-.sc-notify[data-s="on"] .nb-t0,.sc-notify[data-s="icon"] .nb-t0{opacity:0}
-.sc-notify[data-s="on"] .nb-t1{opacity:1}
-/* ---- вариант «Стало» (.sc-b), референс premierleague.com, 27.11.2026 ----
-   1) герб в боксе 48 без пустых полей (экспорт — бокс 64 с полями, поэтому
-      картинка 64 центрируется в 48): видимый отступ имя → герб = 8
-   2) видимая дистанция герб → центр = 16
-   3) центр — тёмная плашка min 96×40, r8, #080E12 40%: время / счёт /
-      счёт + live-пилюля; ширина min 96, чтобы гербы во всех строках стояли
-      на одной линии (у PL плашка по тексту — гербы гуляют)
-   4) счёт 24 Bold вместо 32 — иерархию держит плашка */
-.sc-b .sc-content{gap:var(--spacer-md)}
-.sc-b .sc-logo{width:48px;height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:center}
-.sc-b .sc-logo img{width:64px;height:64px;flex:0 0 64px;margin:-8px}
-.sc-b .sc-center{min-width:96px;height:40px;padding:0 12px;gap:6px;border-radius:8px;
-  background:rgba(8,14,18,.4)}
-.sc-b .sc-cell,.sc-b .sc-slot{min-width:0;height:auto}
-.sc-b .sc-cell:empty{display:none}
-.sc-b .sc-score{font-size:24px;line-height:32px}
-.sc-b .sc-dash{font-size:18px;line-height:24px}
-.sc-b .sc-time{font-size:16px;line-height:24px}
-/* переключатель было / стало — справа под хедером, виден только во вкладке Schedule */
-.cmp-sw{position:fixed;top:80px;right:var(--gutter);z-index:95;display:flex;padding:3px;gap:2px;
-  border-radius:10px;background:rgba(8,14,18,.85);border:1px solid #3D4549;
-  box-shadow:0 4px 16px rgba(0,0,0,.4)}
-.cmp-b{height:30px;padding:0 14px;border:0;border-radius:7px;background:none;cursor:pointer;
-  font:700 13px/1 var(--font-primary-font),sans-serif;color:#C5C7CA}
-.cmp-b.on{background:#F9FAFA;color:#080E12}
-/* панель настройки анимации (открывается с ?tune в адресе) */
-.tune{position:fixed;right:12px;bottom:52px;z-index:210;width:280px;padding:12px;border-radius:12px;
-  background:rgba(8,14,18,.92);border:1px solid #3D4549;color:#F9FAFA;
-  font:400 12px/1.4 var(--font-primary-font),sans-serif;display:flex;flex-direction:column;gap:8px}
-.tune b{font-weight:700;font-size:13px}
-.tune label{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px;color:#C5C7CA}
-.tune input{width:100%;min-width:0;height:26px;padding:0 6px;border:1px solid #3D4549;border-radius:6px;
-  background:#0C161C;color:#F9FAFA;font:inherit}
-.tune .tune-row{display:flex;gap:6px}
-.tune button{flex:1;height:28px;border:0;border-radius:6px;background:#242D33;color:#F9FAFA;
-  font:700 12px/1 var(--font-primary-font),sans-serif;cursor:pointer}
-.tune .tune-note{color:#8D9295;font-size:11px}
-.sc-ft{padding:0 12px;font-weight:var(--weight-bold);font-size:18px;line-height:1.38;
-  color:var(--semantic-base-text-default)}
-/* правая колонка: Watch / Watch Replay (40, p10 12, g6, pill) или Watch on партнёр */
+.sc-bell[aria-pressed="true"] .nb-o{opacity:0}
+.sc-bell[aria-pressed="true"] .nb-f{opacity:1}
+/* .Schedule/Watch action: Watch (surface/inverse) / Watch Replay (fill/overlay-2) — 40, p0 12, g6, pill */
 .sc-watch{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;
   border:0;border-radius:var(--round-corners-radius-full);background:#F9FAFA;cursor:pointer;
   font-family:inherit;font-weight:var(--weight-bold);font-size:12px;line-height:1;
   letter-spacing:.01em;color:#080E12;white-space:nowrap}
+.sc-watch.is-replay{background:rgba(249,250,250,.08);color:#F9FAFA}
 .sc-watch img{width:20px;height:20px}
 .sc-partner{display:flex;flex-direction:column;align-items:center;gap:4px}
 .sc-partner span{font-weight:var(--weight-bold);font-size:12px;line-height:1;
@@ -2049,11 +2004,6 @@ img{display:block}
 
       <!-- вью Schedule 1:1 по экрану 11024:19307 (Schedule 3.0) -->
       <div class="sc-outer" id="viewSchedule">
-        <!-- сравнение «было / стало» по референсу premierleague.com (27.11.2026) -->
-        <div class="cmp-sw" role="group" aria-label="Сравнение карточек">
-          <button class="cmp-b on" data-cmp="a" type="button">Было</button>
-          <button class="cmp-b" data-cmp="b" type="button">Стало</button>
-        </div>
         <!-- .months 11024:19864 (в макете весь блок на opacity 0.3) -->
         <div class="sc-months">
           <button class="sc-cal" aria-label="Calendar"><img src="assets/pl/ic-calendar.png" alt="" width="32" height="32"></button>
@@ -2071,10 +2021,10 @@ img{display:block}
               <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Nottingham Forest</span><span class="sc-logo"><img src="assets/schedule/club-nottingham-forest.png" alt=""></span></div>
-                <div class="sc-center"><span class="sc-cell"><b class="sc-score sc-lose">1</b></span><span class="sc-slot"><span class="sc-dash">-</span></span><span class="sc-cell"><b class="sc-score">2</b></span></div>
+                <div class="sc-score is-ft"><b class="sc-n sc-lose">1</b><span class="sc-dash">-</span><b class="sc-n">2</b></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-chelsea.png" alt=""></span><span class="sc-tname">Chelsea</span></div>
               </div>
-              <div class="sc-col sc-col-r"><button class="sc-watch"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
             </div>
           </div>
         </section>
@@ -2082,31 +2032,31 @@ img{display:block}
           <h2 class="sc-dayh"><b>Today,</b> <span>Nov 28</span></h2>
           <div class="sc-tiles">
             <div class="sc-card is-live">
-              <div class="sc-col sc-col-l"><button class="sc-notify" type="button" data-s="off" aria-pressed="false"><span class="nb-ic" aria-hidden="true"><i class="nb-o"></i><i class="nb-f"></i></span><span class="nb-txt"><span class="nb-t nb-t0">Notify Me</span><span class="nb-t nb-t1">Notifications on</span></span></button></div>
+              <div class="sc-col sc-col-l"><span class="sc-min"><i></i>51’</span></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Leeds United</span><span class="sc-logo"><img src="assets/schedule/club-leeds-united.png" alt=""></span></div>
-                <div class="sc-center"><span class="sc-cell"><b class="sc-score">1</b></span><span class="sc-slot"><span class="sc-live"><i></i>51’</span></span><span class="sc-cell"><b class="sc-score">0</b></span></div>
+                <div class="sc-score is-live"><b class="sc-n">1</b><span class="sc-dash">-</span><b class="sc-n">0</b></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-coventry-city.png" alt=""></span><span class="sc-tname">Coventry City</span></div>
               </div>
-              <div class="sc-col sc-col-r"><div class="sc-partner"><span>Watch on</span><img src="assets/schedule/bc-bbc.png" alt="BBC Sport" width="64" height="24"></div></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><div class="sc-partner"><span>Watch on</span><img src="assets/schedule/bc-bbc.png" alt="BBC Sport" width="64" height="24"></div></div></div>
             </div>
             <div class="sc-card is-live">
-              <div class="sc-col sc-col-l"><button class="sc-notify" type="button" data-s="off" aria-pressed="false"><span class="nb-ic" aria-hidden="true"><i class="nb-o"></i><i class="nb-f"></i></span><span class="nb-txt"><span class="nb-t nb-t0">Notify Me</span><span class="nb-t nb-t1">Notifications on</span></span></button></div>
+              <div class="sc-col sc-col-l"><span class="sc-min"><i></i>51’</span></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Manchester United</span><span class="sc-logo"><img src="assets/schedule/club-manchester-united.png" alt=""></span></div>
-                <div class="sc-center"><span class="sc-cell"><b class="sc-score">2</b></span><span class="sc-slot"><span class="sc-live"><i></i>51’</span></span><span class="sc-cell"><b class="sc-score">1</b></span></div>
+                <div class="sc-score is-live"><b class="sc-n">2</b><span class="sc-dash">-</span><b class="sc-n">1</b></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-brentford.png" alt=""></span><span class="sc-tname">Brentford</span></div>
               </div>
-              <div class="sc-col sc-col-r"><button class="sc-watch"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
             </div>
             <div class="sc-card is-time">
-              <div class="sc-col sc-col-l"><button class="sc-notify" type="button" data-s="off" aria-pressed="false"><span class="nb-ic" aria-hidden="true"><i class="nb-o"></i><i class="nb-f"></i></span><span class="nb-txt"><span class="nb-t nb-t0">Notify Me</span><span class="nb-t nb-t1">Notifications on</span></span></button></div>
+              <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Ipswich Town</span><span class="sc-logo"><img src="assets/schedule/club-ipswich-town.png" alt=""></span></div>
-                <div class="sc-center"><span class="sc-cell"></span><span class="sc-slot"><span class="sc-time">17:30</span></span><span class="sc-cell"></span></div>
+                <div class="sc-score is-time"><span class="sc-time">17:30</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-aston-villa.png" alt=""></span><span class="sc-tname">Aston Villa</span></div>
               </div>
-              <div class="sc-col sc-col-r"><button class="sc-watch"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
             </div>
           </div>
         </section>
@@ -2114,58 +2064,58 @@ img{display:block}
           <h2 class="sc-dayh"><b>Sunday,</b> <span>Nov 29</span></h2>
           <div class="sc-tiles">
             <div class="sc-card is-time">
-              <div class="sc-col sc-col-l"><button class="sc-notify" type="button" data-s="off" aria-pressed="false"><span class="nb-ic" aria-hidden="true"><i class="nb-o"></i><i class="nb-f"></i></span><span class="nb-txt"><span class="nb-t nb-t0">Notify Me</span><span class="nb-t nb-t1">Notifications on</span></span></button></div>
+              <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Everton</span><span class="sc-logo"><img src="assets/schedule/club-everton.png" alt=""></span></div>
-                <div class="sc-center"><span class="sc-cell"></span><span class="sc-slot"><span class="sc-time">12:00</span></span><span class="sc-cell"></span></div>
+                <div class="sc-score is-time"><span class="sc-time">12:00</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-liverpool.png" alt=""></span><span class="sc-tname">Liverpool</span></div>
               </div>
-              <div class="sc-col sc-col-r"><button class="sc-watch"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
             </div>
             <div class="sc-card is-time">
-              <div class="sc-col sc-col-l"><button class="sc-notify" type="button" data-s="off" aria-pressed="false"><span class="nb-ic" aria-hidden="true"><i class="nb-o"></i><i class="nb-f"></i></span><span class="nb-txt"><span class="nb-t nb-t0">Notify Me</span><span class="nb-t nb-t1">Notifications on</span></span></button></div>
+              <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Brighton &amp; Hove Albion</span><span class="sc-logo"><img src="assets/schedule/club-brighton-hove-albion.png" alt=""></span></div>
-                <div class="sc-center"><span class="sc-cell"></span><span class="sc-slot"><span class="sc-time">14:05</span></span><span class="sc-cell"></span></div>
+                <div class="sc-score is-time"><span class="sc-time">14:05</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-newcastle-united.png" alt=""></span><span class="sc-tname">Newcastle United</span></div>
               </div>
-              <div class="sc-col sc-col-r"><button class="sc-watch"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
             </div>
             <div class="sc-card is-time">
-              <div class="sc-col sc-col-l"><button class="sc-notify" type="button" data-s="off" aria-pressed="false"><span class="nb-ic" aria-hidden="true"><i class="nb-o"></i><i class="nb-f"></i></span><span class="nb-txt"><span class="nb-t nb-t0">Notify Me</span><span class="nb-t nb-t1">Notifications on</span></span></button></div>
+              <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Crystal Palace</span><span class="sc-logo"><img src="assets/schedule/club-crystal-palace.png" alt=""></span></div>
-                <div class="sc-center"><span class="sc-cell"></span><span class="sc-slot"><span class="sc-time">14:05</span></span><span class="sc-cell"></span></div>
+                <div class="sc-score is-time"><span class="sc-time">14:05</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-hull-city.png" alt=""></span><span class="sc-tname">Hull City</span></div>
               </div>
-              <div class="sc-col sc-col-r"><button class="sc-watch"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
             </div>
             <div class="sc-card is-time">
-              <div class="sc-col sc-col-l"><button class="sc-notify" type="button" data-s="off" aria-pressed="false"><span class="nb-ic" aria-hidden="true"><i class="nb-o"></i><i class="nb-f"></i></span><span class="nb-txt"><span class="nb-t nb-t0">Notify Me</span><span class="nb-t nb-t1">Notifications on</span></span></button></div>
+              <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Fulham</span><span class="sc-logo"><img src="assets/schedule/club-fulham.png" alt=""></span></div>
-                <div class="sc-center"><span class="sc-cell"></span><span class="sc-slot"><span class="sc-time">14:05</span></span><span class="sc-cell"></span></div>
+                <div class="sc-score is-time"><span class="sc-time">14:05</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-afc-bournemouth.png" alt=""></span><span class="sc-tname">Bournemouth</span></div>
               </div>
-              <div class="sc-col sc-col-r"><button class="sc-watch"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
             </div>
             <div class="sc-card is-time">
-              <div class="sc-col sc-col-l"><button class="sc-notify" type="button" data-s="off" aria-pressed="false"><span class="nb-ic" aria-hidden="true"><i class="nb-o"></i><i class="nb-f"></i></span><span class="nb-txt"><span class="nb-t nb-t0">Notify Me</span><span class="nb-t nb-t1">Notifications on</span></span></button></div>
+              <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Sunderland</span><span class="sc-logo"><img src="assets/schedule/club-sunderland.png" alt=""></span></div>
-                <div class="sc-center"><span class="sc-cell"></span><span class="sc-slot"><span class="sc-time">14:05</span></span><span class="sc-cell"></span></div>
+                <div class="sc-score is-time"><span class="sc-time">14:05</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-tottenham-hotspur.png" alt=""></span><span class="sc-tname">Tottenham Hotspur</span></div>
               </div>
-              <div class="sc-col sc-col-r"><button class="sc-watch"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
             </div>
             <div class="sc-card is-time">
-              <div class="sc-col sc-col-l"><button class="sc-notify" type="button" data-s="off" aria-pressed="false"><span class="nb-ic" aria-hidden="true"><i class="nb-o"></i><i class="nb-f"></i></span><span class="nb-txt"><span class="nb-t nb-t0">Notify Me</span><span class="nb-t nb-t1">Notifications on</span></span></button></div>
+              <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
                 <div class="sc-team sc-home"><span class="sc-tname">Arsenal</span><span class="sc-logo"><img src="assets/schedule/club-arsenal.png" alt=""></span></div>
-                <div class="sc-center"><span class="sc-cell"></span><span class="sc-slot"><span class="sc-time">16:30</span></span><span class="sc-cell"></span></div>
+                <div class="sc-score is-time"><span class="sc-time">16:30</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-manchester-city.png" alt=""></span><span class="sc-tname">Manchester City</span></div>
               </div>
-              <div class="sc-col sc-col-r"><div class="sc-partner"><span>Watch on</span><img src="assets/schedule/bc-espn.png" alt="ESPN" width="64" height="24"></div></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><div class="sc-partner"><span>Watch on</span><img src="assets/schedule/bc-espn.png" alt="ESPN" width="64" height="24"></div></div></div>
             </div>
           </div>
         </section>
@@ -2266,106 +2216,12 @@ img{display:block}
   mF.addEventListener('click', function(){ setMView('full'); });
   mS.addEventListener('click', function(){ setMView('short'); });
 
-  // ---- сравнение карточек «было / стало» (?cmp=b открывает «стало») ----
-  var cmpBtns = [].slice.call(document.querySelectorAll('.cmp-b'));
-  function setCmp(v){
-    viewC.classList.toggle('sc-b', v === 'b');
-    cmpBtns.forEach(function(b){ b.classList.toggle('on', b.dataset.cmp === v); });
-    var u = new URL(location.href);
-    if (v === 'b') u.searchParams.set('cmp', 'b'); else u.searchParams.delete('cmp');
-    if (history.replaceState) history.replaceState(null, '', u.pathname + u.search + u.hash);
-  }
-  cmpBtns.forEach(function(b){ b.addEventListener('click', function(){ setCmp(b.dataset.cmp); }); });
-  if (/[?&]cmp=b(&|$)/.test(location.search)) setCmp('b');
-
-  // ---- анимация уведомлений: Notify Me → Notifications on → жёлтый колокольчик ----
-  // Фазы: expand (растяжение; старый текст гаснет за oldTextOut, новый
-  // проявляется с newTextDelay за newTextIn), hold (пауза на чтение — от конца
-  // растяжения или появления текста, что позже),
-  // collapse (текст гаснет за textOut, затем пилюля сжимается в иконку),
-  // revert (клик по иконке — обратно в Notify Me). Значения правятся
-  // панелью ?tune и сохраняются в браузере.
-  // фидбек 27.11.2026: растяжение медленнее (250 → 400), новый текст — позже,
-  // когда пилюля почти раскрылась
-  var TUNE_DEF = { expand: 400, expandEase: 'cubic-bezier(.2,0,0,1)', oldTextOut: 120,
-    newTextDelay: 300, newTextIn: 150, hold: 1500, textOut: 100,
-    collapse: 300, collapseEase: 'cubic-bezier(.4,0,.2,1)', revert: 250, revertEase: 'cubic-bezier(.2,0,0,1)' };
-  var TUNE = Object.assign({}, TUNE_DEF);
-  try { Object.assign(TUNE, JSON.parse(localStorage.getItem('notifyTune') || '{}')); } catch (e) {}
-  var NB_ICON_W = 44;
-  function nbWidths(b){
-    var t0 = b.querySelector('.nb-t0'), t1 = b.querySelector('.nb-t1');
-    return { off: 12 + 20 + 4 + t0.offsetWidth + 12, on: 12 + 20 + 4 + t1.offsetWidth + 16, icon: NB_ICON_W };
-  }
-  function nbSet(b, st, w){ b.dataset.s = st; b.style.width = w + 'px'; b.setAttribute('aria-pressed', st !== 'off'); }
-  function nbTr(el, list){ el.style.transition = list.join(','); }
-  function nbAnim(b){
-    var W = nbWidths(b), q = function(s){ return b.querySelector(s); };
-    var t0 = q('.nb-t0'), t1 = q('.nb-t1'), io = q('.nb-o'), iF = q('.nb-f');
-    clearTimeout(b._t1); clearTimeout(b._t2);
-    if (b.dataset.s === 'off') {
-      var E = +TUNE.expand, ee = TUNE.expandEase;
-      nbTr(b, ['width ' + E + 'ms ' + ee, 'background-color ' + E + 'ms ' + ee, 'padding-right ' + E + 'ms ' + ee]);
-      nbTr(t0, ['opacity ' + (+TUNE.oldTextOut) + 'ms linear']);
-      nbTr(t1, ['opacity ' + (+TUNE.newTextIn) + 'ms linear ' + (+TUNE.newTextDelay) + 'ms']);
-      nbTr(io, ['opacity ' + E + 'ms linear']); nbTr(iF, ['opacity ' + E + 'ms linear', 'background-color ' + E + 'ms ' + ee]);
-      nbSet(b, 'on', W.on);
-      b._t1 = setTimeout(function(){
-        var C = +TUNE.collapse, ce = TUNE.collapseEase, d = +TUNE.textOut;
-        nbTr(t1, ['opacity ' + d + 'ms linear']);
-        nbTr(b, ['width ' + C + 'ms ' + ce + ' ' + d + 'ms', 'background-color ' + C + 'ms ' + ce + ' ' + d + 'ms',
-                 'padding-right ' + C + 'ms ' + ce + ' ' + d + 'ms']);
-        nbTr(iF, ['background-color ' + C + 'ms ' + ce + ' ' + d + 'ms']);
-        nbSet(b, 'icon', W.icon);
-      }, Math.max(E, +TUNE.newTextDelay + (+TUNE.newTextIn)) + (+TUNE.hold));
-    } else {
-      var R = +TUNE.revert, re = TUNE.revertEase;
-      nbTr(b, ['width ' + R + 'ms ' + re, 'background-color ' + R + 'ms ' + re, 'padding-right ' + R + 'ms ' + re]);
-      nbTr(t1, ['opacity 0ms']);
-      nbTr(t0, ['opacity ' + Math.round(R * .6) + 'ms linear ' + Math.round(R * .4) + 'ms']);
-      nbTr(io, ['opacity ' + R + 'ms linear']); nbTr(iF, ['opacity ' + R + 'ms linear', 'background-color ' + R + 'ms ' + re]);
-      nbSet(b, 'off', W.off);
-    }
-  }
-  var nbBtns = [].slice.call(document.querySelectorAll('.sc-notify'));
-  function nbInit(){
-    nbBtns.forEach(function(b){
-      b.style.transition = 'none';
-      b.querySelectorAll('.nb-t,.nb-ic i').forEach(function(x){ x.style.transition = 'none'; });
-      clearTimeout(b._t1); nbSet(b, 'off', nbWidths(b).off);
+  // ---- колокольчик уведомлений: контур ↔ заливка ----
+  [].slice.call(document.querySelectorAll('.sc-bell')).forEach(function(b){
+    b.addEventListener('click', function(){
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
     });
-  }
-  nbBtns.forEach(function(b){ b.addEventListener('click', function(){ nbAnim(b); }); });
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(nbInit);
-
-  if (/[?&]tune(=|&|$)/.test(location.search)) {
-    var F = [['expand','Expand, ms'],['expandEase','Expand ease'],['oldTextOut','Old text out'],
-             ['newTextDelay','New text at, ms'],['newTextIn','New text in'],['hold','Hold, ms'],['textOut','Text out, ms'],
-             ['collapse','Collapse, ms'],['collapseEase','Collapse ease'],['revert','Revert, ms'],['revertEase','Revert ease']];
-    var p = document.createElement('div'); p.className = 'tune';
-    p.innerHTML = '<b>Notify animation</b>' + F.map(function(f){
-      return '<label>' + f[1] + '<input data-k="' + f[0] + '" value="' + TUNE[f[0]] + '"></label>'; }).join('')
-      + '<div class="tune-row"><button data-a="reset">Reset buttons</button><button data-a="copy">Copy values</button></div>'
-      + '<div class="tune-row"><button data-a="def">Defaults</button></div>'
-      + '<div class="tune-note">Ease: CSS easing, напр. cubic-bezier(.2,0,0,1), ease-out, linear</div>';
-    document.body.appendChild(p);
-    p.addEventListener('input', function(e){
-      var k = e.target.dataset.k; if (!k) return;
-      TUNE[k] = e.target.value;
-      try { localStorage.setItem('notifyTune', JSON.stringify(TUNE)); } catch (err) {}
-    });
-    p.addEventListener('click', function(e){
-      var a = e.target.dataset.a;
-      if (a === 'reset') nbInit();
-      if (a === 'def') { TUNE = Object.assign({}, TUNE_DEF); try { localStorage.removeItem('notifyTune'); } catch (err) {}
-        p.querySelectorAll('input').forEach(function(i){ i.value = TUNE[i.dataset.k]; }); }
-      if (a === 'copy') {
-        var txt = F.map(function(f){ return f[0] + ': ' + TUNE[f[0]]; }).join('; ');
-        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ e.target.textContent = 'Copied'; },
-          function(){ prompt('Values', txt); });
-      }
-    });
-  }
+  });
 
   hud.addEventListener('click', function(){ hud.style.display = 'none'; });
   window.addEventListener('scroll', onScroll, {passive:true});
