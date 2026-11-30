@@ -675,6 +675,10 @@ img{display:block}
 .sc-arrow{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;
   border:1px solid rgba(249,250,250,.1);border-radius:50%;background:rgba(8,14,18,.64);cursor:pointer}
 .sc-arrow img{width:16px;height:16px}
+.sc-arrow:disabled{opacity:.32;cursor:default}
+/* тур: дни через 32; закрытые туры прячем явно (display:flex перебил бы [hidden]) */
+.sc-mw{display:flex;flex-direction:column;gap:var(--spacer-xl)}
+.sc-mw[hidden]{display:none}
 .sc-season-wrap{grid-column:3;justify-self:end;position:relative}
 .sc-season{display:flex;align-items:center;gap:6px;
   padding:10px 12px 10px 16px;border:1px solid rgba(249,250,250,.2);border-radius:9999px;
@@ -2078,9 +2082,9 @@ img{display:block}
         <!-- хедер тура 11055:14551: навигация по турам по центру, сезон справа -->
         <div class="sc-week">
           <div class="sc-wnav">
-            <button class="sc-arrow" aria-label="Previous matchweek"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
-            <div class="sc-wtab"><b>Matchweek 12</b><span>Nov 27 - Nov 29</span></div>
-            <button class="sc-arrow" aria-label="Next matchweek"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
+            <button class="sc-arrow" id="scPrev" type="button" aria-label="Previous matchweek"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
+            <div class="sc-wtab" aria-live="polite"><b id="scMwTitle">Matchweek 12</b><span id="scMwDates">Nov 27 - Nov 29</span></div>
+            <button class="sc-arrow" id="scNext" type="button" aria-label="Next matchweek"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
           </div>
           <div class="sc-season-wrap">
             <button class="sc-season" id="scSeason" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="scSeasonMenu"><span>Season 2026/27</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -2093,9 +2097,224 @@ img{display:block}
             </div>
           </div>
         </div>
-        <section class="sc-day">
-          <h2 class="sc-dayh"><b>Friday,</b> <span>Nov 27</span></h2>
-          <div class="sc-tiles">
+        <div class="sc-mw" data-mw="10" data-dates="Nov 6 - Nov 8" hidden>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Friday,</b> <span>Nov 6</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Crystal Palace</span><span class="sc-logo"><img src="assets/schedule/club-crystal-palace.png" alt="" style="transform:translate(0.9px,0.6px) scale(1.158)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n sc-lose">0</b><span class="sc-dash">-</span><b class="sc-n">2</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-fulham.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.011)"></span><span class="sc-tname">Fulham</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            </div>
+          </section>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Saturday,</b> <span>Nov 7</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Ipswich Town</span><span class="sc-logo"><img src="assets/schedule/club-ipswich-town.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.006)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">1</b><span class="sc-dash">-</span><b class="sc-n sc-lose">0</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-liverpool.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.042)"></span><span class="sc-tname">Liverpool</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Nottingham Forest</span><span class="sc-logo"><img src="assets/schedule/club-nottingham-forest.png" alt="" style="transform:translate(0.6px,0.6px) scale(1.158)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n sc-lose">1</b><span class="sc-dash">-</span><b class="sc-n">2</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-manchester-united.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.017)"></span><span class="sc-tname">Manchester United</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Brighton &amp; Hove Albion</span><span class="sc-logo"><img src="assets/schedule/club-brighton-hove-albion.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.952)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n sc-lose">0</b><span class="sc-dash">-</span><b class="sc-n">1</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-tottenham-hotspur.png" alt="" style="transform:translate(-0.3px,-0.3px) scale(0.917)"></span><span class="sc-tname">Tottenham Hotspur</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Chelsea</span><span class="sc-logo"><img src="assets/schedule/club-chelsea.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n sc-lose">0</b><span class="sc-dash">-</span><b class="sc-n">1</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-brentford.png" alt="" style="transform:translate(-1.0px,-1.0px) scale(0.751)"></span><span class="sc-tname">Brentford</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Aston Villa</span><span class="sc-logo"><img src="assets/schedule/club-aston-villa.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.993)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">2</b><span class="sc-dash">-</span><b class="sc-n">2</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-afc-bournemouth.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.043)"></span><span class="sc-tname">Bournemouth</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            </div>
+          </section>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Sunday,</b> <span>Nov 8</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Newcastle United</span><span class="sc-logo"><img src="assets/schedule/club-newcastle-united.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.976)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">4</b><span class="sc-dash">-</span><b class="sc-n sc-lose">2</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-coventry-city.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.954)"></span><span class="sc-tname">Coventry City</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Leeds United</span><span class="sc-logo"><img src="assets/schedule/club-leeds-united.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.045)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">3</b><span class="sc-dash">-</span><b class="sc-n">3</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-manchester-city.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span><span class="sc-tname">Manchester City</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Sunderland</span><span class="sc-logo"><img src="assets/schedule/club-sunderland.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.994)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">1</b><span class="sc-dash">-</span><b class="sc-n sc-lose">0</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-hull-city.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.014)"></span><span class="sc-tname">Hull City</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Everton</span><span class="sc-logo"><img src="assets/schedule/club-everton.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.982)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">2</b><span class="sc-dash">-</span><b class="sc-n sc-lose">1</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-arsenal.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.986)"></span><span class="sc-tname">Arsenal</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            </div>
+          </section>
+        </div>
+        <div class="sc-mw" data-mw="11" data-dates="Nov 21 - Nov 23" hidden>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Saturday,</b> <span>Nov 21</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Liverpool</span><span class="sc-logo"><img src="assets/schedule/club-liverpool.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.042)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n sc-lose">0</b><span class="sc-dash">-</span><b class="sc-n">3</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-tottenham-hotspur.png" alt="" style="transform:translate(-0.3px,-0.3px) scale(0.917)"></span><span class="sc-tname">Tottenham Hotspur</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Manchester United</span><span class="sc-logo"><img src="assets/schedule/club-manchester-united.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.017)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">1</b><span class="sc-dash">-</span><b class="sc-n sc-lose">0</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-newcastle-united.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.976)"></span><span class="sc-tname">Newcastle United</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Bournemouth</span><span class="sc-logo"><img src="assets/schedule/club-afc-bournemouth.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.043)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">3</b><span class="sc-dash">-</span><b class="sc-n sc-lose">2</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-nottingham-forest.png" alt="" style="transform:translate(0.6px,0.6px) scale(1.158)"></span><span class="sc-tname">Nottingham Forest</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Everton</span><span class="sc-logo"><img src="assets/schedule/club-everton.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.982)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">1</b><span class="sc-dash">-</span><b class="sc-n sc-lose">0</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-brighton-hove-albion.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.952)"></span><span class="sc-tname">Brighton &amp; Hove Albion</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Ipswich Town</span><span class="sc-logo"><img src="assets/schedule/club-ipswich-town.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.006)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n sc-lose">0</b><span class="sc-dash">-</span><b class="sc-n">3</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-hull-city.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.014)"></span><span class="sc-tname">Hull City</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Crystal Palace</span><span class="sc-logo"><img src="assets/schedule/club-crystal-palace.png" alt="" style="transform:translate(0.9px,0.6px) scale(1.158)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n sc-lose">1</b><span class="sc-dash">-</span><b class="sc-n">2</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-manchester-city.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span><span class="sc-tname">Manchester City</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            </div>
+          </section>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Sunday,</b> <span>Nov 22</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Brentford</span><span class="sc-logo"><img src="assets/schedule/club-brentford.png" alt="" style="transform:translate(-1.0px,-1.0px) scale(0.751)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">2</b><span class="sc-dash">-</span><b class="sc-n sc-lose">0</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-arsenal.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.986)"></span><span class="sc-tname">Arsenal</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Leeds United</span><span class="sc-logo"><img src="assets/schedule/club-leeds-united.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.045)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">2</b><span class="sc-dash">-</span><b class="sc-n sc-lose">1</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-sunderland.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.994)"></span><span class="sc-tname">Sunderland</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Coventry City</span><span class="sc-logo"><img src="assets/schedule/club-coventry-city.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.954)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n sc-lose">3</b><span class="sc-dash">-</span><b class="sc-n">4</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-chelsea.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span><span class="sc-tname">Chelsea</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            </div>
+          </section>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Monday,</b> <span>Nov 23</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-ft">
+              <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Aston Villa</span><span class="sc-logo"><img src="assets/schedule/club-aston-villa.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.993)"></span></div>
+                <div class="sc-zone"><div class="sc-score is-ft"><b class="sc-n">1</b><span class="sc-dash">-</span><b class="sc-n sc-lose">0</b></div></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-fulham.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.011)"></span><span class="sc-tname">Fulham</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
+            </div>
+            </div>
+          </section>
+        </div>
+        <div class="sc-mw" data-mw="12" data-dates="Nov 27 - Nov 29">
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Friday,</b> <span>Nov 27</span></h2>
+            <div class="sc-tiles">
             <div class="sc-card is-ft">
               <div class="sc-col sc-col-l"><span class="sc-ft">FT</span></div>
               <div class="sc-content">
@@ -2105,11 +2324,11 @@ img{display:block}
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-watch is-replay" type="button"><img src="assets/schedule/ic-play-inv.png" alt="" width="20" height="20"><span>Watch Replay</span></button></div></div>
             </div>
-          </div>
-        </section>
-        <section class="sc-day">
-          <h2 class="sc-dayh"><b>Today,</b> <span>Nov 28</span></h2>
-          <div class="sc-tiles">
+            </div>
+          </section>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Today,</b> <span>Nov 28</span></h2>
+            <div class="sc-tiles">
             <div class="sc-card is-live">
               <div class="sc-col sc-col-l"><span class="sc-min"><i></i>51’</span></div>
               <div class="sc-content">
@@ -2137,11 +2356,11 @@ img{display:block}
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
             </div>
-          </div>
-        </section>
-        <section class="sc-day">
-          <h2 class="sc-dayh"><b>Sunday,</b> <span>Nov 29</span></h2>
-          <div class="sc-tiles">
+            </div>
+          </section>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Sunday,</b> <span>Nov 29</span></h2>
+            <div class="sc-tiles">
             <div class="sc-card is-time">
               <div class="sc-col sc-col-l"></div>
               <div class="sc-content">
@@ -2196,8 +2415,223 @@ img{display:block}
               </div>
               <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-partner" type="button" data-tip="Watch on ESPN" aria-label="Watch on ESPN"><img src="assets/schedule/bc-espn.png" alt="" width="64" height="24"></button></div></div>
             </div>
-          </div>
-        </section>
+            </div>
+          </section>
+        </div>
+        <div class="sc-mw" data-mw="13" data-dates="Dec 1 - Dec 3" hidden>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Tuesday,</b> <span>Dec 1</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Bournemouth</span><span class="sc-logo"><img src="assets/schedule/club-afc-bournemouth.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.043)"></span></div>
+                <div class="sc-zone"><span class="sc-time">19:30</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-manchester-united.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.017)"></span><span class="sc-tname">Manchester United</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Leeds United</span><span class="sc-logo"><img src="assets/schedule/club-leeds-united.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.045)"></span></div>
+                <div class="sc-zone"><span class="sc-time">19:30</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-brentford.png" alt="" style="transform:translate(-1.0px,-1.0px) scale(0.751)"></span><span class="sc-tname">Brentford</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Aston Villa</span><span class="sc-logo"><img src="assets/schedule/club-aston-villa.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.993)"></span></div>
+                <div class="sc-zone"><span class="sc-time">19:30</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-manchester-city.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span><span class="sc-tname">Manchester City</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Tottenham Hotspur</span><span class="sc-logo"><img src="assets/schedule/club-tottenham-hotspur.png" alt="" style="transform:translate(-0.3px,-0.3px) scale(0.917)"></span></div>
+                <div class="sc-zone"><span class="sc-time">20:15</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-fulham.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.011)"></span><span class="sc-tname">Fulham</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            </div>
+          </section>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Wednesday,</b> <span>Dec 2</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Crystal Palace</span><span class="sc-logo"><img src="assets/schedule/club-crystal-palace.png" alt="" style="transform:translate(0.9px,0.6px) scale(1.158)"></span></div>
+                <div class="sc-zone"><span class="sc-time">19:30</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-arsenal.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.986)"></span><span class="sc-tname">Arsenal</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-partner" type="button" data-tip="Watch on ESPN" aria-label="Watch on ESPN"><img src="assets/schedule/bc-espn.png" alt="" width="64" height="24"></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Everton</span><span class="sc-logo"><img src="assets/schedule/club-everton.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.982)"></span></div>
+                <div class="sc-zone"><span class="sc-time">19:30</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-coventry-city.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.954)"></span><span class="sc-tname">Coventry City</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Newcastle United</span><span class="sc-logo"><img src="assets/schedule/club-newcastle-united.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.976)"></span></div>
+                <div class="sc-zone"><span class="sc-time">19:30</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-chelsea.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span><span class="sc-tname">Chelsea</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Hull City</span><span class="sc-logo"><img src="assets/schedule/club-hull-city.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.014)"></span></div>
+                <div class="sc-zone"><span class="sc-time">20:15</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-nottingham-forest.png" alt="" style="transform:translate(0.6px,0.6px) scale(1.158)"></span><span class="sc-tname">Nottingham Forest</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            </div>
+          </section>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Thursday,</b> <span>Dec 3</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Liverpool</span><span class="sc-logo"><img src="assets/schedule/club-liverpool.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.042)"></span></div>
+                <div class="sc-zone"><span class="sc-time">19:30</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-brighton-hove-albion.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.952)"></span><span class="sc-tname">Brighton &amp; Hove Albion</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Ipswich Town</span><span class="sc-logo"><img src="assets/schedule/club-ipswich-town.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.006)"></span></div>
+                <div class="sc-zone"><span class="sc-time">20:15</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-sunderland.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.994)"></span><span class="sc-tname">Sunderland</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            </div>
+          </section>
+        </div>
+        <div class="sc-mw" data-mw="14" data-dates="Dec 5 - Dec 7" hidden>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Saturday,</b> <span>Dec 5</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Sunderland</span><span class="sc-logo"><img src="assets/schedule/club-sunderland.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.994)"></span></div>
+                <div class="sc-zone"><span class="sc-time">12:30</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-chelsea.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span><span class="sc-tname">Chelsea</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Hull City</span><span class="sc-logo"><img src="assets/schedule/club-hull-city.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.014)"></span></div>
+                <div class="sc-zone"><span class="sc-time">15:00</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-coventry-city.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.954)"></span><span class="sc-tname">Coventry City</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-partner" type="button" data-tip="Watch on BBC Sport" aria-label="Watch on BBC Sport"><img src="assets/schedule/bc-bbc.png" alt="" width="64" height="24"></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Leeds United</span><span class="sc-logo"><img src="assets/schedule/club-leeds-united.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.045)"></span></div>
+                <div class="sc-zone"><span class="sc-time">15:00</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-brighton-hove-albion.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.952)"></span><span class="sc-tname">Brighton &amp; Hove Albion</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Brentford</span><span class="sc-logo"><img src="assets/schedule/club-brentford.png" alt="" style="transform:translate(-1.0px,-1.0px) scale(0.751)"></span></div>
+                <div class="sc-zone"><span class="sc-time">15:00</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-everton.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.982)"></span><span class="sc-tname">Everton</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Manchester United</span><span class="sc-logo"><img src="assets/schedule/club-manchester-united.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.017)"></span></div>
+                <div class="sc-zone"><span class="sc-time">15:00</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-aston-villa.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.993)"></span><span class="sc-tname">Aston Villa</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Manchester City</span><span class="sc-logo"><img src="assets/schedule/club-manchester-city.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span></div>
+                <div class="sc-zone"><span class="sc-time">17:30</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-nottingham-forest.png" alt="" style="transform:translate(0.6px,0.6px) scale(1.158)"></span><span class="sc-tname">Nottingham Forest</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            </div>
+          </section>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Sunday,</b> <span>Dec 6</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Liverpool</span><span class="sc-logo"><img src="assets/schedule/club-liverpool.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.042)"></span></div>
+                <div class="sc-zone"><span class="sc-time">14:00</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-afc-bournemouth.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.043)"></span><span class="sc-tname">Bournemouth</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Crystal Palace</span><span class="sc-logo"><img src="assets/schedule/club-crystal-palace.png" alt="" style="transform:translate(0.9px,0.6px) scale(1.158)"></span></div>
+                <div class="sc-zone"><span class="sc-time">14:00</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-newcastle-united.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.976)"></span><span class="sc-tname">Newcastle United</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Ipswich Town</span><span class="sc-logo"><img src="assets/schedule/club-ipswich-town.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.006)"></span></div>
+                <div class="sc-zone"><span class="sc-time">16:30</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-tottenham-hotspur.png" alt="" style="transform:translate(-0.3px,-0.3px) scale(0.917)"></span><span class="sc-tname">Tottenham Hotspur</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            </div>
+          </section>
+          <section class="sc-day">
+            <h2 class="sc-dayh"><b>Monday,</b> <span>Dec 7</span></h2>
+            <div class="sc-tiles">
+            <div class="sc-card is-time">
+              <div class="sc-col sc-col-l"></div>
+              <div class="sc-content">
+                <div class="sc-team sc-home"><span class="sc-tname">Fulham</span><span class="sc-logo"><img src="assets/schedule/club-fulham.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.011)"></span></div>
+                <div class="sc-zone"><span class="sc-time">20:00</span></div>
+                <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-arsenal.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.986)"></span><span class="sc-tname">Arsenal</span></div>
+              </div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-watch" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div></div>
+            </div>
+            </div>
+          </section>
+        </div>
       </div>
 
 
@@ -2296,6 +2730,30 @@ img{display:block}
   }
   mF.addEventListener('click', function(){ setMView('full'); });
   mS.addEventListener('click', function(){ setMView('short'); });
+
+  // ---- переключение туров: ← прошедшие (FT), → будущие (время) ----
+  var mwEls = [].slice.call(document.querySelectorAll('.sc-mw'));
+  var mwPrev = document.getElementById('scPrev'), mwNext = document.getElementById('scNext');
+  if (mwEls.length && mwPrev) {
+    var mwIdx = mwEls.findIndex(function(e){ return !e.hidden; });
+    var mwShow = function(i){
+      mwIdx = Math.max(0, Math.min(mwEls.length - 1, i));
+      mwEls.forEach(function(e, j){ e.hidden = j !== mwIdx; });
+      var cur = mwEls[mwIdx];
+      document.getElementById('scMwTitle').textContent = 'Matchweek ' + cur.dataset.mw;
+      document.getElementById('scMwDates').textContent = cur.dataset.dates;
+      mwPrev.disabled = mwIdx === 0; mwNext.disabled = mwIdx === mwEls.length - 1;
+      // если шапка прилипла — вернуть к началу списка, чтобы новый тур был виден сверху
+      if (week && week.classList.contains('is-stuck')) {
+        var top = viewC.getBoundingClientRect().top + window.scrollY - (TOPBAR + strip.offsetHeight) + 1;
+        window.scrollTo(0, top);
+      }
+      onScroll();
+    };
+    mwPrev.addEventListener('click', function(){ mwShow(mwIdx - 1); });
+    mwNext.addEventListener('click', function(){ mwShow(mwIdx + 1); });
+    mwShow(mwIdx);
+  }
 
   // ---- дропдаун сезона: открыть/закрыть, выбор, Esc, клик снаружи, стрелки ----
   // (данные стенда — только 2026/27; выбор меняет подпись кнопки)
