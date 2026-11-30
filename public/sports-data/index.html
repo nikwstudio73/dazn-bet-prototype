@@ -675,11 +675,25 @@ img{display:block}
 .sc-arrow{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;
   border:1px solid rgba(249,250,250,.1);border-radius:50%;background:rgba(8,14,18,.64);cursor:pointer}
 .sc-arrow img{width:16px;height:16px}
-.sc-season{grid-column:3;justify-self:end;display:flex;align-items:center;gap:6px;
+.sc-season-wrap{grid-column:3;justify-self:end;position:relative}
+.sc-season{display:flex;align-items:center;gap:6px;
   padding:10px 12px 10px 16px;border:1px solid rgba(249,250,250,.2);border-radius:9999px;
   background:none;cursor:pointer;font-family:inherit;font-weight:var(--weight-bold);font-size:14px;
   line-height:1.5;color:var(--semantic-base-text-default);white-space:nowrap}
-.sc-season svg{display:block;flex:0 0 20px}
+.sc-season svg{display:block;flex:0 0 20px;transition:transform .15s ease-out}
+.sc-season[aria-expanded="true"] svg{transform:rotate(180deg)}
+/* .Dropdown 11055:14908: 235, p6, gap 4, surface/container-1, обводка 1px
+   border/full-color/subtle, r10, тень 0 4 8 #080E12 16%; пункт .MenuItem/Sub
+   md — 40, p8, r8, 14 Bold; hover — #C3D1DB 10%. Под кнопкой на 8, по правому краю. */
+.sc-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:235px;padding:6px;
+  display:flex;flex-direction:column;gap:4px;background:#0C161C;border:1px solid #202327;
+  border-radius:10px;box-shadow:0 4px 8px rgba(8,14,18,.16);
+  animation:scMenuIn .12s ease-out}
+@keyframes scMenuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sc-opt{height:40px;padding:8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;
+  font-family:inherit;font-weight:var(--weight-bold);font-size:14px;line-height:1.3;color:#F8F8F8}
+.sc-opt:hover,.sc-opt:focus-visible{background:rgba(195,209,219,.1);outline:none}
+@media (prefers-reduced-motion:reduce){.sc-menu{animation:none}.sc-season svg{transition:none}}
 .sc-outer[hidden]{display:none}
 /* день: солид surface/container-1 #0C161C (с 29.11.2026; было 4% белого), r18, p24, g24 */
 .sc-day{display:flex;flex-direction:column;gap:var(--spacer-lg);padding:var(--spacer-lg);
@@ -2066,7 +2080,16 @@ img{display:block}
             <div class="sc-wtab"><b>Matchweek 12</b><span>Nov 27 - Nov 29</span></div>
             <button class="sc-arrow" aria-label="Next matchweek"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
           </div>
-          <button class="sc-season" type="button"><span>Season 2026/27</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="sc-season-wrap">
+            <button class="sc-season" id="scSeason" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="scSeasonMenu"><span>Season 2026/27</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="sc-menu" id="scSeasonMenu" role="listbox" aria-label="Season" hidden>
+              <button class="sc-opt" type="button" role="option" aria-selected="true" data-season="2026/27">2026/27</button>
+              <button class="sc-opt" type="button" role="option" aria-selected="false" data-season="2025/26">2025/26</button>
+              <button class="sc-opt" type="button" role="option" aria-selected="false" data-season="2024/25">2024/25</button>
+              <button class="sc-opt" type="button" role="option" aria-selected="false" data-season="2023/24">2023/24</button>
+              <button class="sc-opt" type="button" role="option" aria-selected="false" data-season="2022/23">2022/23</button>
+            </div>
+          </div>
         </div>
         <section class="sc-day">
           <h2 class="sc-dayh"><b>Friday,</b> <span>Nov 27</span></h2>
@@ -2271,6 +2294,31 @@ img{display:block}
   }
   mF.addEventListener('click', function(){ setMView('full'); });
   mS.addEventListener('click', function(){ setMView('short'); });
+
+  // ---- дропдаун сезона: открыть/закрыть, выбор, Esc, клик снаружи, стрелки ----
+  // (данные стенда — только 2026/27; выбор меняет подпись кнопки)
+  var seasonBtn = document.getElementById('scSeason'), seasonMenu = document.getElementById('scSeasonMenu');
+  if (seasonBtn) {
+    var opts = [].slice.call(seasonMenu.querySelectorAll('.sc-opt'));
+    var openMenu = function(open){
+      seasonMenu.hidden = !open; seasonBtn.setAttribute('aria-expanded', open);
+      if (open) { var sel = seasonMenu.querySelector('[aria-selected="true"]') || opts[0]; sel.focus({preventScroll:true}); }
+    };
+    seasonBtn.addEventListener('click', function(e){ e.stopPropagation(); openMenu(seasonMenu.hidden); });
+    opts.forEach(function(o, i){
+      o.addEventListener('click', function(){
+        opts.forEach(function(x){ x.setAttribute('aria-selected', x === o); });
+        seasonBtn.querySelector('span').textContent = 'Season ' + o.dataset.season;
+        openMenu(false); seasonBtn.focus({preventScroll:true});
+      });
+      o.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(opts.length - 1, i + 1)].focus(); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(0, i - 1)].focus(); }
+      });
+    });
+    document.addEventListener('click', function(e){ if (!seasonMenu.hidden && !seasonMenu.contains(e.target)) openMenu(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !seasonMenu.hidden) { openMenu(false); seasonBtn.focus({preventScroll:true}); } });
+  }
 
   // ---- колокольчик уведомлений: контур ↔ заливка ----
   [].slice.call(document.querySelectorAll('.sc-bell')).forEach(function(b){
