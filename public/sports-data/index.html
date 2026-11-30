@@ -1087,11 +1087,10 @@ html.embed::-webkit-scrollbar{display:none}
   .mt-tiles{display:flex;flex-direction:column;gap:8px}
 
   /* .mobile-schedule-tile 11179:3601 = Scores Match/Tile без odds (токены --tile-* хаба):
-     343 FILL, p12 8, r12, surface/container-1, рамка 0.5 border/transparent-subtle;
+     343 FILL, p12 8, r12, surface/container-1, без обводки;
      колонки: время 45 (p0 12 0 4, gap 2) · команды FILL (gap 6) · gap 8 · watch 81 */
-  /* p 8.5: в Figma обводка 0.5 входит в раскладку — контент 326 от x 8.5 */
-  .mt{display:flex;align-items:center;height:86px;padding:12px 8.5px;border-radius:12px;background:#0C161C;
-    box-shadow:inset 0 0 0 .5px rgba(249,250,250,.1)}
+  /* без обводки (решение Ника 30.11.2026; в Figma была 0.5 border/transparent-subtle) */
+  .mt{display:flex;align-items:center;height:86px;padding:12px 8px;border-radius:12px;background:#0C161C}
   .mt.is-live{background:radial-gradient(37.3% 131% at 0% 37.8%,rgba(209,36,36,0.160) 0.0%,rgba(197,35,36,0.150) 6.2%,rgba(184,34,35,0.140) 12.5%,rgba(172,33,34,0.130) 18.8%,rgba(160,32,34,0.120) 25.0%,rgba(147,32,34,0.110) 31.2%,rgba(135,31,33,0.100) 37.5%,rgba(123,30,32,0.090) 43.8%,rgba(110,29,32,0.080) 50.0%,rgba(98,28,32,0.070) 56.2%,rgba(86,27,31,0.060) 62.5%,rgba(74,26,30,0.050) 68.8%,rgba(61,26,30,0.040) 75.0%,rgba(49,25,30,0.030) 81.2%,rgba(37,24,29,0.020) 87.5%,rgba(24,23,28,0.010) 93.8%,rgba(12,22,28,0.000) 100.0%),#0C161C}
   .mt-time{flex:0 0 45px;width:45px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:2px;padding:0 12px 0 4px}
