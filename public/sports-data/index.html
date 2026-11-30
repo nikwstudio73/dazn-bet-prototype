@@ -691,13 +691,14 @@ img{display:block}
 .sc-tiles{display:flex;flex-direction:column;gap:var(--spacer-md)}
 /* .desktop-schedule-card 11090:725: 88, fill/overlay-1, r12, gap 8 */
 .sc-card{display:flex;align-items:center;gap:var(--spacer-xs);height:88px;
-  border-radius:12px;background:rgba(249,250,250,.04);overflow:hidden}
+  border-radius:12px;background:rgba(249,250,250,.04)}
 /* статус-колонки 152 fixed (padding 16) — центр одинаков во всех стейтах */
 .sc-col{width:152px;flex:0 0 152px;align-self:stretch;display:flex}
 .sc-col-l{flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;
   padding:0 var(--spacer-md)}
 .sc-col-r{align-items:center;justify-content:flex-end;padding-right:var(--spacer-md)}
-.sc-card.is-live .sc-col-l{background:linear-gradient(90deg,rgba(209,36,36,.1),rgba(209,36,36,0))}
+.sc-card.is-live .sc-col-l{background:linear-gradient(90deg,rgba(209,36,36,.1),rgba(209,36,36,0));
+  border-radius:12px 0 0 12px}
 .sc-content{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:var(--spacer-xs)}
 /* .Match/Team: имя heading/h6 + герб 56 (нативный размер логотипа DS), gap 8 */
 .sc-team{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:var(--spacer-xs)}
@@ -753,11 +754,20 @@ img{display:block}
   letter-spacing:.01em;color:#080E12;white-space:nowrap}
 .sc-watch.is-replay{background:rgba(249,250,250,.08);color:#F9FAFA}
 .sc-watch img{width:20px;height:20px}
-.sc-partner{display:flex;flex-direction:column;align-items:center;gap:4px}
-.sc-partner span{font-weight:var(--weight-bold);font-size:12px;line-height:1;
-  letter-spacing:.01em;color:#8D9295;
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
+/* Watch on partner: пилюля 84×40 как Watch Replay (fill/overlay-2), логотип
+   по центру; «Watch on …» — подсказка над пилюлей при наведении/фокусе.
+   Раньше блок был без формы: текст и знак (~50px) висели в слоте 84, правый
+   край уезжал на 17px, зазор до колокольчика 29 вместо 12 (30.11.2026). */
+.sc-partner{position:relative;display:flex;align-items:center;justify-content:center;height:40px;
+  padding:0 10px;border:0;border-radius:var(--round-corners-radius-full);
+  background:rgba(249,250,250,.08);cursor:pointer}
 .sc-partner img{display:block;width:64px;height:24px}
+.sc-partner::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);
+  transform:translate(-50%,4px);padding:6px 10px;border-radius:8px;background:#242D33;
+  font:var(--weight-bold) 12px/1.4 var(--font-primary-font),sans-serif;letter-spacing:.01em;
+  color:var(--semantic-base-text-default);white-space:nowrap;opacity:0;pointer-events:none;
+  transition:opacity .15s linear,transform .15s ease-out;z-index:5}
+.sc-partner:hover::after,.sc-partner:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 
 /* ---------------- HUD для тестирования ---------------- */
 .hud{position:fixed;right:12px;bottom:12px;z-index:200;cursor:pointer;user-select:none;
@@ -2081,7 +2091,7 @@ img{display:block}
                 <div class="sc-zone"><div class="sc-score is-live"><b class="sc-n">1</b><span class="sc-dash">-</span><b class="sc-n">0</b></div></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-coventry-city.png" alt=""></span><span class="sc-tname">Coventry City</span></div>
               </div>
-              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><div class="sc-partner"><span>Watch on</span><img src="assets/schedule/bc-bbc.png" alt="BBC Sport" width="64" height="24"></div></div></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-partner" type="button" data-tip="Watch on BBC Sport" aria-label="Watch on BBC Sport"><img src="assets/schedule/bc-bbc.png" alt="" width="64" height="24"></button></div></div>
             </div>
             <div class="sc-card is-live">
               <div class="sc-col sc-col-l"><span class="sc-min"><i></i>51’</span></div>
@@ -2158,7 +2168,7 @@ img{display:block}
                 <div class="sc-zone"><span class="sc-time">16:30</span></div>
                 <div class="sc-team sc-away"><span class="sc-logo"><img src="assets/schedule/club-manchester-city.png" alt=""></span><span class="sc-tname">Manchester City</span></div>
               </div>
-              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><div class="sc-partner"><span>Watch on</span><img src="assets/schedule/bc-espn.png" alt="ESPN" width="64" height="24"></div></div></div>
+              <div class="sc-col sc-col-r"><div class="sc-actions"><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><button class="sc-partner" type="button" data-tip="Watch on ESPN" aria-label="Watch on ESPN"><img src="assets/schedule/bc-espn.png" alt="" width="64" height="24"></button></div></div>
             </div>
           </div>
         </section>
