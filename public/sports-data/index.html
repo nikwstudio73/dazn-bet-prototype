@@ -4,6 +4,8 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* ?embed — страница открыта внутри телефона-мокапа (режим Mobile на десктопе) */
+if(/[?&]embed(=|&|$)/.test(location.search))document.documentElement.classList.add('embed')</script>
 <title>Sports Data — competition page</title>
 <style>
 /* =====================================================================
@@ -897,6 +899,48 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
    на десктопе не выводятся */
 .mh,.m-list,.sc-mw-dates-m{display:none}
 
+/* ---------------- режим Mobile: телефон-мокап как в прототипе DAZN Bet ----------------
+   Холст surface/container-1, телефон 375×812 (iPhone 13 mini, статус 44, r44) или
+   440×956 (17 Pro Max, статус 62, r55, Dynamic Island), рамка: тень 10 #000 + 1 #333.
+   Масштаб один на оба размера (по большому), телефон по центру окна. */
+.mock{display:none}
+html.is-mock,html.is-mock body{overflow:hidden}
+html.is-mock .frame,html.is-mock .hud{display:none}
+html.is-mock .mock{display:block;position:fixed;inset:0;z-index:300;background:#0C161C}
+.mk-stage{--sb:44px;position:absolute;left:50%;top:0;width:375px;height:812px;transform-origin:top center;
+  transition:width .55s cubic-bezier(.3,.7,.2,1),height .55s cubic-bezier(.3,.7,.2,1),top .55s cubic-bezier(.3,.7,.2,1),transform .55s cubic-bezier(.3,.7,.2,1)}
+.mk-stage.max{--sb:62px;width:440px;height:956px}
+.mk-phone{position:absolute;inset:0;background:#080E12;border-radius:44px;overflow:hidden;overflow:clip;isolation:isolate;
+  box-shadow:0 0 0 10px #000,0 0 0 11px #333,0 8px 24px 11px rgba(0,0,0,.14),0 24px 64px 11px rgba(0,0,0,.16),0 48px 128px 11px rgba(0,0,0,.18)}
+.mk-stage.max .mk-phone{border-radius:55px}
+.mk-status{position:absolute;top:0;left:0;right:0;height:var(--sb);background:#080E12;z-index:2}
+.mk-time{position:absolute;left:21px;top:12px;width:54px;text-align:center;color:#F9FAFA;
+  font:500 15px/21px -apple-system,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.2px}
+.mk-sr{position:absolute;right:14.5px;top:17.3px;width:57px;height:10px}
+.mk-stage.max .mk-time{top:22px;left:32px}
+.mk-stage.max .mk-sr{top:26px;right:28px}
+.mk-island{position:absolute;top:11px;left:50%;width:125px;height:37px;margin-left:-62.5px;border-radius:20px;background:#000;
+  z-index:3;pointer-events:none;opacity:0;transform:scale(.4,.6);transition:opacity .2s,transform .55s cubic-bezier(.3,.7,.2,1)}
+.mk-stage.max .mk-island{opacity:1;transform:none}
+.mk-frame{position:absolute;left:0;top:var(--sb);display:block;width:100%;height:calc(100% - var(--sb));border:0;background:#080E12}
+.mk-hind{position:absolute;left:50%;bottom:8px;width:144px;height:5px;margin-left:-72px;border-radius:100px;background:#AFB3B8;
+  z-index:3;pointer-events:none}
+.mk-bar{position:fixed;top:24px;right:24px;z-index:5;display:flex;gap:8px}
+/* размер телефона — сегмент как .devsw в DAZN Bet, справа снизу */
+.mk-dev{position:fixed;right:24px;bottom:24px;z-index:5;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;
+  padding:4px;border-radius:12px;background:#121E23;box-shadow:0 0 0 1px #242D33}
+.mk-dev button{height:28px;padding:0 12px;border:0;border-radius:8px;background:none;cursor:pointer;
+  font:700 12px/18px var(--font-primary-font),sans-serif;color:#8D9295;white-space:nowrap;transition:background .2s,color .2s}
+.mk-dev button.on{background:rgba(249,250,250,.12);color:#F9FAFA}
+.mk-dev button:not(.on):hover{color:#C5C7CA}
+.view-b{height:30px;padding:0 14px;border:0;border-radius:7px;background:none;cursor:pointer;
+  font:700 13px/1 var(--font-primary-font),sans-serif;color:#C5C7CA}
+.view-b.on{background:#F9FAFA;color:#080E12}
+/* страница внутри телефона: служебной панели и скроллбара нет */
+html.embed .dev-bar{display:none}
+html.embed{scrollbar-width:none}
+html.embed::-webkit-scrollbar{display:none}
+
 /* ---------------- HUD для тестирования ---------------- */
 .hud:not(.on){display:none}
 .hud{position:fixed;right:12px;bottom:12px;z-index:200;cursor:pointer;user-select:none;
@@ -1013,7 +1057,7 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 
   /* служебная панель: только лиги, компактно внизу по центру; A/B на мобиле нет */
   .dev-bar{top:auto;bottom:12px;right:auto;left:50%;transform:translateX(-50%)}
-  .lay-ab{display:none}
+  .lay-ab,.view-sw{display:none}
   .comp-b{height:26px;padding:0 10px;font-size:12px}
 
   /* nav · arrows 11182:337: 64, p0 16, стрелки 32 по краям; тур 16 Bold + даты 12 #8D9295.
@@ -2327,6 +2371,10 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
         <!-- служебные переключатели прототипа: соревнование (?comp=) и вёрстка A/B (?layout=b) -->
         <div class="dev-bar">
           <div class="lay-sw" role="group" aria-label="Competition"><button class="comp-b on" type="button" data-comp="pl" aria-pressed="true">PL</button><button class="comp-b" type="button" data-comp="nfl" aria-pressed="false">NFL</button><button class="comp-b" type="button" data-comp="nba" aria-pressed="false">NBA</button><button class="comp-b" type="button" data-comp="nhl" aria-pressed="false">NHL</button></div>
+          <div class="lay-sw view-sw" role="group" aria-label="View">
+            <button class="view-b on" type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+            <button class="view-b" type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+          </div>
           <div class="lay-sw lay-ab" role="group" aria-label="Layout">
             <button class="lay-b on" type="button" data-lay="a" aria-pressed="true">A · List</button>
             <button class="lay-b" type="button" data-lay="b" aria-pressed="false">B · Cards</button>
@@ -7365,6 +7413,31 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   </div>
 </div>
 
+<!-- режим Mobile на десктопе: телефон как в прототипе DAZN Bet (stage 375×812 /
+     440×956, рамка 10 + 1, статус-бар 9:41), внутри — эта же страница с ?embed;
+     лиги и вид переключаются панелью снаружи телефона -->
+<div class="mock" id="mock" aria-hidden="true">
+  <div class="mk-bar">
+    <div class="lay-sw" role="group" aria-label="Competition"><button class="comp-b on" type="button" data-comp="pl" data-mk="1" aria-pressed="true">PL</button><button class="comp-b" type="button" data-comp="nfl" data-mk="1" aria-pressed="false">NFL</button><button class="comp-b" type="button" data-comp="nba" data-mk="1" aria-pressed="false">NBA</button><button class="comp-b" type="button" data-comp="nhl" data-mk="1" aria-pressed="false">NHL</button></div>
+    <div class="lay-sw view-sw" role="group" aria-label="View">
+      <button class="view-b" type="button" data-view="desktop" aria-pressed="false">Desktop</button>
+      <button class="view-b on" type="button" data-view="mobile" aria-pressed="true">Mobile</button>
+    </div>
+  </div>
+  <div class="mk-stage" id="mkStage">
+    <div class="mk-phone">
+      <div class="mk-island"></div>
+      <div class="mk-status"><span class="mk-time">9:41</span><img class="mk-sr" src="assets/mobile/status_right.svg" alt=""></div>
+      <iframe class="mk-frame" id="mkFrame" title="Mobile view"></iframe>
+      <div class="mk-hind"></div>
+    </div>
+  </div>
+  <div class="mk-dev" role="tablist" aria-label="Phone size">
+    <button role="tab" class="on" type="button" data-dev="mini" aria-selected="true">iPhone 13 mini</button>
+    <button role="tab" type="button" data-dev="max" aria-selected="false">iPhone 17 Pro Max</button>
+  </div>
+</div>
+
 <div class="hud" id="hud" title="клик — спрятать"></div>
 
 <script>
@@ -7571,6 +7644,53 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
     layout(); onScroll();
   }
   compBtns.forEach(function(b){ b.addEventListener('click', function(){ setComp(b.dataset.comp); }); });
+
+  // ---- режим Mobile (?view=mobile): страница в телефоне-мокапе, как в прототипе DAZN Bet ----
+  var EMBED = document.documentElement.classList.contains('embed');
+  var mkFrame = document.getElementById('mkFrame'), mkStage = document.getElementById('mkStage');
+  var DEV = { mini: {w:375, h:812}, max: {w:440, h:956} }, mkDev = 'mini';
+  var curComp = function(){ return document.documentElement.dataset.comp || 'pl'; };
+  function mkFit(){
+    var big = DEV.max, d = DEV[mkDev], ring = 11, below = 64;
+    var s = Math.min(1, (innerHeight - 24 - below) / (big.h + 2 * ring), (innerWidth - 96) / (big.w + 2 * ring));
+    mkStage.style.top = Math.max(24 + ring * s, Math.min((innerHeight - d.h * s) / 2, innerHeight - below - ring * s - d.h * s)) + 'px';
+    mkStage.style.transform = 'translateX(-50%) scale(' + s + ')';
+  }
+  function setMode(m){
+    // на самом телефоне (≤812) рамка не нужна — страница и так мобильная
+    var on = m === 'mobile' && !EMBED && !MQ.matches;
+    document.documentElement.classList.toggle('is-mock', on);
+    document.getElementById('mock').setAttribute('aria-hidden', !on);
+    [].slice.call(document.querySelectorAll('.view-b')).forEach(function(b){
+      var o = b.dataset.view === (on ? 'mobile' : 'desktop'); b.classList.toggle('on', o); b.setAttribute('aria-pressed', o); });
+    if (on) {
+      var src = location.pathname + '?embed&comp=' + curComp();
+      if (!mkFrame.getAttribute('src')) mkFrame.setAttribute('src', src);
+      else mkFrame.contentWindow.postMessage({ comp: curComp() }, location.origin);
+      mkFit();
+    }
+    var u = new URL(location.href);
+    if (on) u.searchParams.set('view', 'mobile'); else u.searchParams.delete('view');
+    if (history.replaceState) history.replaceState(null, '', u.pathname + u.search + u.hash);
+    if (!on) { layout(); onScroll(); }
+  }
+  [].slice.call(document.querySelectorAll('.view-b')).forEach(function(b){
+    b.addEventListener('click', function(){ setMode(b.dataset.view); }); });
+  // лига, выбранная снаружи телефона, — в страницу внутри
+  compBtns.forEach(function(b){ b.addEventListener('click', function(){
+    if (document.documentElement.classList.contains('is-mock') && mkFrame.contentWindow)
+      mkFrame.contentWindow.postMessage({ comp: b.dataset.comp }, location.origin);
+  }); });
+  if (EMBED) window.addEventListener('message', function(e){
+    if (e.origin === location.origin && e.data && e.data.comp) setComp(e.data.comp);
+  });
+  var devBtns = [].slice.call(document.querySelectorAll('.mk-dev button'));
+  devBtns.forEach(function(b){ b.addEventListener('click', function(){
+    mkDev = b.dataset.dev;
+    devBtns.forEach(function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    mkStage.classList.toggle('max', mkDev === 'max'); mkFit();
+  }); });
+  window.addEventListener('resize', function(){ if (document.documentElement.classList.contains('is-mock')) mkFit(); });
   mSeasonBtn.addEventListener('click', function(e){
     e.stopPropagation();
     var act = compEls.filter(function(x){ return !x.hidden; })[0];
@@ -7581,6 +7701,8 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   if (MQ.addEventListener) MQ.addEventListener('change', mqOn); else if (MQ.addListener) MQ.addListener(mqOn);
   var mc = location.search.match(/[?&]comp=(\w+)/);
   setComp(mc ? mc[1] : 'pl');
+  // ?view=mobile — после выбора лиги, чтобы телефон открылся с ней же
+  if (/[?&]view=mobile(&|$)/.test(location.search) && !EMBED) setMode('mobile');
 
   // ---- колокольчик уведомлений: контур ↔ заливка ----
   [].slice.call(document.querySelectorAll('.sc-bell, .mt-bell')).forEach(function(b){
