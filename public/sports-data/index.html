@@ -817,7 +817,8 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .scb-row .sc-logo{transform:scale(.7143);transform-origin:0 0;margin:0 -16px -16px 0}
 .scb-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-weight:var(--weight-bold);font-size:16px;line-height:1.38;color:var(--semantic-base-text-default)}
-.scb-score{min-width:20px;text-align:right;font-weight:var(--weight-bold);font-size:24px;line-height:1.32;
+/* цифра на одной оси с колокольчиком (36): min 36, по центру (01.12.2026, как атом .Match/Score value) */
+.scb-score{min-width:36px;text-align:center;font-weight:var(--weight-bold);font-size:24px;line-height:1.32;
   color:var(--semantic-base-text-default)}
 .scb-score.sc-lose{color:#8D9295}
 /* проигравшая команда — имя text/tertiary #8D9295 (01.12.2026) */
