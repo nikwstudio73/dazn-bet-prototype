@@ -729,8 +729,10 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .sc-wtab .sc-wt{display:flex;align-items:center;gap:4px}
 .sc-wchev{display:block;flex:0 0 16px;transition:transform .15s ease-out}
 .sc-wtab[aria-expanded="true"] .sc-wchev{transform:rotate(180deg)}
-.sc-wtab:hover,.sc-wtab[aria-expanded="true"]{background:rgba(195,209,219,.1)}
-.sc-wtab:active{background:rgba(195,209,219,.16)}
+/* ховер — только на тексте (01.12.2026): без плашки, текст и шеврон чуть гаснут, как ссылки шапки */
+.sc-wtab .sc-wt,.sc-wtab .sc-mw-dates{transition:opacity .15s linear}
+.sc-wtab:hover .sc-wt,.sc-wtab:hover .sc-mw-dates{opacity:.72}
+.sc-wtab:active .sc-wt,.sc-wtab:active .sc-mw-dates{opacity:.56}
 /* меню туров: по центру под заголовком, пункт = название + даты справа */
 .sc-rmenu{left:50%;right:auto;width:280px;transform:translateX(-50%);animation:scRMenuIn .12s ease-out}
 @keyframes scRMenuIn{from{opacity:0;transform:translate(-50%,-4px)}to{opacity:1;transform:translate(-50%,0)}}
