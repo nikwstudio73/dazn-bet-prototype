@@ -917,6 +917,18 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
    12 UPPER #C5C7CA, колокольчик 38 внизу (у прошедших нет). Превью — фото + 27%
    чёрного, по центру Play 36. */
 .f1{display:flex;flex-direction:column;gap:32px;max-width:844px}
+.f1[hidden]{display:none}
+/* фильтр Upcoming / Previous (11184:50690) — только у текущего Гран-при: строка 64,
+   линия снизу 1px 20% белого; таб 120×63, 16 Bold; выбранный #F9FAFA + полоса 2px,
+   невыбранный #C5C7CA. Стоит сразу под строкой Гран-при и прилипает под ней. У F1
+   линия строки Гран-при убрана — линию даёт фильтр (у этапов без фильтра её нет, как в макете) */
+.sc-comp[data-comp="f1"] .sc-week{border-bottom-color:transparent}
+.f1-filter{position:sticky;top:calc(var(--strip-bottom,140px) + var(--week-h,82px));z-index:39;display:flex;height:64px;
+  margin-top:-24px;box-shadow:inset 0 -1px 0 rgba(249,250,250,.2);background:var(--semantic-base-surface-full-color-default)}
+.f1-tab{width:120px;height:63px;padding:8px 12px;border:0;background:none;cursor:pointer;
+  font-family:inherit;font-weight:var(--weight-bold);font-size:16px;line-height:normal;color:#C5C7CA}
+.f1-tab.on{color:#F9FAFA;box-shadow:inset 0 -2px 0 #F9FAFA}
+.f1-tab:not(.on):hover{color:#F9FAFA}
 .f1-day{display:flex;gap:20px;align-items:flex-start}
 .f1-date{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .f1-dn{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -7469,7 +7481,7 @@ html.embed::-webkit-scrollbar{display:none}
         <div class="sc-week">
           <div class="sc-wnav">
             <button class="sc-arrow sc-prev" type="button" aria-label="Previous Grand Prix"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
-            <div class="sc-wtab" aria-live="polite"><b class="sc-mw-title">Qatar Grand Prix</b><span class="sc-mw-dates">Round 23 · Nov 27 - Nov 29</span><span class="sc-mw-dates-m">Round 23 · Nov 27 – Nov 29</span></div>
+            <div class="sc-wtab" aria-live="polite"><b class="sc-mw-title">Qatar Grand Prix</b><span class="sc-mw-dates">Round 23 · Nov 26 - Nov 29</span><span class="sc-mw-dates-m">Round 23 · Nov 26 – Nov 29</span></div>
             <button class="sc-arrow sc-next" type="button" aria-label="Next Grand Prix"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
           </div>
           <div class="sc-season-wrap">
@@ -7483,18 +7495,43 @@ html.embed::-webkit-scrollbar{display:none}
             </div>
           </div>
         </div>
-        <div class="sc-mw" data-title="Las Vegas Grand Prix" data-dates="Round 22 · Nov 20 - Nov 22" hidden>
+        <div class="sc-mw" data-title="Las Vegas Grand Prix" data-dates="Round 22 · Nov 19 - Nov 22" hidden>
          <div class="f1">
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">19</b></div><span class="f1-wd">THU</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Drivers&#x27; Press Conference | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Drivers&#x27; Press Conference | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">The Paddock: Weekend Preview | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch The Paddock: Weekend Preview | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
           <section class="f1-day">
             <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">20</b></div><span class="f1-wd">FRI</span></div>
             <div class="f1-rows">
             <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Pre-Session Show | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Pre-Session Show | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
               <div class="f1-txt"><div><h3 class="f1-t">Free Practice 1 | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
-              <button class="f1-th" type="button" aria-label="Watch Free Practice 1 | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 1 | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Team Principals&#x27; Press Conference | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Team Principals&#x27; Press Conference | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             <article class="f1-row is-ft">
               <div class="f1-txt"><div><h3 class="f1-t">Free Practice 2 | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
               <button class="f1-th" type="button" aria-label="Watch Free Practice 2 | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Practice Analysis | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Practice Analysis | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             </div>
           </section>
@@ -7502,12 +7539,32 @@ html.embed::-webkit-scrollbar{display:none}
             <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">21</b></div><span class="f1-wd">SAT</span></div>
             <div class="f1-rows">
             <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Pre-Session Show | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Pre-Session Show | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
               <div class="f1-txt"><div><h3 class="f1-t">Free Practice 3 | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
-              <button class="f1-th" type="button" aria-label="Watch Free Practice 3 | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 3 | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Paddock Interviews | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Paddock Interviews | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Qualifying Build-Up | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Qualifying Build-Up | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             <article class="f1-row is-ft">
               <div class="f1-txt"><div><h3 class="f1-t">Qualifying | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
-              <button class="f1-th" type="button" aria-label="Watch Qualifying | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+              <button class="f1-th" type="button" aria-label="Watch Qualifying | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Post-Qualifying Press Conference | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Post-Qualifying Press Conference | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Qualifying Analysis | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Qualifying Analysis | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             </div>
           </section>
@@ -7515,38 +7572,61 @@ html.embed::-webkit-scrollbar{display:none}
             <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">22</b></div><span class="f1-wd">SUN</span></div>
             <div class="f1-rows">
             <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Grid Walk &amp; Race Build-Up | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Grid Walk &amp; Race Build-Up | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
               <div class="f1-txt"><div><h3 class="f1-t">Race | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
-              <button class="f1-th" type="button" aria-label="Watch Race | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+              <button class="f1-th" type="button" aria-label="Watch Race | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Podium &amp; Post-Race Interviews | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Podium &amp; Post-Race Interviews | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Race Analysis | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Race Analysis | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Post-Race Press Conference | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Post-Race Press Conference | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             </div>
           </section>
          </div>
         </div>
-        <div class="sc-mw" data-title="Qatar Grand Prix" data-dates="Round 23 · Nov 27 - Nov 29">
-         <div class="f1">
-          <section class="f1-day">
-            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">27</b></div><span class="f1-wd">FRI</span></div>
-            <div class="f1-rows">
-            <article class="f1-row is-ft">
-              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 1 | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
-              <button class="f1-th" type="button" aria-label="Watch Free Practice 1 | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
-            </article>
-            <article class="f1-row is-ft">
-              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 2 | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
-              <button class="f1-th" type="button" aria-label="Watch Free Practice 2 | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
-            </article>
-            </div>
-          </section>
+        <div class="sc-mw" data-title="Qatar Grand Prix" data-dates="Round 23 · Nov 26 - Nov 29">
+         <div class="f1-filter" role="tablist" aria-label="Broadcasts">
+           <button class="f1-tab on" type="button" role="tab" aria-selected="true" data-f="up">Upcoming</button>
+           <button class="f1-tab" type="button" role="tab" aria-selected="false" data-f="prev">Previous</button>
+         </div>
+         <div class="f1" data-f="up">
           <section class="f1-day is-today">
             <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">28</b></div><span class="f1-wd">TODAY</span></div>
             <div class="f1-rows">
             <article class="f1-row is-live">
               <div class="f1-txt"><div><h3 class="f1-t">Free Practice 3 | Qatar Airways Qatar Grand Prix</h3><p class="f1-s"><i></i>LIVE NOW</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
-              <button class="f1-th" type="button" aria-label="Watch Free Practice 3 | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 3 | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Paddock Interviews | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE TODAY AT 16:45</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Paddock Interviews | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Qualifying Build-Up | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE THIS EVENING AT 18:30</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Qualifying Build-Up | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             <article class="f1-row is-time">
               <div class="f1-txt"><div><h3 class="f1-t">Qualifying | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE THIS EVENING AT 19:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
               <button class="f1-th" type="button" aria-label="Watch Qualifying | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Post-Qualifying Press Conference | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE THIS EVENING AT 20:15</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Post-Qualifying Press Conference | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Qualifying Analysis | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE THIS EVENING AT 20:45</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Qualifying Analysis | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             </div>
           </section>
@@ -7554,25 +7634,115 @@ html.embed::-webkit-scrollbar{display:none}
             <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">29</b></div><span class="f1-wd">SUN</span></div>
             <div class="f1-rows">
             <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Grid Walk &amp; Race Build-Up | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE TOMORROW AT 13:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Grid Walk &amp; Race Build-Up | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
               <div class="f1-txt"><div><h3 class="f1-t">Race | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE TOMORROW AT 14:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
-              <button class="f1-th" type="button" aria-label="Watch Race | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+              <button class="f1-th" type="button" aria-label="Watch Race | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Podium &amp; Post-Race Interviews | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE TOMORROW AT 16:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Podium &amp; Post-Race Interviews | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Race Analysis | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE TOMORROW AT 16:30</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Race Analysis | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Post-Race Press Conference | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE TOMORROW AT 17:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Post-Race Press Conference | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+         </div>
+         <div class="f1" data-f="prev" hidden>
+          <section class="f1-day is-today">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">28</b></div><span class="f1-wd">TODAY</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Pre-Session Show | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Pre-Session Show | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">27</b></div><span class="f1-wd">FRI</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Practice Analysis | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Practice Analysis | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 2 | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 2 | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Team Principals&#x27; Press Conference | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Team Principals&#x27; Press Conference | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 1 | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 1 | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Pre-Session Show | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Pre-Session Show | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">26</b></div><span class="f1-wd">THU</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">The Paddock: Weekend Preview | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch The Paddock: Weekend Preview | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Drivers&#x27; Press Conference | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Drivers&#x27; Press Conference | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             </div>
           </section>
          </div>
         </div>
-        <div class="sc-mw" data-title="Abu Dhabi Grand Prix" data-dates="Round 24 · Dec 4 - Dec 6" hidden>
+        <div class="sc-mw" data-title="Abu Dhabi Grand Prix" data-dates="Round 24 · Dec 3 - Dec 6" hidden>
          <div class="f1">
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">DEC</b><b class="f1-num">3</b></div><span class="f1-wd">THU</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Drivers&#x27; Press Conference | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · THU 3 DEC AT 09:30</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Drivers&#x27; Press Conference | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">The Paddock: Weekend Preview | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · THU 3 DEC AT 14:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch The Paddock: Weekend Preview | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
           <section class="f1-day">
             <div class="f1-date"><div class="f1-dn"><b class="f1-mon">DEC</b><b class="f1-num">4</b></div><span class="f1-wd">FRI</span></div>
             <div class="f1-rows">
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Pre-Session Show | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · FRI 4 DEC AT 09:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Pre-Session Show | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
             <article class="f1-row is-time">
               <div class="f1-txt"><div><h3 class="f1-t">Free Practice 1 | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · FRI 4 DEC AT 09:30</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
               <button class="f1-th" type="button" aria-label="Watch Free Practice 1 | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Team Principals&#x27; Press Conference | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · FRI 4 DEC AT 11:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Team Principals&#x27; Press Conference | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
               <div class="f1-txt"><div><h3 class="f1-t">Free Practice 2 | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · FRI 4 DEC AT 13:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
-              <button class="f1-th" type="button" aria-label="Watch Free Practice 2 | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 2 | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Practice Analysis | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · FRI 4 DEC AT 14:15</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Practice Analysis | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             </div>
           </section>
@@ -7580,12 +7750,32 @@ html.embed::-webkit-scrollbar{display:none}
             <div class="f1-date"><div class="f1-dn"><b class="f1-mon">DEC</b><b class="f1-num">5</b></div><span class="f1-wd">SAT</span></div>
             <div class="f1-rows">
             <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Pre-Session Show | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SAT 5 DEC AT 10:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Pre-Session Show | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
               <div class="f1-txt"><div><h3 class="f1-t">Free Practice 3 | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SAT 5 DEC AT 10:30</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
-              <button class="f1-th" type="button" aria-label="Watch Free Practice 3 | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 3 | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Paddock Interviews | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SAT 5 DEC AT 11:45</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Paddock Interviews | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Qualifying Build-Up | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SAT 5 DEC AT 13:30</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Qualifying Build-Up | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             <article class="f1-row is-time">
               <div class="f1-txt"><div><h3 class="f1-t">Qualifying | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SAT 5 DEC AT 14:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
               <button class="f1-th" type="button" aria-label="Watch Qualifying | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Post-Qualifying Press Conference | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SAT 5 DEC AT 15:15</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Post-Qualifying Press Conference | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Qualifying Analysis | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SAT 5 DEC AT 15:45</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Qualifying Analysis | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             </div>
           </section>
@@ -7593,8 +7783,24 @@ html.embed::-webkit-scrollbar{display:none}
             <div class="f1-date"><div class="f1-dn"><b class="f1-mon">DEC</b><b class="f1-num">6</b></div><span class="f1-wd">SUN</span></div>
             <div class="f1-rows">
             <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Grid Walk &amp; Race Build-Up | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SUN 6 DEC AT 12:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Grid Walk &amp; Race Build-Up | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
               <div class="f1-txt"><div><h3 class="f1-t">Race | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SUN 6 DEC AT 13:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
-              <button class="f1-th" type="button" aria-label="Watch Race | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+              <button class="f1-th" type="button" aria-label="Watch Race | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Podium &amp; Post-Race Interviews | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SUN 6 DEC AT 15:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Podium &amp; Post-Race Interviews | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Race Analysis | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SUN 6 DEC AT 15:30</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Race Analysis | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s4.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Post-Race Press Conference | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SUN 6 DEC AT 16:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Post-Race Press Conference | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
             </article>
             </div>
           </section>
@@ -7667,6 +7873,8 @@ html.embed::-webkit-scrollbar{display:none}
     document.documentElement.style.setProperty('--cover-h', coverH + 'px');
     // низ полосы табов в припине — сюда прилипает хедер тура в Schedule
     document.documentElement.style.setProperty('--strip-bottom', (TB() + strip.offsetHeight) + 'px');
+    // высота строки тура / Гран-при — под ней прилипает фильтр F1 Upcoming / Previous
+    if (week) document.documentElement.style.setProperty('--week-h', week.offsetHeight + 'px');
   }
 
   // ---- переключение вью: Schedule (по умолчанию, как в макете) / Table ----
@@ -7904,6 +8112,23 @@ html.embed::-webkit-scrollbar{display:none}
   setComp(mc ? mc[1] : 'pl');
   // ?view=mobile — после выбора лиги, чтобы телефон открылся с ней же
   if (/[?&]view=mobile(&|$)/.test(location.search) && !EMBED) setMode('mobile');
+
+  // ---- F1: фильтр Upcoming / Previous на текущем Гран-при ----
+  [].slice.call(document.querySelectorAll('.f1-filter')).forEach(function(bar){
+    var page = bar.parentNode, tabs = [].slice.call(bar.querySelectorAll('.f1-tab'));
+    tabs.forEach(function(t){ t.addEventListener('click', function(){
+      tabs.forEach(function(x){ var on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+      [].slice.call(page.querySelectorAll('.f1[data-f]')).forEach(function(l){ l.hidden = l.dataset.f !== t.dataset.f; });
+      // фильтр прилип — вернуть к началу списка, чтобы первая трансляция была видна
+      var bt = bar.getBoundingClientRect().top;
+      if (bt <= TB() + strip.offsetHeight + (week ? week.offsetHeight : 0) + 0.5) {
+        var list = page.querySelector('.f1[data-f]:not([hidden])');
+        window.scrollTo(0, list.getBoundingClientRect().top + window.scrollY
+          - (TB() + strip.offsetHeight + (week ? week.offsetHeight : 0) + bar.offsetHeight + 24));
+      }
+      onScroll();
+    }); });
+  });
 
   // ---- колокольчик уведомлений: контур ↔ заливка ----
   [].slice.call(document.querySelectorAll('.sc-bell, .mt-bell')).forEach(function(b){
