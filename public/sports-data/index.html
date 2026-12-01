@@ -124,6 +124,20 @@ html[data-comp="nhl"] :is(.bg-img,.cover-img,.cbg-img){
   background-repeat:no-repeat;background-position:left top,left top;
   background-size:100% var(--hero-h),100% var(--hero-h)}
 .hero-logo{object-fit:contain}
+/* F1 (hero-section 11214:47762): реальное фото из макета, кроп как CROP-заливка, те же
+   три градиента кадра, что у АПЛ; лого F1 — 35.7 в боксе 56 */
+html[data-comp="f1"] :is(.bg-img,.cover-img,.cbg-img){
+  background-image:
+    linear-gradient(to right,rgba(14,15,15,.9) 0%,rgba(14,15,15,.5) 50%,rgba(14,15,15,0) 70%),
+    linear-gradient(to bottom,rgba(7,12,15,.826) 0%,rgba(6,11,14,.75) 1.77%,rgba(4,7,9,.5) 7.6%,
+      rgba(2,4,5,.25) 13.44%,rgba(0,0,0,0) 19.27%),
+    linear-gradient(to bottom,rgba(0,0,0,0) 60.03%,rgba(2,4,5,.25) 68.53%,rgba(4,7,9,.5) 77.02%,
+      rgba(6,11,14,.75) 85.51%,#080E12 94%),
+    url("assets/f1/hero-f1-raw.jpg"),url("assets/f1/hero-f1-raw-edge.png");
+  background-repeat:no-repeat;
+  background-position:left top,left top,left top,right top,left top;
+  background-size:100% var(--hero-h),100% var(--hero-h),100% var(--hero-h),auto var(--hero-h),100% var(--hero-h)}
+html[data-comp="f1"] .hero-logo{width:56px;height:56px;padding:0 10.15px}
 /* padding, а не margin-top у .stack: топбар fixed и hero absolute вне потока,
    margin первого потокового ребёнка схлопнулся бы через .frame-in и сдвинул кадр */
 /* табы — низ hero: 628 − 80 = 548 на 1440×900 */
@@ -895,6 +909,40 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   transition:opacity .15s linear,transform .15s ease-out;z-index:5}
 .sc-partner:hover::after,.sc-partner:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 
+/* ---------------- F1 (макет F1 v.3 11214:47761) ----------------
+   Дни: колонка даты 64 слева (месяц 12 Bold UPPER, число 28 Bold, день недели 12
+   UPPER #8D9295; сегодня — жёлтые #F7FF1A / #FBED7D), gap 20, справа сессии 760:
+   строка 128 (текст FILL + превью 228×128 r4, gap 12), между строками линия 1px
+   20% белого с отступами 20; дни через 32. Заголовок сессии 20 Bold, подстрочник
+   12 UPPER #C5C7CA, колокольчик 38 внизу (у прошедших нет). Превью — фото + 27%
+   чёрного, по центру Play 36. */
+.f1{display:flex;flex-direction:column;gap:32px;max-width:844px}
+.f1-day{display:flex;gap:20px;align-items:flex-start}
+.f1-date{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.f1-dn{display:flex;flex-direction:column;align-items:center;gap:2px}
+.f1-mon,.f1-wd{font-size:12px;line-height:15px;letter-spacing:.01em;text-transform:uppercase}
+.f1-mon{font-weight:var(--weight-bold);color:#FFFFFF}
+.f1-num{font-weight:var(--weight-bold);font-size:28px;line-height:26px;color:#FFFFFF}
+.f1-wd{font-weight:400;color:#8D9295}
+.f1-day.is-today .f1-mon,.f1-day.is-today .f1-num{color:#F7FF1A}
+.f1-day.is-today .f1-wd{color:#FBED7D}
+.f1-rows{flex:1 1 760px;min-width:0;display:flex;flex-direction:column}
+.f1-row{display:flex;gap:12px;height:128px}
+.f1-row+.f1-row{margin-top:40px;position:relative}
+.f1-row+.f1-row::before{content:"";position:absolute;left:0;right:0;top:-20.5px;height:1px;background:rgba(249,250,250,.2)}
+.f1-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.f1-t{margin:0;font-weight:var(--weight-bold);font-size:20px;line-height:1.38;color:#FFFFFF}
+.f1-s{display:flex;align-items:center;gap:6px;margin:0;font-weight:400;font-size:12px;line-height:15px;letter-spacing:.01em;
+  text-transform:uppercase;color:#C5C7CA}
+/* идёт сейчас: красная точка и белый текст */
+.f1-s i{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#D12424}
+.f1-row.is-live .f1-s{color:#F9FAFA;font-weight:var(--weight-bold)}
+.f1-th{flex:0 0 228px;width:228px;height:128px;padding:0;border:0;border-radius:4px;cursor:pointer;
+  background-position:center;background-size:cover;display:flex;align-items:center;justify-content:center}
+.f1-play{width:36px;height:36px;border-radius:50%;background:#F9FAFA;display:flex;align-items:center;justify-content:center;
+  padding-left:1.3px;-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px)}
+.f1-play img{width:20px;height:20px}
+
 /* мобильные части (шапка Scores, список .mobile-schedule-tile, даты с тире) —
    на десктопе не выводятся */
 .mh,.m-list,.sc-mw-dates-m{display:none}
@@ -1127,6 +1175,18 @@ html.embed::-webkit-scrollbar{display:none}
   .mt-watch.is-partner{gap:8px;padding:0 4px 3px 12px}
   .mt-on{color:#8D9295}
   .mt-watch.is-partner img{width:64px;height:24px}
+  /* F1 на мобиле ещё не проектировался (1.12.2026) — только не ломаем: превью меньше */
+  .f1{padding:8px 0 40px;gap:24px}
+  .f1-day{gap:12px}
+  .f1-date{flex-basis:40px}
+  .f1-row{height:auto;min-height:68px}
+  .f1-row+.f1-row{margin-top:33px}
+  .f1-row+.f1-row::before{top:-17px}
+  .f1-t{font-size:14px}
+  .f1-txt{gap:8px}
+  .f1-th{flex-basis:120px;width:120px;height:68px}
+  .f1-row .sc-bell{width:32px;height:32px;flex-basis:32px}
+  .f1-row .sc-bell i{left:6px;top:6px}
 }
 </style>
 </head>
@@ -2369,7 +2429,7 @@ html.embed::-webkit-scrollbar{display:none}
       <div class="sc-outer" id="viewSchedule">
         <!-- служебные переключатели прототипа: соревнование (?comp=) и вёрстка A/B (?layout=b) -->
         <div class="dev-bar">
-          <div class="lay-sw" role="group" aria-label="Competition"><button class="comp-b on" type="button" data-comp="pl" aria-pressed="true">PL</button><button class="comp-b" type="button" data-comp="nfl" aria-pressed="false">NFL</button><button class="comp-b" type="button" data-comp="nba" aria-pressed="false">NBA</button><button class="comp-b" type="button" data-comp="nhl" aria-pressed="false">NHL</button></div>
+          <div class="lay-sw" role="group" aria-label="Competition"><button class="comp-b on" type="button" data-comp="pl" aria-pressed="true">PL</button><button class="comp-b" type="button" data-comp="nfl" aria-pressed="false">NFL</button><button class="comp-b" type="button" data-comp="nba" aria-pressed="false">NBA</button><button class="comp-b" type="button" data-comp="nhl" aria-pressed="false">NHL</button><button class="comp-b" type="button" data-comp="f1" aria-pressed="false">F1</button></div>
           <div class="lay-sw view-sw" role="group" aria-label="View">
             <button class="view-b on" type="button" data-view="desktop" aria-pressed="true">Desktop</button>
             <button class="view-b" type="button" data-view="mobile" aria-pressed="false">Mobile</button>
@@ -7404,6 +7464,148 @@ html.embed::-webkit-scrollbar{display:none}
           <button class="sc-empty-btn" type="button">Back to 2026-27</button>
         </div>
       </div>
+      <div class="sc-comp" data-comp="f1" data-season="2026" hidden>
+        <!-- хедер: туры по центру, сезон справа -->
+        <div class="sc-week">
+          <div class="sc-wnav">
+            <button class="sc-arrow sc-prev" type="button" aria-label="Previous Grand Prix"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
+            <div class="sc-wtab" aria-live="polite"><b class="sc-mw-title">Qatar Grand Prix</b><span class="sc-mw-dates">Round 23 · Nov 27 - Nov 29</span><span class="sc-mw-dates-m">Round 23 · Nov 27 – Nov 29</span></div>
+            <button class="sc-arrow sc-next" type="button" aria-label="Next Grand Prix"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
+          </div>
+          <div class="sc-season-wrap">
+            <button class="sc-season" type="button" aria-haspopup="listbox" aria-expanded="false"><span>Season 2026</span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="sc-menu" role="listbox" aria-label="Season" hidden>
+              <button class="sc-opt" type="button" role="option" aria-selected="true" data-season="2026">2026</button>
+              <button class="sc-opt" type="button" role="option" aria-selected="false" data-season="2025">2025</button>
+              <button class="sc-opt" type="button" role="option" aria-selected="false" data-season="2024">2024</button>
+              <button class="sc-opt" type="button" role="option" aria-selected="false" data-season="2023">2023</button>
+              <button class="sc-opt" type="button" role="option" aria-selected="false" data-season="2022">2022</button>
+            </div>
+          </div>
+        </div>
+        <div class="sc-mw" data-title="Las Vegas Grand Prix" data-dates="Round 22 · Nov 20 - Nov 22" hidden>
+         <div class="f1">
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">20</b></div><span class="f1-wd">FRI</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 1 | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 1 | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 2 | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 2 | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">21</b></div><span class="f1-wd">SAT</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 3 | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 3 | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Qualifying | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Qualifying | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">22</b></div><span class="f1-wd">SUN</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Race | Heineken Las Vegas Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Race | Heineken Las Vegas Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+         </div>
+        </div>
+        <div class="sc-mw" data-title="Qatar Grand Prix" data-dates="Round 23 · Nov 27 - Nov 29">
+         <div class="f1">
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">27</b></div><span class="f1-wd">FRI</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 1 | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 1 | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-ft">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 2 | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH REPLAY</p></div></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 2 | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+          <section class="f1-day is-today">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">28</b></div><span class="f1-wd">TODAY</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-live">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 3 | Qatar Airways Qatar Grand Prix</h3><p class="f1-s"><i></i>LIVE NOW</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 3 | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Qualifying | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE THIS EVENING AT 19:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Qualifying | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">NOV</b><b class="f1-num">29</b></div><span class="f1-wd">SUN</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Race | Qatar Airways Qatar Grand Prix</h3><p class="f1-s">WATCH LIVE TOMORROW AT 14:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Race | Qatar Airways Qatar Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+         </div>
+        </div>
+        <div class="sc-mw" data-title="Abu Dhabi Grand Prix" data-dates="Round 24 · Dec 4 - Dec 6" hidden>
+         <div class="f1">
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">DEC</b><b class="f1-num">4</b></div><span class="f1-wd">FRI</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 1 | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · FRI 4 DEC AT 09:30</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 1 | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 2 | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · FRI 4 DEC AT 13:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 2 | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">DEC</b><b class="f1-num">5</b></div><span class="f1-wd">SAT</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Free Practice 3 | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SAT 5 DEC AT 10:30</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Free Practice 3 | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s1.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Qualifying | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SAT 5 DEC AT 14:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Qualifying | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s2.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+          <section class="f1-day">
+            <div class="f1-date"><div class="f1-dn"><b class="f1-mon">DEC</b><b class="f1-num">6</b></div><span class="f1-wd">SUN</span></div>
+            <div class="f1-rows">
+            <article class="f1-row is-time">
+              <div class="f1-txt"><div><h3 class="f1-t">Race | Etihad Airways Abu Dhabi Grand Prix</h3><p class="f1-s">WATCH LIVE · SUN 6 DEC AT 13:00</p></div><button class="sc-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+              <button class="f1-th" type="button" aria-label="Watch Race | Etihad Airways Abu Dhabi Grand Prix" style="background-image:linear-gradient(rgba(0,0,0,.27),rgba(0,0,0,.27)),url(assets/f1/thumb-s3.jpg)"><span class="f1-play"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"></span></button>
+            </article>
+            </div>
+          </section>
+         </div>
+        </div>
+        <div class="sc-empty" hidden>
+          <b class="sc-empty-title">No fixtures for this season</b>
+          <span>This prototype only has the 2026 season.</span>
+          <button class="sc-empty-btn" type="button">Back to 2026</button>
+        </div>
+      </div>
       </div>
 
 
@@ -7417,7 +7619,7 @@ html.embed::-webkit-scrollbar{display:none}
      лиги и вид переключаются панелью снаружи телефона -->
 <div class="mock" id="mock" aria-hidden="true">
   <div class="mk-bar">
-    <div class="lay-sw" role="group" aria-label="Competition"><button class="comp-b on" type="button" data-comp="pl" data-mk="1" aria-pressed="true">PL</button><button class="comp-b" type="button" data-comp="nfl" data-mk="1" aria-pressed="false">NFL</button><button class="comp-b" type="button" data-comp="nba" data-mk="1" aria-pressed="false">NBA</button><button class="comp-b" type="button" data-comp="nhl" data-mk="1" aria-pressed="false">NHL</button></div>
+    <div class="lay-sw" role="group" aria-label="Competition"><button class="comp-b on" type="button" data-comp="pl" data-mk="1" aria-pressed="true">PL</button><button class="comp-b" type="button" data-comp="nfl" data-mk="1" aria-pressed="false">NFL</button><button class="comp-b" type="button" data-comp="nba" data-mk="1" aria-pressed="false">NBA</button><button class="comp-b" type="button" data-comp="nhl" data-mk="1" aria-pressed="false">NHL</button><button class="comp-b" type="button" data-comp="f1" data-mk="1" aria-pressed="false">F1</button></div>
     <div class="lay-sw view-sw" role="group" aria-label="View">
       <button class="view-b" type="button" data-view="desktop" aria-pressed="false">Desktop</button>
       <button class="view-b on" type="button" data-view="mobile" aria-pressed="true">Mobile</button>
@@ -7615,7 +7817,7 @@ html.embed::-webkit-scrollbar{display:none}
   var mSeasonWrap = document.getElementById('mSeasonWrap');
   var compEls = [].slice.call(document.querySelectorAll('.sc-comp'));
   compEls.forEach(initComp);
-  var HERO = {"pl": {"name": "Premier League", "sub": "Arsenal - Manchester City | Sunday, 16:30", "logo": "assets/pl/pl-logo.png", "mlogo": "assets/mobile/pl-logo-mobile.png"}, "nfl": {"name": "NFL", "sub": "Cincinnati Bengals - Pittsburgh Steelers | Today, 21:05", "logo": "assets/logos/leagues/nfl.svg", "mlogo": "assets/logos/leagues/nfl.svg"}, "nba": {"name": "NBA", "sub": "Memphis Grizzlies - Washington Wizards | Today, 02:00", "logo": "assets/logos/leagues/nba.svg", "mlogo": "assets/logos/leagues/nba.svg"}, "nhl": {"name": "NHL", "sub": "Pittsburgh Penguins - New York Islanders | Today, 02:00", "logo": "assets/logos/leagues/nhl.svg", "mlogo": "assets/logos/leagues/nhl.svg"}};
+  var HERO = {"pl": {"name": "Premier League", "sub": "Arsenal - Manchester City | Sunday, 16:30", "logo": "assets/pl/pl-logo.png", "mlogo": "assets/mobile/pl-logo-mobile.png"}, "nfl": {"name": "NFL", "sub": "Cincinnati Bengals - Pittsburgh Steelers | Today, 21:05", "logo": "assets/logos/leagues/nfl.svg", "mlogo": "assets/logos/leagues/nfl.svg"}, "nba": {"name": "NBA", "sub": "Memphis Grizzlies - Washington Wizards | Today, 02:00", "logo": "assets/logos/leagues/nba.svg", "mlogo": "assets/logos/leagues/nba.svg"}, "nhl": {"name": "NHL", "sub": "Pittsburgh Penguins - New York Islanders | Today, 02:00", "logo": "assets/logos/leagues/nhl.svg", "mlogo": "assets/logos/leagues/nhl.svg"}, "f1": {"name": "F1", "sub": "Qatar Grand Prix | Race Sunday at 2:00 PM", "logo": "assets/f1/f1-logo.svg", "mlogo": "assets/f1/f1-logo.svg"}};
   var compBtns = [].slice.call(document.querySelectorAll('.comp-b'));
   function setComp(k){
     if (!HERO[k]) k = 'pl';
