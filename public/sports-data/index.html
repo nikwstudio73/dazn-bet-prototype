@@ -1581,7 +1581,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
           <!-- Tabs / Rounded-corners 11024:19296: порядок как в Figma (Table последним, 29.11.2026); кликабельны Schedule и Table -->
           <div class="tag"><div class="tag-ic"><img src="assets/pl/tab-home.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Home</span></div>
           <div class="tag tag-active tag-sw" id="tabSchedule" role="button" tabindex="0"><div class="tag-ic">
-            <img src="assets/pl/tab-schedule.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Schedule</span></div>
+            <img src="assets/pl/tab-schedule.png" alt="" style="inset:0;width:24px;height:24px"></div><span id="tabSchedLbl">Fixtures</span></div>
           <div class="tag"><div class="tag-ic"><img src="assets/pl/tab-originals.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Originals</span></div>
           <div class="tag"><div class="tag-ic"><img src="assets/pl/tab-games.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Games</span></div>
           <div class="tag tag-sw" id="tabStandings" role="button" tabindex="0"><div class="tag-ic">
@@ -10664,6 +10664,8 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     compEls.forEach(function(e){ e.hidden = e.dataset.comp !== k; });
     compBtns.forEach(function(b){ var on = b.dataset.comp === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     document.documentElement.dataset.comp = k;
+    // таб: у лиг «команда против команды» — Fixtures, у F1 — Schedule (01.12.2026)
+    document.getElementById('tabSchedLbl').textContent = k === 'f1' ? 'Schedule' : 'Fixtures';
     var h = HERO[k];
     document.getElementById('heroTitle').textContent = h.name;
     document.getElementById('heroSub').textContent = h.sub;
@@ -11150,7 +11152,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       st = null; delete root.dataset.team; root.classList.remove('tm-photo');
       viewT.hidden = true; viewC.hidden = view !== 'schedule';
       heroLogo.hidden = false; crest.hidden = true; crest.innerHTML = '';
-      tabLbl.textContent = 'Schedule';
+      tabLbl.textContent = root.dataset.comp === 'f1' ? 'Schedule' : 'Fixtures';
       follow.removeAttribute('aria-pressed'); follow.lastChild.textContent = 'Follow';
       if (saved) { heroTitle.textContent = saved.title; heroSub.textContent = saved.sub; }
       layout(); onScroll();
