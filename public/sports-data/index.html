@@ -706,6 +706,15 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   border-bottom:1px solid #242D33;background:transparent;
   margin-bottom:calc(var(--spacer-lg) - var(--spacer-xl))}
 .sc-week.is-stuck{background:var(--semantic-base-surface-full-color-default)}
+/* 01.12.2026: в припине линия под шапкой тура гаснет — вместо неё очень лёгкий
+   фейд цвета страницы (24, до 60%), список уходит под шапку мягко. Только десктоп */
+@media (min-width:813px){
+  .sc-week{transition:border-color .2s linear,background-color .2s linear}
+  .sc-week::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;pointer-events:none;
+    background:linear-gradient(rgba(8,14,18,.6),rgba(8,14,18,0));opacity:0;transition:opacity .2s linear}
+  .sc-week.is-stuck{border-bottom-color:transparent}
+  .sc-week.is-stuck::after{opacity:1}
+}
 .sc-week{padding-left:0}
 #viewSchedule.is-b .sc-week{padding-left:96px;padding-right:0}
 .sc-wnav{grid-column:2;display:flex;align-items:center;gap:32px}
