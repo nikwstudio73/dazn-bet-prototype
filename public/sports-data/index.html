@@ -1345,8 +1345,14 @@ html.embed::-webkit-scrollbar{display:none}
   .mt-bell[aria-pressed="true"] .nb-o{opacity:0}
   .mt-bell[aria-pressed="true"] .nb-f{opacity:1}
   .mt-ko{font-weight:400;font-size:12px;line-height:18px;color:#8D9295;white-space:nowrap}
-  .mt-min{display:flex;align-items:center;gap:4px;font-weight:400;font-size:12px;line-height:18px;color:#F9FAFA;white-space:nowrap}
-  .mt-min i{width:4px;height:4px;flex:0 0 4px;border-radius:50%;background:#D12424}
+  /* Live — бейдж как на десктопе (01.12.2026, решение Ника): 20, r6, p0 4, gap 4, 12 Bold капсом, белая точка */
+  .mt-min{display:flex;align-items:center;gap:4px;height:20px;padding:0 4px;border-radius:6px;background:#D12424;
+    font-weight:var(--weight-bold);font-size:12px;line-height:15px;text-transform:uppercase;color:#F8FAFB;white-space:nowrap}
+  .mt-min i{width:4px;height:4px;flex:0 0 4px;border-radius:50%;background:#F8FAFB}
+  /* страницы команды на мобиле нет — Team в мобильном переключателе не показываем */
+  .comp-b[data-comp="team"]{display:none}
+  /* часы под бейджем (US-лиги) — обычный текст, не бейдж */
+  .mt-min.mt-clk{height:auto;padding:0;background:none;font-weight:400;line-height:18px;color:#F9FAFA;text-transform:none}
   .mt-teams{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
   .mt-team{height:28px;display:flex;align-items:center;gap:8px}
   .mt-n{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px}
