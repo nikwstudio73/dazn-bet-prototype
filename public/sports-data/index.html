@@ -777,9 +777,9 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 /* B: день колонкой 69 + 16, справа авто-сетка (min 440, gap 24) */
 .scb-day{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:start}
 .scb-label{position:sticky;top:calc(var(--strip-bottom,140px) + 82px + 16px);display:flex;flex-direction:column;margin:0}
-/* 01.12.2026: размеры как у даты F1 — крупное 28/26, мелкое 12/15 */
+/* 01.12.2026: крупное 24/26 (по просьбе Ника, было 28 как число F1), мелкое 12/15 капсом как у F1 */
 .scb-label{gap:4px}
-.scb-label b{font-weight:var(--weight-bold);font-size:28px;line-height:26px;color:var(--semantic-base-text-default)}
+.scb-label b{font-weight:var(--weight-bold);font-size:24px;line-height:26px;color:var(--semantic-base-text-default)}
 .scb-label span{font-weight:400;font-size:12px;line-height:15px;letter-spacing:.01em;color:#8D9295;white-space:nowrap;text-transform:uppercase}
 /* плотная версия (30.11.2026): min 360 → на 1440 три колонки, на 1920 четыре */
 /* не больше 4 колонок (на 2560 было 6 растянутых) */
