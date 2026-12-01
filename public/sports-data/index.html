@@ -2730,16 +2730,13 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
 
       <!-- вью Schedule 1:1 по экрану 11024:19307 (Schedule 3.0) -->
       <div class="sc-outer" id="viewSchedule">
-        <!-- служебные переключатели прототипа: соревнование (?comp=) и вёрстка A/B (?layout=b) -->
+        <!-- служебные переключатели прототипа: соревнование (?comp=) и Desktop / Mobile.
+             01.12.2026: выбор List / Cards убран — расписание только карточками (B) -->
         <div class="dev-bar">
           <div class="lay-sw" role="group" aria-label="Competition"><button class="comp-b on" type="button" data-comp="pl" aria-pressed="true">PL</button><button class="comp-b" type="button" data-comp="nfl" aria-pressed="false">NFL</button><button class="comp-b" type="button" data-comp="nba" aria-pressed="false">NBA</button><button class="comp-b" type="button" data-comp="nhl" aria-pressed="false">NHL</button><button class="comp-b" type="button" data-comp="f1" aria-pressed="false">F1</button><button class="comp-b" type="button" data-comp="team" aria-pressed="false">Team</button></div>
           <div class="lay-sw view-sw" role="group" aria-label="View">
             <button class="view-b on" type="button" data-view="desktop" aria-pressed="true">Desktop</button>
             <button class="view-b" type="button" data-view="mobile" aria-pressed="false">Mobile</button>
-          </div>
-          <div class="lay-sw lay-ab" role="group" aria-label="Layout">
-            <button class="lay-b on" type="button" data-lay="a" aria-pressed="true">A · List</button>
-            <button class="lay-b" type="button" data-lay="b" aria-pressed="false">B · Cards</button>
           </div>
         </div>
       <div class="sc-comp" data-comp="pl" data-season="2026/27">
@@ -10496,18 +10493,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
   mF.addEventListener('click', function(){ setMView('full'); });
   mS.addEventListener('click', function(){ setMView('short'); });
 
-  // ---- вёрстка A (список) / B (карточки), ?layout=b ----
-  var layBtns = [].slice.call(document.querySelectorAll('.lay-b'));
-  function setLayout(v){
-    viewC.classList.toggle('is-b', v === 'b');
-    layBtns.forEach(function(b){ var on = b.dataset.lay === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    var u = new URL(location.href);
-    if (v === 'b') u.searchParams.set('layout', 'b'); else u.searchParams.delete('layout');
-    if (history.replaceState) history.replaceState(null, '', u.pathname + u.search + u.hash);
-    onScroll();
+  // ---- вёрстка: только карточки (B); список A остался в коде, без переключателя ----
+  viewC.classList.add('is-b');
+  if (/[?&]layout=/.test(location.search) && history.replaceState) {
+    var lu = new URL(location.href); lu.searchParams.delete('layout');
+    history.replaceState(null, '', lu.pathname + lu.search + lu.hash);
   }
-  layBtns.forEach(function(b){ b.addEventListener('click', function(){ setLayout(b.dataset.lay); }); });
-  if (/[?&]layout=b(&|$)/.test(location.search)) setLayout('b');
 
   // ---- соревнования: у каждого свой блок с навигацией (туры / дни) и сезоном ----
   function initComp(root){
