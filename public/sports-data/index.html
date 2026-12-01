@@ -797,6 +797,8 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .scb-card.is-live:hover{background:radial-gradient(ellipse 65% 80% at 0 0,rgba(209,36,36,.22),rgba(209,36,36,0) 100%),#111C23}
 .scb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;margin-bottom:-8px}
 .scb-meta-live{gap:8px}
+/* точка в Live-бейдже — белая (правило .scb-meta i красило её в цвет разделителя меты) */
+.scb-meta .dl-live i{background:currentColor}
 .scb-venue{overflow:hidden;text-overflow:ellipsis}
 /* Live — DS Label/Timestamp Live Ticker: 24, r6, p0 8, точка + минута 14 Bold */
 .dl{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;flex:0 0 auto;
