@@ -786,12 +786,16 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .scb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,390px));gap:24px}
 /* .compact-schedule-card v3 (11226:38322): 220, p16, r18, #0C161C; верх (шапка 32 + 4 + команды 108)
    и Watch 36 через 8. Live — свечение #D12424 18% */
-.scb-card{display:flex;flex-direction:column;gap:8px;height:220px;padding:16px;border-radius:18px;background:#0C161C;
+/* 01.12.2026 (Component 1 11227:47141): высота по содержимому (216) — верх (шапка 36 + 8 + команды 88),
+   до Watch 16 */
+.scb-card{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:18px;background:#0C161C;
   transition:background-color .15s linear}
 .scb-card.is-live{background:radial-gradient(ellipse 65% 80% at 0 0,rgba(209,36,36,.18),rgba(209,36,36,0) 100%),#0C161C}
 .scb-card:hover{background-color:#111C23}
 .scb-card.is-live:hover{background:radial-gradient(ellipse 65% 80% at 0 0,rgba(209,36,36,.22),rgba(209,36,36,0) 100%),#111C23}
-.scb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px;margin-bottom:4px}
+.scb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;margin-bottom:-8px}
+.scb-meta-live{gap:8px}
+.scb-venue{overflow:hidden;text-overflow:ellipsis}
 /* Live — DS Label/Timestamp Live Ticker: 24, r6, p0 8, точка + минута 14 Bold */
 .dl{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;flex:0 0 auto;
   font-weight:var(--weight-bold);font-size:14px;line-height:1;text-transform:uppercase;white-space:nowrap}
@@ -809,12 +813,10 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .scb-head .scb-bell[aria-pressed="true"]{background:#F9FAFA}
 .scb-head .scb-bell[aria-pressed="true"] i{background-color:#080E12}
 /* команды: строки 54, отступ 8 снаружи пары, без дивайдера */
-.scb-teams{display:flex;flex-direction:column}
-.scb-row{display:flex;align-items:center;gap:8px;height:54px}
-.scb-row:first-child{padding-top:8px}
-.scb-row:last-child{padding-bottom:8px}
+.scb-teams{display:flex;flex-direction:column;gap:8px}
+.scb-row{display:flex;align-items:center;gap:8px;height:40px}
 /* герб 40: контейнер 56 с оптической подгонкой (crest_fit) масштабируется до 40 */
-.scb-row .sc-logo{transform:scale(.7143);transform-origin:0 0;margin:0 -16px -16px 0}
+.scb-row .sc-logo{transform:translate(4px,4px) scale(.5714);transform-origin:0 0;margin:0 -16px -16px 0}
 .scb-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-weight:var(--weight-bold);font-size:16px;line-height:1.38;color:var(--semantic-base-text-default)}
 /* цифра на одной оси с колокольчиком (36): min 36, по центру (01.12.2026, как атом .Match/Score value) */
@@ -824,7 +826,7 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 /* проигравшая команда — имя text/tertiary #8D9295 (01.12.2026) */
 .scb-row.is-lose .scb-name,.sc-team.is-lose .sc-tname{color:#8D9295}
 /* .Schedule/Watch action Size=L v3: 36, r10, иконка 20, 12 Bold; белая Watch, тёмная Replay */
-.scb-act{margin-top:auto}
+.scb-act{margin-top:0}
 .scb-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;
   padding:0 12px;border:0;border-radius:10px;background:rgba(249,250,250,.08);cursor:pointer;
   font-family:inherit;font-weight:var(--weight-bold);font-size:12px;line-height:1;letter-spacing:.01em;
@@ -3399,12 +3401,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <h2 class="scb-label"><b>Today</b><span>Nov 28</span></h2>
             <div class="scb-grid">
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, 51’"><i></i>51’</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, 51’"><i></i>51’</span><span class="scb-venue">Elland Road</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo"><img src="assets/schedule/club-leeds-united.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.045)"></span><span class="scb-name">Leeds United</span><b class="scb-score">1</b></div><div class="scb-row"><span class="sc-logo"><img src="assets/schedule/club-coventry-city.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.954)"></span><span class="scb-name">Coventry City</span><b class="scb-score">0</b></div></div>
                 <div class="scb-act"><button class="scb-btn scb-partner" type="button" data-tip="Watch on BBC Sport" aria-label="Watch on BBC Sport"><img src="assets/schedule/bc-bbc.png" alt="" width="64" height="24"></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, 51’"><i></i>51’</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, 51’"><i></i>51’</span><span class="scb-venue">Old Trafford</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo"><img src="assets/schedule/club-manchester-united.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.017)"></span><span class="scb-name">Manchester United</span><b class="scb-score">2</b></div><div class="scb-row"><span class="sc-logo"><img src="assets/schedule/club-brentford.png" alt="" style="transform:translate(-1.0px,-1.0px) scale(0.751)"></span><span class="scb-name">Brentford</span><b class="scb-score">1</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
@@ -4991,32 +4993,32 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <h2 class="scb-label"><b>Today</b><span>Nov 29</span></h2>
             <div class="scb-grid">
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Q2 · 1:42"><i></i>Q2 · 1:42</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Q2 · 1:42"><i></i>Q2 · 1:42</span><span class="scb-venue">NFL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/PHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.945)"></span><span class="scb-name">Philadelphia Eagles</span><b class="scb-score">10</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/SEA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span><span class="scb-name">Seattle Seahawks</span><b class="scb-score">7</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Q3 · 8:15"><i></i>Q3 · 8:15</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Q3 · 8:15"><i></i>Q3 · 8:15</span><span class="scb-venue">NFL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/TB.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.983)"></span><span class="scb-name">Tampa Bay Buccaneers</span><b class="scb-score">10</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NYJ.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.857)"></span><span class="scb-name">New York Jets</span><b class="scb-score">20</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Half"><i></i>Half</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Half"><i></i>Half</span><span class="scb-venue">NFL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/BAL.svg" alt="" style="transform:translate(-0.2px,0.0px) scale(0.954)"></span><span class="scb-name">Baltimore Ravens</span><b class="scb-score">3</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LAC.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.763)"></span><span class="scb-name">Los Angeles Chargers</span><b class="scb-score">17</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Q3 · 11:04"><i></i>Q3 · 11:04</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Q3 · 11:04"><i></i>Q3 · 11:04</span><span class="scb-venue">NFL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/CHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.821)"></span><span class="scb-name">Chicago Bears</span><b class="scb-score">13</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/BUF.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.982)"></span><span class="scb-name">Buffalo Bills</span><b class="scb-score">20</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Q2 · 6:38"><i></i>Q2 · 6:38</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Q2 · 6:38"><i></i>Q2 · 6:38</span><span class="scb-venue">NFL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NYG.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.935)"></span><span class="scb-name">New York Giants</span><b class="scb-score">21</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/ATL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.023)"></span><span class="scb-name">Atlanta Falcons</span><b class="scb-score">3</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Q3 · 2:51"><i></i>Q3 · 2:51</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Q3 · 2:51"><i></i>Q3 · 2:51</span><span class="scb-venue">NFL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/KC.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.915)"></span><span class="scb-name">Kansas City Chiefs</span><b class="scb-score">7</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LV.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.834)"></span><span class="scb-name">Las Vegas Raiders</span><b class="scb-score">3</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
@@ -6383,27 +6385,27 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <h2 class="scb-label"><b>Today</b><span>Nov 29</span></h2>
             <div class="scb-grid">
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Q4 · 3:21"><i></i>Q4 · 3:21</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Q4 · 3:21"><i></i>Q4 · 3:21</span><span class="scb-venue">NBA</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nba/CLE.svg" alt="" style="transform:translate(0.0px,-0.5px) scale(1.057)"></span><span class="scb-name">Cleveland Cavaliers</span><b class="scb-score">95</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nba/ATL.svg" alt="" style="transform:translate(0.0px,0.2px) scale(0.802)"></span><span class="scb-name">Atlanta Hawks</span><b class="scb-score">87</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Q4 · 7:48"><i></i>Q4 · 7:48</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Q4 · 7:48"><i></i>Q4 · 7:48</span><span class="scb-venue">NBA</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nba/DET.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.826)"></span><span class="scb-name">Detroit Pistons</span><b class="scb-score">85</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nba/NYK.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.815)"></span><span class="scb-name">New York Knicks</span><b class="scb-score">80</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Q3 · 6:10"><i></i>Q3 · 6:10</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Q3 · 6:10"><i></i>Q3 · 6:10</span><span class="scb-venue">NBA</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nba/PHX.svg" alt="" style="transform:translate(0.8px,0.8px) scale(1.048)"></span><span class="scb-name">Phoenix Suns</span><b class="scb-score">74</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nba/BOS.svg" alt="" style="transform:translate(-0.2px,-1.2px) scale(0.817)"></span><span class="scb-name">Boston Celtics</span><b class="scb-score">77</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Q2 · 2:47"><i></i>Q2 · 2:47</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Q2 · 2:47"><i></i>Q2 · 2:47</span><span class="scb-venue">NBA</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nba/MIL.svg" alt="" style="transform:translate(0.2px,0.2px) scale(0.907)"></span><span class="scb-name">Milwaukee Bucks</span><b class="scb-score">57</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nba/SAS.svg" alt="" style="transform:translate(0.0px,0.2px) scale(0.838)"></span><span class="scb-name">San Antonio Spurs</span><b class="scb-score">48</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Half"><i></i>Half</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Half"><i></i>Half</span><span class="scb-venue">NBA</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nba/POR.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.908)"></span><span class="scb-name">Portland Trail Blazers</span><b class="scb-score">63</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nba/LAC.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.827)"></span><span class="scb-name">LA Clippers</span><b class="scb-score">52</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
@@ -7335,32 +7337,32 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <h2 class="scb-label"><b>Today</b><span>Nov 29</span></h2>
             <div class="scb-grid">
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, P3 · 4:18"><i></i>P3 · 4:18</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, P3 · 4:18"><i></i>P3 · 4:18</span><span class="scb-venue">NHL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/DET.svg" alt="" style="transform:translate(0.0px,-0.3px) scale(1.230)"></span><span class="scb-name">Detroit Red Wings</span><b class="scb-score">0</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/WPG.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.038)"></span><span class="scb-name">Winnipeg Jets</span><b class="scb-score">0</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, P3 · 12:30"><i></i>P3 · 12:30</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, P3 · 12:30"><i></i>P3 · 12:30</span><span class="scb-venue">NHL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/SJS.svg" alt="" style="transform:translate(-0.3px,0.0px) scale(1.344)"></span><span class="scb-name">San Jose Sharks</span><b class="scb-score">2</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/VAN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.254)"></span><span class="scb-name">Vancouver Canucks</span><b class="scb-score">3</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, P3 · 16:47"><i></i>P3 · 16:47</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, P3 · 16:47"><i></i>P3 · 16:47</span><span class="scb-venue">NHL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/PHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.221)"></span><span class="scb-name">Philadelphia Flyers</span><b class="scb-score">1</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/CHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.226)"></span><span class="scb-name">Chicago Blackhawks</span><b class="scb-score">3</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, P2 · 11:52"><i></i>P2 · 11:52</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, P2 · 11:52"><i></i>P2 · 11:52</span><span class="scb-venue">NHL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/FLA.svg" alt="" style="transform:translate(0.0px,0.3px) scale(1.191)"></span><span class="scb-name">Florida Panthers</span><b class="scb-score">0</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/UTA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.210)"></span><span class="scb-name">Utah Mammoth</span><b class="scb-score">0</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, P1 · 3:05"><i></i>P1 · 3:05</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, P1 · 3:05"><i></i>P1 · 3:05</span><span class="scb-venue">NHL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/VGK.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.211)"></span><span class="scb-name">Vegas Golden Knights</span><b class="scb-score">1</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/NSH.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.444)"></span><span class="scb-name">Nashville Predators</span><b class="scb-score">2</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
               <article class="scb-card is-live">
-                <div class="scb-head"><span class="sc-min" aria-label="Live, Int"><i></i>Int</span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
+                <div class="scb-head"><span class="scb-meta scb-meta-live"><span class="dl dl-live" aria-label="Live, Int"><i></i>Int</span><span class="scb-venue">NHL</span></span><button class="sc-bell scb-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button></div>
                 <div class="scb-teams"><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/OTT.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.168)"></span><span class="scb-name">Ottawa Senators</span><b class="scb-score">3</b></div><div class="scb-row"><span class="sc-logo is-svg"><img src="assets/logos/nhl/DAL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.334)"></span><span class="scb-name">Dallas Stars</span><b class="scb-score">0</b></div></div>
                 <div class="scb-act"><button class="scb-btn is-primary" type="button"><img src="assets/schedule/ic-play.png" alt="" width="20" height="20"><span>Watch</span></button></div>
               </article>
