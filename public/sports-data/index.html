@@ -1357,8 +1357,8 @@ html.embed::-webkit-scrollbar{display:none}
   .tag-active span{color:#080E12}
   .view-standings{padding-top:16px}
 
-  /* служебная панель: только лиги, компактно внизу по центру; A/B на мобиле нет */
-  .dev-bar{top:auto;bottom:12px;right:auto;left:50%;transform:translateX(-50%)}
+  /* служебная панель на мобиле скрыта (Nik); лиги переключаются панелью вне телефона */
+  .dev-bar{display:none}
   .lay-ab,.view-sw{display:none}
   .comp-b{height:26px;padding:0 10px;font-size:12px}
 
@@ -1610,7 +1610,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
   html[data-team].tm-photo .mhero{background-position:center,38% top}
   html[data-team]:not(.tm-photo) .mhero{background-image:linear-gradient(to bottom,rgba(8,14,18,.7) 0%,rgba(8,14,18,0) 65%,rgba(8,14,18,.7) 75%,#080E12 100%),
     radial-gradient(ellipse 80% 60% at 70% 30%,var(--tm-glow,rgba(120,140,160,.32)),rgba(8,14,18,0) 72%)}
-  .tm-dev{top:auto;bottom:12px;right:auto;left:50%;transform:translateX(-50%)}
+  .tm-dev{display:none}
   .tm-cb{height:26px;padding:0 10px;font-size:12px}
   .tm-bar{position:static;flex-direction:column;align-items:stretch;height:auto;gap:8px;margin:0 -16px;padding:0;background:none !important}
   .tm-tabs{width:100%}
