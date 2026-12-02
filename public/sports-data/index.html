@@ -1517,7 +1517,8 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     var(--tm-photo),var(--tm-edge);
   background-repeat:no-repeat;
   background-position:left top,left top,left top,right 0 top calc(var(--hero-h) * -0.1089),left top;
-  background-size:100% var(--hero-h),100% var(--hero-h),100% var(--hero-h),auto calc(var(--hero-h) * 1.5287),100% var(--hero-h)}
+  /* фото 3:2 — не уже окна (на 1680+ слева была полоса растянутого края) */
+  background-size:100% var(--hero-h),100% var(--hero-h),100% var(--hero-h),max(100%, calc(var(--hero-h) * 1.5287 * 1.5)) auto,100% var(--hero-h)}
 @media (max-width:812px){
   .tm{padding:16px 16px 40px;margin:0}
   .tm-dev{display:none}
