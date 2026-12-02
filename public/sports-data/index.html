@@ -1102,7 +1102,7 @@ html[data-comp="f1"] .lay-ab{display:none}
 
 /* мобильные части (шапка Scores, список .mobile-schedule-tile, даты с тире) —
    на десктопе не выводятся */
-.mh,.m-list,.sc-mw-dates-m{display:none}
+.mh,.m-list,.sc-mw-dates-m,.mhero,.m-only{display:none}
 
 /* ---------------- режим Mobile: телефон-мокап как в прототипе DAZN Bet ----------------
    Холст surface/container-1, телефон 375×812 (iPhone 13 mini, статус 44, r44) или
@@ -1261,7 +1261,38 @@ html.embed::-webkit-scrollbar{display:none}
   .topbar,.cover,.bg-fix,#hero{display:none}
   .frame-in{padding-top:0;min-height:100vh}
   /* titles 11182:277: 80, p16, gap 12 */
-  .mh{display:flex;align-items:center;gap:12px;height:80px;padding:16px;position:relative;z-index:95}
+  /* 02.12.2026 — мобила по Figma 11270:74787: header-mobile-native 56 поверх hero (← название · звезда · аватар B),
+     в припине — подложка #080E12 80% + blur 21 (как кадр «scrolled» 11270:71136) */
+  .mh{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;position:fixed;top:0;left:0;right:0;z-index:96;
+    background:transparent;transition:background-color .2s linear}
+  html.m-scrolled .mh{background:rgba(8,14,18,.8);-webkit-backdrop-filter:blur(21px);backdrop-filter:blur(21px)}
+  .mh-logo,.mh-season-wrap,.mh-follow{display:none !important}
+  .mh-acts{display:flex;align-items:center;gap:16px;flex:0 0 auto}
+  .mh-star{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+  .mh-star svg{display:block}
+  /* аватар 32 с кольцом прогресса DAZN Bet (жёлтая дуга) */
+  .mh-av{position:relative;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:conic-gradient(from 200deg,#F7FF1A 0 72%,rgba(249,250,250,.9) 72% 100%)}
+  .mh-av::before{content:"";position:absolute;inset:2px;border-radius:50%;background:#080E12}
+  .mh-av b{position:relative;font-weight:var(--weight-bold);font-size:16px;line-height:1;color:#F9FAFA}
+  /* mobile-hero-native 473 (с 54 статус-бара) → 419: фото + градиент, название 24 по центру, Follow 343×48 */
+  .mhero{display:block;position:relative;height:419px;background-color:#080E12;
+    background-image:linear-gradient(to bottom,rgba(8,14,18,.7) 0%,rgba(8,14,18,0) 65%,rgba(8,14,18,.7) 75%,#080E12 100%),var(--m-hero);
+    background-size:100% 100%,cover;background-position:center,center top;background-repeat:no-repeat}
+  html[data-comp="pl"]{--m-hero:url("assets/mobile/hero-pl-mobile.jpg")}
+  html[data-comp="nfl"]{--m-hero:url("assets/nfl/hero-nfl-raw.jpg")}
+  html[data-comp="nba"]{--m-hero:url("assets/nba/hero-nba-raw.jpg")}
+  html[data-comp="nhl"]{--m-hero:url("assets/nhl/hero-nhl-raw.jpg")}
+  html[data-comp="f1"]{--m-hero:url("assets/f1/hero-f1-raw.jpg")}
+  html:not([data-comp="pl"]) .mhero{background-position:center,70% top}
+  .mhero-in{position:absolute;left:16px;right:16px;bottom:24px;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .mhero-t{margin:0;font-weight:var(--weight-bold);font-size:24px;line-height:1.32;color:#F9FAFA;text-align:center}
+  .mhero-follow{width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:0;
+    border-radius:8px;background:#F9FAFA;cursor:pointer;font-family:inherit;font-weight:var(--weight-bold);font-size:16px;line-height:1;color:#080E12}
+  .mhero-follow img{width:24px;height:24px}
+  .mhero-follow:active{background:#D3D7DA}
+  .m-only{display:flex}
+  .d-only{display:none !important}
   .mh-comp{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px}
   .mh-back{flex:0 0 24px;width:24px;height:24px;padding:4px 8px 3px 6px}
   .mh-back svg{display:block}
@@ -1282,20 +1313,19 @@ html.embed::-webkit-scrollbar{display:none}
   .mh-follow{flex:0 0 auto;height:32px;padding:0 8px;border:0;border-radius:8px;background:#F9FAFA;cursor:pointer;
     font-family:inherit;font-weight:var(--weight-bold);font-size:12px;line-height:1;letter-spacing:.01em;color:#080E12}
 
-  /* tab-nav 11182:302: 44, pt4, pl16, линия border/full-color/default 1px; Tabs device=mobile:
-     40, p0 12, 14 Bold; неактивный #B3B9BB, выбранный #F9FAFA + 2px state/border/brand */
+  /* Navigation 11270:51456: 60, p12 16, gap 8; Tag 36, p6 16, gap 6, r8, #242D33, иконка 24 + 14 Bold;
+     выбранный #F9FAFA / #080E12. Прилипает под шапкой 56; в припине — та же подложка 80% + blur */
   .stack{gap:0;padding-bottom:0}
-  .navstrip{top:0;padding:4px 0 0;background:var(--semantic-base-surface-full-color-default);
-    box-shadow:inset 0 -1px 0 #3D4549}
-  .tabs{flex-wrap:nowrap;gap:0;row-gap:0;padding:0 0 0 16px;overflow-x:auto;scrollbar-width:none}
+  .navstrip{top:56px;padding:12px 0;background:var(--semantic-base-surface-full-color-default);box-shadow:none;transition:background-color .2s linear}
+  html.m-scrolled .navstrip{background:rgba(8,14,18,.8);-webkit-backdrop-filter:blur(21px);backdrop-filter:blur(21px)}
+  .tabs{flex-wrap:nowrap;gap:8px;row-gap:0;padding:0 16px;overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
-  .tag,.tag-active{height:40px;padding:0 12px;gap:0;border-radius:0;background:none;box-shadow:inset 0 -1px 0 #3D4549;cursor:default}
+  .tag{height:36px;padding:6px 16px;gap:6px;border-radius:8px;background:#242D33;box-shadow:none;cursor:default}
   .tag-sw{cursor:pointer}
-  .tag-sw:not(.tag-active){background:none}
-  .tag-ic{display:none}
-  .tag span,.tag-active span,.tag-sw:not(.tag-active) span{font-size:14px;line-height:16px;letter-spacing:0;color:#B3B9BB}
-  .tag-active{box-shadow:inset 0 -2px 0 #FFFA00}
-  .tag-active span{color:#F9FAFA}
+  .tag-ic{display:block}
+  .tag span{font-size:14px;line-height:21px;letter-spacing:0;color:#F9FAFA}
+  .tag-active{background:#F9FAFA}
+  .tag-active span{color:#080E12}
   .view-standings{padding-top:16px}
 
   /* служебная панель: только лиги, компактно внизу по центру; A/B на мобиле нет */
@@ -1309,8 +1339,25 @@ html.embed::-webkit-scrollbar{display:none}
   .sc-comp,.sc-mw{gap:0}
   .sc-week{display:flex;align-items:center;height:64px;padding:0 16px;margin:0 -16px;border-bottom:0;
     background:var(--semantic-base-surface-full-color-default)}
+  /* лиги (не F1): Frame 2147228124 11270:71130 — 56, p8 16, gap 10: «Matchweek 12 ⌄» и «Season 2026/27 ⌄»,
+     пилюли 40, p10 12 10 16, r9999, #0C161C, обводка 10%, 14 Bold; меню — под своей пилюлей */
+  .sc-comp:not([data-comp="f1"]) .sc-week{position:static;justify-content:flex-start;gap:10px;height:56px;padding:8px 16px;background:none}
+  .sc-comp:not([data-comp="f1"]) .sc-wnav{flex:0 0 auto;gap:0}
+  .sc-comp:not([data-comp="f1"]) .sc-arrow{display:none}
+  .sc-comp:not([data-comp="f1"]) .sc-wtab{flex-direction:row;height:40px;padding:10px 12px 10px 16px;border:1px solid rgba(249,250,250,.1) !important;
+    border-radius:9999px;background:#0C161C !important;cursor:pointer}
+  .sc-comp:not([data-comp="f1"]) .sc-wtab b{font-size:14px;line-height:1.5}
+  .sc-comp:not([data-comp="f1"]) .sc-wtab .sc-mw-dates-m{display:none}
+  .sc-comp:not([data-comp="f1"]) .sc-wt{display:flex;align-items:center;gap:6px}
+  .sc-comp:not([data-comp="f1"]) .sc-wchev{display:block !important;position:static;margin:0;transform:none;width:20px;height:20px}
+  .sc-comp:not([data-comp="f1"]) .sc-wtab[aria-expanded="true"] .sc-wchev{transform:rotate(180deg)}
+  .sc-comp:not([data-comp="f1"]) .sc-rmenu:not([hidden]){display:flex !important;left:0;right:auto;transform:none;animation:none;width:min(280px,calc(100vw - 32px))}
+  .sc-comp:not([data-comp="f1"]) .sc-season-wrap{display:block;position:relative}
+  .sc-comp:not([data-comp="f1"]) .sc-season{height:40px;background:#0C161C;border-color:rgba(249,250,250,.1)}
+  .sc-comp:not([data-comp="f1"]) .sc-season-wrap .sc-menu{left:0;right:auto}
   .sc-wnav{flex:1 1 auto;min-width:0;gap:0;justify-content:space-between}
-  .sc-today,.sc-wchev,.sc-rmenu{display:none !important}
+  .sc-today{display:none !important}
+  .sc-comp[data-comp="f1"] .sc-wchev,.sc-comp[data-comp="f1"] .sc-rmenu{display:none !important}
   .sc-wtab{cursor:default;background:none !important;border-radius:0}
   .sc-wtab{flex:1 1 auto;min-width:0;padding:0;gap:2px}
   .sc-wtab b{font-size:16px;line-height:1.38}
@@ -1324,7 +1371,7 @@ html.embed::-webkit-scrollbar{display:none}
      карточки через 8; body p8 16 40 */
   #viewSchedule.is-b .sc-week{padding:0 16px}
   #viewSchedule .sc-a,#viewSchedule.is-b .sc-a,#viewSchedule .scb,#viewSchedule.is-b .scb{display:none}
-  .m-list{display:flex;flex-direction:column;gap:16px;padding:8px 0 40px}
+  .m-list{display:flex;flex-direction:column;gap:16px;padding:16px 0 40px}
   .mt-day{display:flex;flex-direction:column;gap:12px}
   .mt-dayh{display:flex;align-items:baseline;gap:6px;margin:0;height:21px}
   .mt-dayh b{font-weight:var(--weight-bold);font-size:14px;line-height:normal;letter-spacing:.01em;color:#F9FAFA}
@@ -1336,6 +1383,8 @@ html.embed::-webkit-scrollbar{display:none}
      колонки: время 45 (p0 12 0 4, gap 2) · команды FILL (gap 6) · gap 8 · watch 81 */
   /* без обводки (решение Ника 30.11.2026; в Figma была 0.5 border/transparent-subtle) */
   .mt{display:flex;align-items:center;height:86px;padding:12px 8px;border-radius:12px;background:#0C161C}
+  /* 02.12.2026: карточка = Match/Tile из DAZN Bet (Odds=False) — с обводкой 0.5 #F9FAFA 10% */
+  .mt{box-shadow:inset 0 0 0 .5px rgba(249,250,250,.1)}
   .mt.is-live{background:radial-gradient(37.3% 131% at 0% 37.8%,rgba(209,36,36,0.160) 0.0%,rgba(197,35,36,0.150) 6.2%,rgba(184,34,35,0.140) 12.5%,rgba(172,33,34,0.130) 18.8%,rgba(160,32,34,0.120) 25.0%,rgba(147,32,34,0.110) 31.2%,rgba(135,31,33,0.100) 37.5%,rgba(123,30,32,0.090) 43.8%,rgba(110,29,32,0.080) 50.0%,rgba(98,28,32,0.070) 56.2%,rgba(86,27,31,0.060) 62.5%,rgba(74,26,30,0.050) 68.8%,rgba(61,26,30,0.040) 75.0%,rgba(49,25,30,0.030) 81.2%,rgba(37,24,29,0.020) 87.5%,rgba(24,23,28,0.010) 93.8%,rgba(12,22,28,0.000) 100.0%),#0C161C}
   .mt-time{flex:0 0 45px;width:45px;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:2px;padding:0 12px 0 4px}
@@ -1347,14 +1396,13 @@ html.embed::-webkit-scrollbar{display:none}
   .mt-bell[aria-pressed="true"] .nb-o{opacity:0}
   .mt-bell[aria-pressed="true"] .nb-f{opacity:1}
   .mt-ko{font-weight:400;font-size:12px;line-height:18px;color:#8D9295;white-space:nowrap}
-  /* Live — бейдж как на десктопе (01.12.2026, решение Ника): 20, r6, p0 4, gap 4, 12 Bold капсом, белая точка */
-  .mt-min{display:flex;align-items:center;gap:4px;height:20px;padding:0 4px;border-radius:6px;background:#D12424;
-    font-weight:var(--weight-bold);font-size:12px;line-height:15px;text-transform:uppercase;color:#F8FAFB;white-space:nowrap}
-  .mt-min i{width:4px;height:4px;flex:0 0 4px;border-radius:50%;background:#F8FAFB}
+  /* Live — как в Match/Tile DAZN Bet: красная точка 4 + минута 12 Regular белым (02.12.2026, вместо бейджа) */
+  .mt-min{display:flex;align-items:center;gap:4px;font-weight:400;font-size:12px;line-height:18px;color:#F9FAFA;white-space:nowrap}
+  .mt-min i{width:4px;height:4px;flex:0 0 4px;border-radius:50%;background:#D12424}
   /* страницы команды на мобиле нет — Team в мобильном переключателе не показываем */
   .comp-b[data-comp="team"]{display:none}
   /* часы под бейджем (US-лиги) — обычный текст, не бейдж */
-  .mt-min.mt-clk{height:auto;padding:0;background:none;font-weight:400;line-height:18px;color:#F9FAFA;text-transform:none}
+  .mt-min.mt-clk{color:#F9FAFA}
   .mt-teams{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
   .mt-team{height:28px;display:flex;align-items:center;gap:8px}
   .mt-n{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px}
@@ -1364,7 +1412,7 @@ html.embed::-webkit-scrollbar{display:none}
   .mt-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     font-weight:var(--weight-bold);font-size:14px;line-height:18px;letter-spacing:.01em;color:#F9FAFA}
   /* счёт 20 Bold: до начала «-» text/disabled по содержимому; Live/FT белый в колонке 15 по центру (NBA — 30) */
-  .mt-r{flex:0 0 auto;font-weight:var(--weight-bold);font-size:20px;line-height:28px;color:#4D5457;text-align:right}
+  .mt-r{flex:0 0 auto;font-weight:var(--weight-bold);font-size:18px;line-height:28px;color:#4D5457;text-align:right}
   .mt.is-live .mt-r,.mt.is-ft .mt-r{width:15px;color:#F9FAFA;text-align:center}
   .mt.is-wide.is-live .mt-r,.mt.is-wide.is-ft .mt-r{width:30px}
   /* .Mobile/Watch: 81, линия слева #242D33; Watch — p0 8 0 16, круг 24 + подпись 10 Bold, gap 12;
@@ -1588,7 +1636,14 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
         </div>
       </div>
       <button class="mh-follow" type="button">Follow</button>
+      <!-- мобила 02.12.2026 (Figma 11270:74787, header-mobile-native): звезда + аватар DAZN Bet -->
+      <div class="mh-acts"><button class="mh-star" type="button" aria-label="Follow"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.47 5.3 5.83.66-4.33 3.97 1.2 5.74L12 16.36l-5.17 2.9 1.2-5.73L3.7 9.56l5.83-.66Z" fill="none" stroke="#F9FAFA" stroke-width="1.6" stroke-linejoin="round"/></svg></button><span class="mh-av" aria-label="Profile"><b>B</b></span></div>
     </header>
+    <!-- мобильный hero (mobile-hero-native 11270:51437): фото лиги, название, Follow во всю ширину -->
+    <section class="mhero" id="mHero">
+      <div class="mhero-in"><h2 class="mhero-t" id="mHeroTitle">Premier League</h2>
+        <button class="mhero-follow" type="button"><img src="assets/pl/ic-star.png" alt="" width="24" height="24">Follow</button></div>
+    </section>
 
     <!-- Frame 2147227627 -->
     <div class="stack" id="stack">
@@ -1599,8 +1654,10 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
           <div class="tag"><div class="tag-ic"><img src="assets/pl/tab-home.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Home</span></div>
           <div class="tag tag-active tag-sw" id="tabSchedule" role="button" tabindex="0"><div class="tag-ic">
             <img src="assets/pl/tab-schedule.png" alt="" style="inset:0;width:24px;height:24px"></div><span id="tabSchedLbl">Fixtures</span></div>
-          <div class="tag"><div class="tag-ic"><img src="assets/pl/tab-originals.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Originals</span></div>
-          <div class="tag"><div class="tag-ic"><img src="assets/pl/tab-games.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Games</span></div>
+          <div class="tag m-only"><div class="tag-ic"><img src="assets/mobile/ic-highlights.svg" alt="" style="inset:0;width:24px;height:24px"></div><span>Highlights</span></div>
+          <div class="tag m-only"><div class="tag-ic"><img src="assets/pl/tab-originals.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Documentaries</span></div>
+          <div class="tag d-only"><div class="tag-ic"><img src="assets/pl/tab-originals.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Originals</span></div>
+          <div class="tag d-only"><div class="tag-ic"><img src="assets/pl/tab-games.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Games</span></div>
           <div class="tag tag-sw" id="tabStandings" role="button" tabindex="0"><div class="tag-ic">
             <img src="assets/pl/tab-table.png" alt="" style="inset:0;width:24px;height:24px"></div><span>Table</span></div>
         </div>
@@ -2988,7 +3045,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-crystal-palace.png" alt="" style="transform:translate(0.9px,0.6px) scale(1.158)"></span></span><span class="mt-name">Crystal Palace</span></span><b class="mt-r">0</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-fulham.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.011)"></span></span><span class="mt-name">Fulham</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -2998,27 +3055,27 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-ipswich-town.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.006)"></span></span><span class="mt-name">Ipswich Town</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-liverpool.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.042)"></span></span><span class="mt-name">Liverpool</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-nottingham-forest.png" alt="" style="transform:translate(0.6px,0.6px) scale(1.158)"></span></span><span class="mt-name">Nottingham Forest</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-manchester-united.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.017)"></span></span><span class="mt-name">Manchester United</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-brighton-hove-albion.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.952)"></span></span><span class="mt-name">Brighton &amp; Hove Albion</span></span><b class="mt-r">0</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-tottenham-hotspur.png" alt="" style="transform:translate(-0.3px,-0.3px) scale(0.917)"></span></span><span class="mt-name">Tottenham Hotspur</span></span><b class="mt-r">1</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-chelsea.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span></span><span class="mt-name">Chelsea</span></span><b class="mt-r">0</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-brentford.png" alt="" style="transform:translate(-1.0px,-1.0px) scale(0.751)"></span></span><span class="mt-name">Brentford</span></span><b class="mt-r">1</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-aston-villa.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.993)"></span></span><span class="mt-name">Aston Villa</span></span><b class="mt-r">2</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-afc-bournemouth.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.043)"></span></span><span class="mt-name">Bournemouth</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -3028,22 +3085,22 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-newcastle-united.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.976)"></span></span><span class="mt-name">Newcastle United</span></span><b class="mt-r">4</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-coventry-city.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.954)"></span></span><span class="mt-name">Coventry City</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-leeds-united.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.045)"></span></span><span class="mt-name">Leeds United</span></span><b class="mt-r">3</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-manchester-city.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span></span><span class="mt-name">Manchester City</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-sunderland.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.994)"></span></span><span class="mt-name">Sunderland</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-hull-city.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.014)"></span></span><span class="mt-name">Hull City</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-everton.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.982)"></span></span><span class="mt-name">Everton</span></span><b class="mt-r">2</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-arsenal.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.986)"></span></span><span class="mt-name">Arsenal</span></span><b class="mt-r">1</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -3231,32 +3288,32 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-liverpool.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.042)"></span></span><span class="mt-name">Liverpool</span></span><b class="mt-r">0</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-tottenham-hotspur.png" alt="" style="transform:translate(-0.3px,-0.3px) scale(0.917)"></span></span><span class="mt-name">Tottenham Hotspur</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-manchester-united.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.017)"></span></span><span class="mt-name">Manchester United</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-newcastle-united.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.976)"></span></span><span class="mt-name">Newcastle United</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-afc-bournemouth.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.043)"></span></span><span class="mt-name">Bournemouth</span></span><b class="mt-r">3</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-nottingham-forest.png" alt="" style="transform:translate(0.6px,0.6px) scale(1.158)"></span></span><span class="mt-name">Nottingham Forest</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-everton.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.982)"></span></span><span class="mt-name">Everton</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-brighton-hove-albion.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.952)"></span></span><span class="mt-name">Brighton &amp; Hove Albion</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-ipswich-town.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.006)"></span></span><span class="mt-name">Ipswich Town</span></span><b class="mt-r">0</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-hull-city.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.014)"></span></span><span class="mt-name">Hull City</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-crystal-palace.png" alt="" style="transform:translate(0.9px,0.6px) scale(1.158)"></span></span><span class="mt-name">Crystal Palace</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-manchester-city.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span></span><span class="mt-name">Manchester City</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -3266,17 +3323,17 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-brentford.png" alt="" style="transform:translate(-1.0px,-1.0px) scale(0.751)"></span></span><span class="mt-name">Brentford</span></span><b class="mt-r">2</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-arsenal.png" alt="" style="transform:translate(-0.1px,-0.1px) scale(0.986)"></span></span><span class="mt-name">Arsenal</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-leeds-united.png" alt="" style="transform:translate(0.2px,0.2px) scale(1.045)"></span></span><span class="mt-name">Leeds United</span></span><b class="mt-r">2</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-sunderland.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.994)"></span></span><span class="mt-name">Sunderland</span></span><b class="mt-r">1</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-coventry-city.png" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.954)"></span></span><span class="mt-name">Coventry City</span></span><b class="mt-r">3</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-chelsea.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span></span><span class="mt-name">Chelsea</span></span><b class="mt-r">4</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -3286,7 +3343,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-aston-villa.png" alt="" style="transform:translate(-0.0px,-0.0px) scale(0.993)"></span></span><span class="mt-name">Aston Villa</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-fulham.png" alt="" style="transform:translate(0.0px,0.0px) scale(1.011)"></span></span><span class="mt-name">Fulham</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -3474,7 +3531,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-nottingham-forest.png" alt="" style="transform:translate(0.6px,0.6px) scale(1.158)"></span></span><span class="mt-name">Nottingham Forest</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-chelsea.png" alt="" style="transform:translate(-0.4px,-0.4px) scale(0.909)"></span></span><span class="mt-name">Chelsea</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -3489,7 +3546,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-live">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, 51’"><i></i>51’</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-manchester-united.png" alt="" style="transform:translate(0.1px,0.1px) scale(1.017)"></span></span><span class="mt-name">Manchester United</span></span><b class="mt-r">2</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo"><img src="assets/schedule/club-brentford.png" alt="" style="transform:translate(-1.0px,-1.0px) scale(0.751)"></span></span><span class="mt-name">Brentford</span></span><b class="mt-r">1</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-time">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-ko">17.30</span></div>
@@ -4332,7 +4389,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/TB.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.983)"></span></span><span class="mt-name">Tampa Bay Buccaneers</span></span><b class="mt-r">20</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/ATL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.023)"></span></span><span class="mt-name">Atlanta Falcons</span></span><b class="mt-r">28</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -4342,67 +4399,67 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/BUF.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.982)"></span></span><span class="mt-name">Buffalo Bills</span></span><b class="mt-r">6</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/IND.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.023)"></span></span><span class="mt-name">Indianapolis Colts</span></span><b class="mt-r">35</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/ARI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.980)"></span></span><span class="mt-name">Arizona Cardinals</span></span><b class="mt-r">23</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/PHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.945)"></span></span><span class="mt-name">Philadelphia Eagles</span></span><b class="mt-r">10</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/HOU.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.996)"></span></span><span class="mt-name">Houston Texans</span></span><b class="mt-r">27</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NYJ.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.857)"></span></span><span class="mt-name">New York Jets</span></span><b class="mt-r">14</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span><span class="mt-ko">OT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LAR.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.904)"></span></span><span class="mt-name">Los Angeles Rams</span></span><b class="mt-r">17</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/JAX.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.986)"></span></span><span class="mt-name">Jacksonville Jaguars</span></span><b class="mt-r">14</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NO.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.862)"></span></span><span class="mt-name">New Orleans Saints</span></span><b class="mt-r">21</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/CLE.svg" alt="" style="transform:translate(0.0px,-0.2px) scale(0.885)"></span></span><span class="mt-name">Cleveland Browns</span></span><b class="mt-r">38</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NYG.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.935)"></span></span><span class="mt-name">New York Giants</span></span><b class="mt-r">7</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/SEA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">Seattle Seahawks</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/CAR.svg" alt="" style="transform:translate(0.0px,-0.2px) scale(0.963)"></span></span><span class="mt-name">Carolina Panthers</span></span><b class="mt-r">24</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/PIT.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.817)"></span></span><span class="mt-name">Pittsburgh Steelers</span></span><b class="mt-r">27</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/BAL.svg" alt="" style="transform:translate(-0.2px,0.0px) scale(0.954)"></span></span><span class="mt-name">Baltimore Ravens</span></span><b class="mt-r">35</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/TEN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.816)"></span></span><span class="mt-name">Tennessee Titans</span></span><b class="mt-r">31</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/KC.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.915)"></span></span><span class="mt-name">Kansas City Chiefs</span></span><b class="mt-r">19</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/MIN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.815)"></span></span><span class="mt-name">Minnesota Vikings</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/CHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.821)"></span></span><span class="mt-name">Chicago Bears</span></span><b class="mt-r">38</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/DET.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">Detroit Lions</span></span><b class="mt-r">31</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/WAS.svg" alt="" style="transform:translate(0.0px,0.2px) scale(0.931)"></span></span><span class="mt-name">Washington Commanders</span></span><b class="mt-r">6</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LAC.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.763)"></span></span><span class="mt-name">Los Angeles Chargers</span></span><b class="mt-r">17</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LV.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.834)"></span></span><span class="mt-name">Las Vegas Raiders</span></span><b class="mt-r">34</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/DEN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">Denver Broncos</span></span><b class="mt-r">21</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/DAL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.862)"></span></span><span class="mt-name">Dallas Cowboys</span></span><b class="mt-r">28</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/GB.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.850)"></span></span><span class="mt-name">Green Bay Packers</span></span><b class="mt-r">20</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -4412,7 +4469,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/MIA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.000)"></span></span><span class="mt-name">Miami Dolphins</span></span><b class="mt-r">17</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NE.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">New England Patriots</span></span><b class="mt-r">30</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -4704,7 +4761,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/MIN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.815)"></span></span><span class="mt-name">Minnesota Vikings</span></span><b class="mt-r">16</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/CHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.821)"></span></span><span class="mt-name">Chicago Bears</span></span><b class="mt-r">14</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -4714,67 +4771,67 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/ATL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.023)"></span></span><span class="mt-name">Atlanta Falcons</span></span><b class="mt-r">38</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/GB.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.850)"></span></span><span class="mt-name">Green Bay Packers</span></span><b class="mt-r">17</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/CLE.svg" alt="" style="transform:translate(0.0px,-0.2px) scale(0.885)"></span></span><span class="mt-name">Cleveland Browns</span></span><b class="mt-r">38</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/TB.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.983)"></span></span><span class="mt-name">Tampa Bay Buccaneers</span></span><b class="mt-r">17</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/BAL.svg" alt="" style="transform:translate(-0.2px,0.0px) scale(0.954)"></span></span><span class="mt-name">Baltimore Ravens</span></span><b class="mt-r">10</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/DEN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">Denver Broncos</span></span><b class="mt-r">19</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span><span class="mt-ko">OT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LV.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.834)"></span></span><span class="mt-name">Las Vegas Raiders</span></span><b class="mt-r">16</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NYJ.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.857)"></span></span><span class="mt-name">New York Jets</span></span><b class="mt-r">13</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LAR.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.904)"></span></span><span class="mt-name">Los Angeles Rams</span></span><b class="mt-r">21</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/PHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.945)"></span></span><span class="mt-name">Philadelphia Eagles</span></span><b class="mt-r">20</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/SEA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">Seattle Seahawks</span></span><b class="mt-r">35</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/JAX.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.986)"></span></span><span class="mt-name">Jacksonville Jaguars</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/BUF.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.982)"></span></span><span class="mt-name">Buffalo Bills</span></span><b class="mt-r">20</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/CAR.svg" alt="" style="transform:translate(0.0px,-0.2px) scale(0.963)"></span></span><span class="mt-name">Carolina Panthers</span></span><b class="mt-r">10</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/MIA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.000)"></span></span><span class="mt-name">Miami Dolphins</span></span><b class="mt-r">17</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LAC.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.763)"></span></span><span class="mt-name">Los Angeles Chargers</span></span><b class="mt-r">27</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/WAS.svg" alt="" style="transform:translate(0.0px,0.2px) scale(0.931)"></span></span><span class="mt-name">Washington Commanders</span></span><b class="mt-r">7</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NYG.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.935)"></span></span><span class="mt-name">New York Giants</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/DET.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">Detroit Lions</span></span><b class="mt-r">34</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/KC.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.915)"></span></span><span class="mt-name">Kansas City Chiefs</span></span><b class="mt-r">7</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NE.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">New England Patriots</span></span><b class="mt-r">7</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/ARI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.980)"></span></span><span class="mt-name">Arizona Cardinals</span></span><b class="mt-r">34</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NO.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.862)"></span></span><span class="mt-name">New Orleans Saints</span></span><b class="mt-r">26</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/DAL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.862)"></span></span><span class="mt-name">Dallas Cowboys</span></span><b class="mt-r">23</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/SF.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.838)"></span></span><span class="mt-name">San Francisco 49ers</span></span><b class="mt-r">3</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/TEN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.816)"></span></span><span class="mt-name">Tennessee Titans</span></span><b class="mt-r">10</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -4784,7 +4841,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/IND.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.023)"></span></span><span class="mt-name">Indianapolis Colts</span></span><b class="mt-r">38</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/PIT.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.817)"></span></span><span class="mt-name">Pittsburgh Steelers</span></span><b class="mt-r">35</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -5086,12 +5143,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/HOU.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.996)"></span></span><span class="mt-name">Houston Texans</span></span><b class="mt-r">3</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/MIN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.815)"></span></span><span class="mt-name">Minnesota Vikings</span></span><b class="mt-r">19</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/GB.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.850)"></span></span><span class="mt-name">Green Bay Packers</span></span><b class="mt-r">19</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LAR.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.904)"></span></span><span class="mt-name">Los Angeles Rams</span></span><b class="mt-r">35</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -5101,12 +5158,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NO.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.862)"></span></span><span class="mt-name">New Orleans Saints</span></span><b class="mt-r">24</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/SF.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.838)"></span></span><span class="mt-name">San Francisco 49ers</span></span><b class="mt-r">28</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/DEN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">Denver Broncos</span></span><b class="mt-r">20</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/DET.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">Detroit Lions</span></span><b class="mt-r">24</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -5116,32 +5173,32 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Q2 · 1:42"><i></i>Q2</span><span class="mt-min mt-clk">1:42</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/PHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.945)"></span></span><span class="mt-name">Philadelphia Eagles</span></span><b class="mt-r">10</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/SEA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.963)"></span></span><span class="mt-name">Seattle Seahawks</span></span><b class="mt-r">7</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Q3 · 8:15"><i></i>Q3</span><span class="mt-min mt-clk">8:15</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/TB.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.983)"></span></span><span class="mt-name">Tampa Bay Buccaneers</span></span><b class="mt-r">10</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NYJ.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.857)"></span></span><span class="mt-name">New York Jets</span></span><b class="mt-r">20</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Half"><i></i>Half</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/BAL.svg" alt="" style="transform:translate(-0.2px,0.0px) scale(0.954)"></span></span><span class="mt-name">Baltimore Ravens</span></span><b class="mt-r">3</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LAC.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.763)"></span></span><span class="mt-name">Los Angeles Chargers</span></span><b class="mt-r">17</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Q3 · 11:04"><i></i>Q3</span><span class="mt-min mt-clk">11:04</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/CHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.821)"></span></span><span class="mt-name">Chicago Bears</span></span><b class="mt-r">13</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/BUF.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.982)"></span></span><span class="mt-name">Buffalo Bills</span></span><b class="mt-r">20</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Q2 · 6:38"><i></i>Q2</span><span class="mt-min mt-clk">6:38</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/NYG.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.935)"></span></span><span class="mt-name">New York Giants</span></span><b class="mt-r">21</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/ATL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.023)"></span></span><span class="mt-name">Atlanta Falcons</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Q3 · 2:51"><i></i>Q3</span><span class="mt-min mt-clk">2:51</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/KC.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.915)"></span></span><span class="mt-name">Kansas City Chiefs</span></span><b class="mt-r">7</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nfl/LV.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.834)"></span></span><span class="mt-name">Las Vegas Raiders</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-time is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-ko">21.05</span></div>
@@ -6099,32 +6156,32 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/DEN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.826)"></span></span><span class="mt-name">Denver Nuggets</span></span><b class="mt-r">103</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/SAS.svg" alt="" style="transform:translate(0.0px,0.2px) scale(0.838)"></span></span><span class="mt-name">San Antonio Spurs</span></span><b class="mt-r">119</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/MIL.svg" alt="" style="transform:translate(0.2px,0.2px) scale(0.907)"></span></span><span class="mt-name">Milwaukee Bucks</span></span><b class="mt-r">124</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/WAS.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.826)"></span></span><span class="mt-name">Washington Wizards</span></span><b class="mt-r">107</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/DAL.svg" alt="" style="transform:translate(-0.4px,0.0px) scale(0.842)"></span></span><span class="mt-name">Dallas Mavericks</span></span><b class="mt-r">110</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/LAL.svg" alt="" style="transform:translate(-0.5px,0.0px) scale(0.895)"></span></span><span class="mt-name">Los Angeles Lakers</span></span><b class="mt-r">108</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/TOR.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.041)"></span></span><span class="mt-name">Toronto Raptors</span></span><b class="mt-r">123</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/PHI.svg" alt="" style="transform:translate(0.0px,0.2px) scale(1.011)"></span></span><span class="mt-name">Philadelphia 76ers</span></span><b class="mt-r">110</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/CHI.svg" alt="" style="transform:translate(0.3px,0.0px) scale(1.129)"></span></span><span class="mt-name">Chicago Bulls</span></span><b class="mt-r">121</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/MIN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.707)"></span></span><span class="mt-name">Minnesota Timberwolves</span></span><b class="mt-r">106</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/NOP.svg" alt="" style="transform:translate(0.0px,-0.2px) scale(0.946)"></span></span><span class="mt-name">New Orleans Pelicans</span></span><b class="mt-r">101</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/UTA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.040)"></span></span><span class="mt-name">Utah Jazz</span></span><b class="mt-r">120</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
@@ -6134,7 +6191,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/POR.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.908)"></span></span><span class="mt-name">Portland Trail Blazers</span></span><b class="mt-r">108</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/GSW.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.827)"></span></span><span class="mt-name">Golden State Warriors</span></span><b class="mt-r">111</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -6273,32 +6330,32 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span><span class="mt-ko">OT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/MIA.svg" alt="" style="transform:translate(0.0px,2.4px) scale(0.957)"></span></span><span class="mt-name">Miami Heat</span></span><b class="mt-r">108</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/IND.svg" alt="" style="transform:translate(-0.2px,0.0px) scale(0.845)"></span></span><span class="mt-name">Indiana Pacers</span></span><b class="mt-r">110</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/OKC.svg" alt="" style="transform:translate(0.0px,-1.4px) scale(0.946)"></span></span><span class="mt-name">Oklahoma City Thunder</span></span><b class="mt-r">98</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/PHI.svg" alt="" style="transform:translate(0.0px,0.2px) scale(1.011)"></span></span><span class="mt-name">Philadelphia 76ers</span></span><b class="mt-r">96</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/DAL.svg" alt="" style="transform:translate(-0.4px,0.0px) scale(0.842)"></span></span><span class="mt-name">Dallas Mavericks</span></span><b class="mt-r">118</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/HOU.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.898)"></span></span><span class="mt-name">Houston Rockets</span></span><b class="mt-r">107</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/ORL.svg" alt="" style="transform:translate(-0.2px,-0.2px) scale(0.968)"></span></span><span class="mt-name">Orlando Magic</span></span><b class="mt-r">114</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/GSW.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.827)"></span></span><span class="mt-name">Golden State Warriors</span></span><b class="mt-r">108</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/CHI.svg" alt="" style="transform:translate(0.3px,0.0px) scale(1.129)"></span></span><span class="mt-name">Chicago Bulls</span></span><b class="mt-r">112</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/MEM.svg" alt="" style="transform:translate(0.0px,-0.6px) scale(0.874)"></span></span><span class="mt-name">Memphis Grizzlies</span></span><b class="mt-r">102</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/ATL.svg" alt="" style="transform:translate(0.0px,0.2px) scale(0.802)"></span></span><span class="mt-name">Atlanta Hawks</span></span><b class="mt-r">110</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/SAC.svg" alt="" style="transform:translate(-0.2px,0.2px) scale(0.845)"></span></span><span class="mt-name">Sacramento Kings</span></span><b class="mt-r">101</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
@@ -6308,7 +6365,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft is-wide">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/BOS.svg" alt="" style="transform:translate(-0.2px,-1.2px) scale(0.817)"></span></span><span class="mt-name">Boston Celtics</span></span><b class="mt-r">113</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/SAS.svg" alt="" style="transform:translate(0.0px,0.2px) scale(0.838)"></span></span><span class="mt-name">San Antonio Spurs</span></span><b class="mt-r">118</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -6447,27 +6504,27 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Q4 · 3:21"><i></i>Q4</span><span class="mt-min mt-clk">3:21</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/CLE.svg" alt="" style="transform:translate(0.0px,-0.5px) scale(1.057)"></span></span><span class="mt-name">Cleveland Cavaliers</span></span><b class="mt-r">95</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/ATL.svg" alt="" style="transform:translate(0.0px,0.2px) scale(0.802)"></span></span><span class="mt-name">Atlanta Hawks</span></span><b class="mt-r">87</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Q4 · 7:48"><i></i>Q4</span><span class="mt-min mt-clk">7:48</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/DET.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.826)"></span></span><span class="mt-name">Detroit Pistons</span></span><b class="mt-r">85</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/NYK.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.815)"></span></span><span class="mt-name">New York Knicks</span></span><b class="mt-r">80</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Q3 · 6:10"><i></i>Q3</span><span class="mt-min mt-clk">6:10</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/PHX.svg" alt="" style="transform:translate(0.8px,0.8px) scale(1.048)"></span></span><span class="mt-name">Phoenix Suns</span></span><b class="mt-r">74</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/BOS.svg" alt="" style="transform:translate(-0.2px,-1.2px) scale(0.817)"></span></span><span class="mt-name">Boston Celtics</span></span><b class="mt-r">77</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Q2 · 2:47"><i></i>Q2</span><span class="mt-min mt-clk">2:47</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/MIL.svg" alt="" style="transform:translate(0.2px,0.2px) scale(0.907)"></span></span><span class="mt-name">Milwaukee Bucks</span></span><b class="mt-r">57</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/SAS.svg" alt="" style="transform:translate(0.0px,0.2px) scale(0.838)"></span></span><span class="mt-name">San Antonio Spurs</span></span><b class="mt-r">48</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Half"><i></i>Half</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/POR.svg" alt="" style="transform:translate(0.2px,0.0px) scale(0.908)"></span></span><span class="mt-name">Portland Trail Blazers</span></span><b class="mt-r">63</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nba/LAC.svg" alt="" style="transform:translate(0.0px,0.0px) scale(0.827)"></span></span><span class="mt-name">LA Clippers</span></span><b class="mt-r">52</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-time is-wide">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-ko">02.00</span></div>
@@ -7018,37 +7075,37 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/EDM.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.056)"></span></span><span class="mt-name">Edmonton Oilers</span></span><b class="mt-r">0</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/MTL.svg" alt="" style="transform:translate(0.2px,0.0px) scale(1.089)"></span></span><span class="mt-name">Montréal Canadiens</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span><span class="mt-ko">SO</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/PHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.221)"></span></span><span class="mt-name">Philadelphia Flyers</span></span><b class="mt-r">3</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/LAK.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.130)"></span></span><span class="mt-name">Los Angeles Kings</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/NSH.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.444)"></span></span><span class="mt-name">Nashville Predators</span></span><b class="mt-r">3</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/SEA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.383)"></span></span><span class="mt-name">Seattle Kraken</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span><span class="mt-ko">OT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/STL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.579)"></span></span><span class="mt-name">St. Louis Blues</span></span><b class="mt-r">2</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/BUF.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.067)"></span></span><span class="mt-name">Buffalo Sabres</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/CBJ.svg" alt="" style="transform:translate(0.0px,-0.3px) scale(1.265)"></span></span><span class="mt-name">Columbus Blue Jackets</span></span><b class="mt-r">2</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/CAR.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.175)"></span></span><span class="mt-name">Carolina Hurricanes</span></span><b class="mt-r">4</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/NYR.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.211)"></span></span><span class="mt-name">New York Rangers</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/NYI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.148)"></span></span><span class="mt-name">New York Islanders</span></span><b class="mt-r">4</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/CGY.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.303)"></span></span><span class="mt-name">Calgary Flames</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/OTT.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.168)"></span></span><span class="mt-name">Ottawa Senators</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
@@ -7058,7 +7115,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/VAN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.254)"></span></span><span class="mt-name">Vancouver Canucks</span></span><b class="mt-r">0</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/NJD.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.198)"></span></span><span class="mt-name">New Jersey Devils</span></span><b class="mt-r">5</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -7211,37 +7268,37 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/LAK.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.130)"></span></span><span class="mt-name">Los Angeles Kings</span></span><b class="mt-r">4</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/BOS.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.070)"></span></span><span class="mt-name">Boston Bruins</span></span><b class="mt-r">1</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span><span class="mt-ko">SO</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/OTT.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.168)"></span></span><span class="mt-name">Ottawa Senators</span></span><b class="mt-r">3</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/BUF.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.067)"></span></span><span class="mt-name">Buffalo Sabres</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/COL.svg" alt="" style="transform:translate(0.0px,-0.3px) scale(1.265)"></span></span><span class="mt-name">Colorado Avalanche</span></span><b class="mt-r">4</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/DAL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.334)"></span></span><span class="mt-name">Dallas Stars</span></span><b class="mt-r">5</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span><span class="mt-ko">OT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/WPG.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.038)"></span></span><span class="mt-name">Winnipeg Jets</span></span><b class="mt-r">2</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/CAR.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.175)"></span></span><span class="mt-name">Carolina Hurricanes</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/SEA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.383)"></span></span><span class="mt-name">Seattle Kraken</span></span><b class="mt-r">5</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/VGK.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.211)"></span></span><span class="mt-name">Vegas Golden Knights</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/EDM.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.056)"></span></span><span class="mt-name">Edmonton Oilers</span></span><b class="mt-r">4</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/PHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.221)"></span></span><span class="mt-name">Philadelphia Flyers</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/MIN.svg" alt="" style="transform:translate(0.0px,0.3px) scale(1.299)"></span></span><span class="mt-name">Minnesota Wild</span></span><b class="mt-r">4</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/STL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.579)"></span></span><span class="mt-name">St. Louis Blues</span></span><b class="mt-r">1</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
@@ -7251,7 +7308,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-ft">
               <div class="mt-time"><span class="mt-ko">FT</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/TBL.svg" alt="" style="transform:translate(0.3px,0.0px) scale(1.418)"></span></span><span class="mt-name">Tampa Bay Lightning</span></span><b class="mt-r">0</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/NYI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.148)"></span></span><span class="mt-name">New York Islanders</span></span><b class="mt-r">5</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Replay</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             </div>
           </section>
@@ -7404,32 +7461,32 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <div class="mt is-live">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, P3 · 4:18"><i></i>P3</span><span class="mt-min mt-clk">4:18</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/DET.svg" alt="" style="transform:translate(0.0px,-0.3px) scale(1.230)"></span></span><span class="mt-name">Detroit Red Wings</span></span><b class="mt-r">0</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/WPG.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.038)"></span></span><span class="mt-name">Winnipeg Jets</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, P3 · 12:30"><i></i>P3</span><span class="mt-min mt-clk">12:30</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/SJS.svg" alt="" style="transform:translate(-0.3px,0.0px) scale(1.344)"></span></span><span class="mt-name">San Jose Sharks</span></span><b class="mt-r">2</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/VAN.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.254)"></span></span><span class="mt-name">Vancouver Canucks</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, P3 · 16:47"><i></i>P3</span><span class="mt-min mt-clk">16:47</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/PHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.221)"></span></span><span class="mt-name">Philadelphia Flyers</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/CHI.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.226)"></span></span><span class="mt-name">Chicago Blackhawks</span></span><b class="mt-r">3</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, P2 · 11:52"><i></i>P2</span><span class="mt-min mt-clk">11:52</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/FLA.svg" alt="" style="transform:translate(0.0px,0.3px) scale(1.191)"></span></span><span class="mt-name">Florida Panthers</span></span><b class="mt-r">0</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/UTA.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.210)"></span></span><span class="mt-name">Utah Mammoth</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, P1 · 3:05"><i></i>P1</span><span class="mt-min mt-clk">3:05</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/VGK.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.211)"></span></span><span class="mt-name">Vegas Golden Knights</span></span><b class="mt-r">1</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/NSH.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.444)"></span></span><span class="mt-name">Nashville Predators</span></span><b class="mt-r">2</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-live">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-min" aria-label="Live, Int"><i></i>Int</span></div>
               <div class="mt-teams"><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/OTT.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.168)"></span></span><span class="mt-name">Ottawa Senators</span></span><b class="mt-r">3</b></div><div class="mt-team"><span class="mt-n"><span class="mt-logo"><span class="sc-logo is-svg"><img src="assets/logos/nhl/DAL.svg" alt="" style="transform:translate(0.0px,0.0px) scale(1.334)"></span></span><span class="mt-name">Dallas Stars</span></span><b class="mt-r">0</b></div></div>
-              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch Now</span></button>
+              <button class="mt-watch" type="button"><span class="mt-pc"><img src="assets/mobile/m-play.png" alt="" width="16" height="16"></span><span class="mt-wl">Watch</span></button>
             </div>
             <div class="mt is-time">
               <div class="mt-time"><button class="mt-bell" type="button" aria-pressed="false" aria-label="Notify me"><i class="nb-o"></i><i class="nb-f"></i></button><span class="mt-ko">02.00</span></div>
@@ -10446,7 +10503,8 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
   var hud     = document.getElementById('hud');
   // топбар 64 на десктопе; на мобиле (≤812) его нет — табы липнут к верху
   var MQ = window.matchMedia('(max-width:812px)');
-  function TB(){ return MQ.matches ? 0 : 64; }
+  // мобила (02.12.2026): шапка 56 фиксирована поверх hero — под ней липнут табы
+  function TB(){ return MQ.matches ? 56 : 64; }
   var week    = document.querySelector('.sc-week');
 
   function layout(){
@@ -10499,6 +10557,9 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     // хедер тура (Matchweek / Season) успевал заехать на лица и терялся
     var pi = Math.min(1, y / (D * 0.5));
     document.documentElement.style.setProperty('--img-o', (1 - pi).toFixed(3));
+    // мобила: шапка и табы получают подложку, когда hero ушёл под шапку
+    var mh = document.getElementById('mHero');
+    document.documentElement.classList.toggle('m-scrolled', MQ.matches && mh && y > mh.offsetHeight - 56 - 1);
     hero.style.opacity  = Math.max(0, 1 - y / (D * 0.62)).toFixed(3);
     // подложка хедера тура — только когда он прилип под табами
     if (week) week.classList.toggle('is-stuck',
@@ -10603,7 +10664,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     };
     root._round = { close: function(){ if (rMenu && !rMenu.hidden) rOpen(false); } };
     rBtn.addEventListener('click', function(e){
-      if (MQ.matches || !rMenu || pages.every(function(p){ return p.hidden; })) return;
+      if (!rMenu || pages.every(function(p){ return p.hidden; })) return;
       e.stopPropagation(); if (root._season) root._season.close(); rOpen(rMenu.hidden);
     });
     ropts.forEach(function(o, i){
@@ -10682,9 +10743,10 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     compBtns.forEach(function(b){ var on = b.dataset.comp === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     document.documentElement.dataset.comp = k;
     // таб: у лиг «команда против команды» — Fixtures, у F1 — Schedule (01.12.2026)
-    document.getElementById('tabSchedLbl').textContent = k === 'f1' ? 'Schedule' : 'Fixtures';
+    document.getElementById('tabSchedLbl').textContent = (k === 'f1' || MQ.matches) ? 'Schedule' : 'Fixtures';
     var h = HERO[k];
     document.getElementById('heroTitle').textContent = h.name;
+    document.getElementById('mHeroTitle').textContent = h.name;
     document.getElementById('heroSub').textContent = h.sub;
     var lg = document.getElementById('heroLogo'); lg.src = h.logo; lg.alt = h.name;
     // мобильная шапка: лого, название, сезон выбранного соревнования
@@ -10766,7 +10828,10 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     act._season.toggle(mSeasonBtn, mSeasonWrap);
   });
   // смена брейкпоинта с открытым меню — закрыть (триггер другого вида скрыт)
-  var mqOn = function(){ compEls.forEach(function(e){ e._season.close(); }); layout(); onScroll(); };
+  var mqOn = function(){ compEls.forEach(function(e){ e._season.close(); });
+    var ck = document.documentElement.dataset.comp || 'pl';
+    document.getElementById('tabSchedLbl').textContent = (ck === 'f1' || MQ.matches) ? 'Schedule' : 'Fixtures';
+    layout(); onScroll(); };
   if (MQ.addEventListener) MQ.addEventListener('change', mqOn); else if (MQ.addListener) MQ.addListener(mqOn);
   var mc = location.search.match(/[?&]comp=(\w+)/);
   setComp(mc ? mc[1] : 'pl');
