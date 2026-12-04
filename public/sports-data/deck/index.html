@@ -208,17 +208,17 @@ const ACTIONS_DEMO = {   /* every action lives in the right column; on mobile th
   m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live:not(:has(.is-partner)) .mt-watch'], ['point','.mt.is-time .mt-watch'] ] };
 /* one match lives its day: Ipswich – Aston Villa goes Upcoming → Live (the score changes) → FT, via the stand's sdDemo hook */
 const MID = 'pl-ipswich-town-aston-villa', RD = `.sc-card[data-mid="${MID}"]`, RMT = `.mt[data-mid="${MID}"]`;
-const STATES_DEMO = {   /* the score and time just change by themselves; rings only on what you can press: reminder, Watch, Watch Replay */
+const STATES_DEMO = {   /* the score and time just change by themselves; every ring is a real press: reminder, Watch, Watch Replay */
   d:[ ['wait',600], ['tap',RD+' .sc-bell'], ['wait',700],
-      ['state',MID,{kind:'live',minute:1,score:[0,0]}], ['wait',900], ['point',RD+' .sc-watch'],
+      ['state',MID,{kind:'live',minute:1,score:[0,0]}], ['wait',900], ['tap',RD+' .sc-watch'],
       ['state',MID,{kind:'live',minute:23,score:[1,0]}], ['wait',1500],
       ['state',MID,{kind:'live',minute:67,score:[1,1]}], ['wait',1500],
-      ['state',MID,{kind:'ft',score:[2,1]}], ['wait',900], ['point',RD+' .sc-watch'], ['wait',800] ],
+      ['state',MID,{kind:'ft',score:[2,1]}], ['wait',900], ['tap',RD+' .sc-watch'], ['wait',800] ],
   m:[ ['wait',600], ['tap',RMT+' .mt-bell'], ['wait',700],
-      ['state',MID,{kind:'live',minute:1,score:[0,0]}], ['wait',900], ['point',RMT+' .mt-watch'],
+      ['state',MID,{kind:'live',minute:1,score:[0,0]}], ['wait',900], ['tap',RMT+' .mt-watch'],
       ['state',MID,{kind:'live',minute:23,score:[1,0]}], ['wait',1500],
       ['state',MID,{kind:'live',minute:67,score:[1,1]}], ['wait',1500],
-      ['state',MID,{kind:'ft',score:[2,1]}], ['wait',900], ['point',RMT+' .mt-watch'], ['wait',800] ] };
+      ['state',MID,{kind:'ft',score:[2,1]}], ['wait',900], ['tap',RMT+' .mt-watch'], ['wait',800] ] };
 const RESULT_DEMO = {   /* last matchweek is all results; point at the greyed loser score */
   d:[ ['tap','.sc-prev'], ['wait',1200], ['point','.sc-card.is-ft .sc-score',0], ['point','.sc-card.is-ft .sc-score',1], ['wait',600] ],
   m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1200], ['point','.mt.is-ft .mt-team.is-lose .mt-r',0], ['point','.mt.is-ft .mt-team.is-lose .mt-r',1] ] };
