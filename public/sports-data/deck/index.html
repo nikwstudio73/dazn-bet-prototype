@@ -203,9 +203,13 @@ const COMP_DEMO = {   /* 1) the whole season in one list, 2) the dropdowns: seas
   m:[ ['swipe',1300], ['wait',600], ['swipe',-1300], ['wait',300],
       ['tap','.tm-dd[data-dd="season"] .tm-dd-btn'], ['wait',900], ['point',NEXT_M], ['tap','.msheet-o[aria-selected="true"]'], ['wait',600],
       ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1000], ['tap','.msheet-o:nth-child(3)'], ['wait',900], ['swipe',500], ['wait',1200] ] };
-const ACTIONS_DEMO = {   /* every action lives in the right column; on mobile the bell sits left, so only the right column is shown there */
-  d:[ ['point','.sc-card.is-ft .sc-watch'], ['point','.sc-card.is-live .sc-watch'], ['tap','.sc-card.is-time .sc-bell'], ['wait',900] ],
-  m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live:not(:has(.is-partner)) .mt-watch'], ['point','.mt.is-time .mt-watch'] ] };
+const ACTIONS_DEMO = {   /* the light walks the rows; every action is pressed in the right column. On mobile the bell sits left, so only Watch */
+  d:[ ['spot','.sc-card.is-ft'], ['tap','.sc-card.is-ft .sc-watch'], ['wait',500],
+      ['spot','.sc-card.is-live:not(:has(.sc-partner))'], ['tap','.sc-card.is-live:not(:has(.sc-partner)) .sc-watch'], ['wait',500],
+      ['spot','.sc-card.is-time:not(:has(.sc-partner))'], ['tap','.sc-card.is-time:not(:has(.sc-partner)) .sc-bell'], ['wait',900], ['unspot'], ['wait',300] ],
+  m:[ ['spot','.mt.is-ft'], ['tap','.mt.is-ft .mt-watch'], ['wait',500],
+      ['spot','.mt.is-live:not(:has(.is-partner))'], ['tap','.mt.is-live:not(:has(.is-partner)) .mt-watch'], ['wait',500],
+      ['spot','.mt.is-time:not(:has(.is-partner))'], ['tap','.mt.is-time:not(:has(.is-partner)) .mt-watch'], ['wait',900], ['unspot'], ['wait',300] ] };
 /* one match lives its day: Ipswich – Aston Villa goes Upcoming → Live (the score changes) → FT, via the stand's sdDemo hook */
 const MID = 'pl-ipswich-town-aston-villa', RD = `.sc-card[data-mid="${MID}"]`, RMT = `.mt[data-mid="${MID}"]`;
 const STATES_DEMO = {   /* the score and time just change by themselves; every ring is a real press: reminder, Watch, Watch Replay */
@@ -219,9 +223,9 @@ const STATES_DEMO = {   /* the score and time just change by themselves; every r
       ['state',MID,{kind:'live',minute:23,score:[1,0]}], ['wait',1500],
       ['state',MID,{kind:'live',minute:67,score:[1,1]}], ['wait',1500],
       ['state',MID,{kind:'ft',score:[2,1]}], ['wait',900], ['tap',RMT+' .mt-watch'], ['wait',900], ['unspot'], ['wait',300] ] };
-const RESULT_DEMO = {   /* last matchweek is all results; point at the greyed loser score */
-  d:[ ['tap','.sc-prev'], ['wait',1200], ['point','.sc-card.is-ft .sc-score',0], ['point','.sc-card.is-ft .sc-score',1], ['wait',600] ],
-  m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1200], ['point','.mt.is-ft .mt-team.is-lose .mt-r',0], ['point','.mt.is-ft .mt-team.is-lose .mt-r',1] ] };
+const RESULT_DEMO = {   /* last matchweek is all results; the light rests on finished rows, the loser's score is grey — nothing to press */
+  d:[ ['tap','.sc-prev'], ['wait',1100], ['spot','.sc-card.is-ft',0], ['wait',1800], ['spot','.sc-card.is-ft',1], ['wait',1800], ['unspot'], ['wait',300] ],
+  m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1100], ['spot','.mt.is-ft',0], ['wait',1800], ['spot','.mt.is-ft',1], ['wait',1800], ['unspot'], ['wait',300] ] };
 const PREV_DEMO = {   /* switch both ways, show a finished session in between */
   d:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1-row.is-ft .f1-s'], ['tap','.f1-tab:not(.on)'], ['wait',1200] ],
   m:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.mt-f1.is-ft .mt-f1-ty'], ['tap','.f1-tab:not(.on)'], ['wait',1200] ] };
@@ -521,15 +525,17 @@ async function runDemo(fr, steps, d){
       await done(play(r, tapFrames(x, yb, OUT), tapMs(OUT))); r.remove();
     }
     else if (kind === 'top') await glide(-win.scrollY, 1200);
-    else if (kind === 'spot') {                   /* dim everything but this tile and lift it a little; follows the tile while it redraws */
+    else if (kind === 'spot') {                   /* dim everything but this tile and lift it; a second 'spot' glides the light to the next tile */
       const el = pick(arg, n); if (!el) continue;
       await reveal(el, 0); if (run.stop) break;
-      const sp = mk('dk-spot'), K = 1.018;
-      run.spot = { sel:arg, sp };
-      const follow = () => { if (run.stop || run.spot?.sp !== sp) return; const t = pick(arg, n);
-        if (t) { if (!t.hasAttribute('data-dk-lift')) { t.setAttribute('data-dk-lift', ''); t.style.transition = 'transform .5s cubic-bezier(.2,.7,.2,1)'; t.style.transform = `scale(${K})`; }
-          const r = t.getBoundingClientRect(), rad = getComputedStyle(t).borderRadius;
-          Object.assign(sp.style, { left:r.left + 'px', top:r.top + 'px', width:r.width + 'px', height:r.height + 'px', borderRadius:rad }); }
+      const K = 1.018, unlift = keep => doc.querySelectorAll('[data-dk-lift]').forEach(e => { if (e !== keep) { e.style.transform = ''; e.removeAttribute('data-dk-lift'); } });
+      const lift = t => { unlift(t); if (!t.hasAttribute('data-dk-lift')) { t.setAttribute('data-dk-lift', ''); t.style.transition = 'transform .5s cubic-bezier(.2,.7,.2,1)'; t.style.transform = `scale(${K})`; } };
+      if (run.spot) { run.spot.sel = arg; run.spot.n = n; await runSleep(run, 550); continue; }
+      const sp = mk('dk-spot'), S0 = run.spot = { sel:arg, n, sp, cur:null };
+      const follow = () => { if (run.stop || run.spot !== S0) return; const t = pick(S0.sel, S0.n);
+        if (t) { lift(t); const r = t.getBoundingClientRect(), to = [r.left, r.top, r.width, r.height];
+          S0.cur = S0.cur ? S0.cur.map((v, i) => v + (to[i] - v) * .18) : to;
+          Object.assign(sp.style, { left:S0.cur[0] + 'px', top:S0.cur[1] + 'px', width:S0.cur[2] + 'px', height:S0.cur[3] + 'px', borderRadius:getComputedStyle(t).borderRadius }); }
         win.requestAnimationFrame(follow); };
       follow();
       await done(play(sp, [{ opacity:0 }, { opacity:1 }], 600, 'ease-out'));
