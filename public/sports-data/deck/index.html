@@ -88,7 +88,7 @@ button{font:inherit}
 .browser .bb span{margin-left:14px;flex:1;max-width:420px;height:20px;border-radius:6px;background:#fff;font-size:12px;line-height:20px;padding:0 10px;color:#777;overflow:hidden;white-space:nowrap}
 .scr{position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:#0c0f12}
 .scr::-webkit-scrollbar{display:none}
-.browser .scr{height:748px}
+.browser .scr{height:342px}               /* 16:9 window: 608 × 342 */
 /* production capture: crop to the content column (4–96% of the page) so it reads larger */
 .view.d .shot{width:calc(100% / .92);margin-left:calc(-100% * .04 / .92)}
 .shot{position:relative}
@@ -106,7 +106,7 @@ button{font:inherit}
 /* phones side by side: fixed columns, so the phones never move when captions or chips change */
 .view{align-items:flex-start}
 .view.m{gap:120px;justify-content:center}
-.view.d{gap:32px}
+.view.d{gap:32px;height:100%;align-items:center}   /* two 16:9 windows, centred in the free height */
 .view .pane{align-items:flex-start}
 .view.m .pane{width:372px}
 .view.d .pane{width:608px}
@@ -132,12 +132,12 @@ button{font:inherit}
   </div>
 
   <div class="main">
-    <!-- desktop: before and after side by side; the prototype renders 1024 wide so its text stays readable -->
+    <!-- desktop: before and after side by side in 16:9 windows; the prototype renders 1024 × 576 so its text stays readable -->
     <div class="view d">
       <div class="pane" data-side="before"><div class="sh" id="shDB"></div>
         <div class="browser"><div class="bb"><i></i><i></i><i></i><span>dazn.com</span></div><div class="scr" id="dBefore"></div></div></div>
       <div class="pane" data-side="after"><div class="sh" id="shDA"></div>
-        <div class="browser"><div class="bb"><i></i><i></i><i></i><span>prototype · Sports Data</span></div><div class="scr" id="dAfter"><iframe class="live" id="fD" title="Prototype, desktop" width="1024" height="1260"></iframe><div class="empty" hidden></div></div></div></div>
+        <div class="browser"><div class="bb"><i></i><i></i><i></i><span>prototype · Sports Data</span></div><div class="scr" id="dAfter"><iframe class="live" id="fD" title="Prototype, desktop" width="1024" height="576"></iframe><div class="empty" hidden></div></div></div></div>
     </div>
 
     <div class="view m">
@@ -167,9 +167,10 @@ const PREV_M = '.msheet-o:has(+ .msheet-o[aria-selected="true"])';     /* previo
 const NAV_DEMO = {
   d:[ ['tap','.sc-next'], ['wait',1600] ],
   m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',NEXT_M], ['wait',1600] ] };
+/* the prototype has data for 2026/27 only: open the list, point at last season, keep the current one */
 const SEASON_DEMO = {
-  d:[ ['tap','.sc-season'], ['wait',1000], ['tap','.sc-season-wrap .sc-opt[aria-selected="true"] + .sc-opt'], ['wait',1600] ],
-  m:[ ['tap','.sc-season'], ['wait',1100], ['tap',NEXT_M], ['wait',1600] ] };
+  d:[ ['tap','.sc-season'], ['wait',700], ['point','.sc-season-wrap .sc-opt[aria-selected="true"] + .sc-opt'], ['tap','.sc-season-wrap .sc-opt[aria-selected="true"]'], ['wait',1400] ],
+  m:[ ['tap','.sc-season'], ['wait',900], ['point',NEXT_M], ['tap','.msheet-o[aria-selected="true"]'], ['wait',1400] ] };
 const COMP_DEMO = {
   d:[ ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1000], ['tap','.tm-dd[data-dd="comp"] .sc-opt:nth-child(3)'], ['wait',1600] ],
   m:[ ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1100], ['tap','.msheet-o:nth-child(3)'], ['wait',1600] ] };
@@ -356,7 +357,7 @@ async function runDemo(fr, steps, d){
   const doc = fr.contentDocument, win = fr.contentWindow, H = () => win.innerHeight;
   const pick = (sel, n) => pickIn(doc, sel, n);
   const ease = t => 1 - Math.pow(1 - t, 3), inout = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-  const S = d === 'd' ? 200 : 182;                /* ring at its peak (0.485 of a 375 screen, as in showtime) */
+  const S = d === 'd' ? 150 : 182;                /* ring at its peak (0.485 of a 375 screen, as in showtime) */
   doc.documentElement.style.setProperty('--dk-s', S + 'px');
   /* the frame has its own clock: time it with the frame's performance.now(), not the deck's */
   const tween = (ms, f, curve = ease) => new Promise(res => { const P = win.performance, t0 = P.now();
@@ -474,7 +475,7 @@ function live(fr, wrap, v, d){
 function fitFrames(){
   /* desktop prototype: 1024 wide, as tall as the window shows */
   const fd = $('#fD'), w = $('#dAfter').clientWidth || 608, k = w / 1024;
-  fd.style.transform = `scale(${k})`; fd.style.height = (($('#dAfter').clientHeight || 748) / k) + 'px';
+  fd.style.transform = `scale(${k})`; fd.style.height = (($('#dAfter').clientHeight || 342) / k) + 'px';
   const fm = $('#fM'), wm = $('#mAfter').clientWidth || 350;
   fm.style.transform = `scale(${wm / 375})`; fm.style.height = (758 / (wm / 375)) + 'px';
 }
