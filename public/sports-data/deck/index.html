@@ -237,7 +237,14 @@ const GROUPS = [
       { label:'NFL', src:'dazn.com · NFL Game Pass', d:'img/d-nflg-01.jpg', m:'img/m-nflg-01.jpg', hl:{ d:[[12.3,48.3,17.4,4],[4.5,56,91,30]] } },
       { label:'NHL', src:'dazn.com · NHL.TV', d:'img/d-nhl-01.jpg', m:'img/m-nhl-01.jpg', hl:{ d:[[4.4,56.5,91.2,30]], m:[[4,77,92,23]] } } ],
      /* one choice compares the same sport on both sides: [label, production #, proposed #]; NBA has no production page, so basketball (BCL) stands in */
-     vars:[['Premier League',0,0],['NFL',2,1],['NBA',1,2],['NHL',3,3]],
+     vars:[['Premier League',0,0,{ today:'Matches are grouped by month: a bar of months, and each month mixes several matchweeks.',
+                                    hyp:'Matchweek, the unit of football: the arrows step one matchweek, the title opens the list of matchweeks.' }],
+           ['NFL',2,1,{ today:'No schedule, only video rails by week. Upcoming games and replays share the same carousels, with no score.',
+                        hyp:'Week, the unit of the NFL: the arrows step one week, the title opens the list of weeks.' }],
+           ['NBA',1,2,{ today:'Basketball (Champions League shown): a strip of days plus a separate month switcher, two controls for one date.',
+                        hyp:'Day, the unit of the NBA: the arrows step one day, the title opens the list of game days.' }],
+           ['NHL',3,3,{ today:'NHL.TV has no schedule at all: one rail of full replays and no upcoming games.',
+                        hyp:'Day, the same as the NBA: every game of the day with its time, score and Watch.' }]],
      after:[
       { label:'Premier League', q:'', hl:['.sc-week'], demo:NAV_DEMO },
       { label:'NFL', q:'comp=nfl', hl:['.sc-week'], demo:NAV_DEMO },
@@ -253,7 +260,10 @@ const GROUPS = [
      today:'The only control is a bar of months.',
      before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]], m:[[4,62.5,92,8]] } },
               { label:'Manchester City', src:'dazn.com · Manchester City', d:'img/d-mci-01.jpg', m:'img/m-mci-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]] } } ],
-     vars:[['Season',0,0],['Team',1,1]],
+     vars:[['Season',0,0,{ today:'The only control is a bar of months, for the current season only.',
+                           hyp:'A season filter next to the matchweek: past seasons are one tap away.' }],
+           ['Team',1,1,{ today:'The team page lists matches by month. Competitions are only labels above the rows, with no filter.',
+                         hyp:'The team’s whole season in one list, across all competitions, with a competition filter.' }]],
      after:[ { label:'Season', q:'', hl:['.sc-season-wrap'], demo:SEASON_DEMO },
              { label:'Team', q:'team=manchester-city', hl:['.tm-dds'], demo:COMP_DEMO } ] } ] },
   { name:'Fixture component', topics:[
@@ -583,7 +593,8 @@ function render(){
   renderCtrls();
   document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x.dataset.d === dev));
   document.querySelectorAll('#ba button').forEach(x => x.classList.toggle('on', x.dataset.s === side));
-  const note = (el, kind) => { const txt = kind === 'hyp' ? t.hyp : t.today; el.className = 'note ' + kind; el.hidden = !txt;
+  const V = t.vars && (t.vars[vi] || t.vars[0]), own = V && V[3] || {};     /* a variant can have its own texts */
+  const note = (el, kind) => { const txt = kind === 'hyp' ? (own.hyp || t.hyp) : (own.today || t.today); el.className = 'note ' + kind; el.hidden = !txt;
     el.textContent = txt || ''; };
   if (dev === 'd') {
     note($('#noteD'), side === 'before' ? 'today' : 'hyp');
