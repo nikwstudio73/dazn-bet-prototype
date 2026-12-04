@@ -106,7 +106,7 @@ button{font:inherit}
 /* phones side by side: fixed columns, so the phones never move when captions or chips change */
 .view{align-items:flex-start}
 .view.m{gap:120px;justify-content:center}
-.view.d{gap:32px;height:100%;align-items:center}   /* two 16:9 windows, centred in the free height */
+.view.d{gap:32px}                          /* two 16:9 windows, top-aligned like the phones */
 .view .pane{align-items:flex-start}
 .view.m .pane{width:372px}
 .view.d .pane{width:608px}
@@ -334,6 +334,14 @@ const CSS = '.dev-bar,.tm-dev{display:none!important}.dk-hl{outline:2px solid rg
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 let AUTO = load('sdh-auto') !== 'off';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* a demo run can be paused (Auto play off) and resumed where it stopped */
+const hold = run => new Promise(r => { const f = () => (run.stop || !run.paused) ? r() : setTimeout(f, 80); f(); });
+async function runSleep(run, ms){ let left = ms, last = performance.now();
+  while (left > 0 && !run.stop) { await sleep(Math.min(left, 80)); const now = performance.now(); if (!run.paused) left -= now - last; last = now; } }
+function pauseRun(fr){ const run = fr._demo; if (!run || run.stop) return false; run.paused = true;
+  try { fr.contentDocument.querySelectorAll('.dk-tap').forEach(r => r.getAnimations().forEach(a => a.pause())); } catch(e) {} return true; }
+function resumeRun(fr){ const run = fr._demo; if (!run || run.stop || !run.paused) return false; run.paused = false;
+  try { fr.contentDocument.querySelectorAll('.dk-tap').forEach(r => r.getAnimations().forEach(a => a.play())); } catch(e) {} return true; }
 const isVis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
 /* nth visible match of a selector inside the frame */
 function pickIn(doc, sel, n = 0){ try { return [...doc.querySelectorAll(sel)].filter(isVis)[n] || null; } catch(e) { return null; } }
@@ -353,15 +361,17 @@ const tapMs = rows => (rows[rows.length - 1][0] - rows[0][0]) / 60 * 1000 * SLOW
 /* plays the steps once; resolves true if it ran to the end */
 async function runDemo(fr, steps, d){
   demoStop(fr);
-  const run = { stop:false }; fr._demo = run;
+  const run = { stop:false, paused:false }; fr._demo = run;
   const doc = fr.contentDocument, win = fr.contentWindow, H = () => win.innerHeight;
   const pick = (sel, n) => pickIn(doc, sel, n);
   const ease = t => 1 - Math.pow(1 - t, 3), inout = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
   const S = d === 'd' ? 150 : 182;                /* ring at its peak (0.485 of a 375 screen, as in showtime) */
   doc.documentElement.style.setProperty('--dk-s', S + 'px');
   /* the frame has its own clock: time it with the frame's performance.now(), not the deck's */
-  const tween = (ms, f, curve = ease) => new Promise(res => { const P = win.performance, t0 = P.now();
-    const tick = () => { if (run.stop) return res(); const t = Math.min(1, Math.max(0, (P.now() - t0) / ms)); f(curve(t)); t < 1 ? win.requestAnimationFrame(tick) : res(); };
+  /* time only runs while the demo is not paused */
+  const tween = (ms, f, curve = ease) => new Promise(res => { const P = win.performance; let last = P.now(), el = 0;
+    const tick = () => { if (run.stop) return res(); const now = P.now(); if (!run.paused) el += now - last; last = now;
+      const t = Math.min(1, Math.max(0, el / ms)); f(curve(t)); t < 1 ? win.requestAnimationFrame(tick) : res(); };
     win.requestAnimationFrame(tick); });
   const scrollBy = (dy, ms) => { const s0 = win.scrollY; return tween(ms, t => win.scrollTo(0, s0 + dy * t), inout); };
   /* keep the target in the upper-middle of the screen; menus scroll themselves */
@@ -373,11 +383,11 @@ async function runDemo(fr, steps, d){
   /* the tables are dense samples of the real motion: play them linearly so the contact frame lands on time */
   const play = (el, frames, ms) => el.animate(frames, { duration:ms, easing:'linear', fill:'forwards' }).finished.catch(() => {});
   for (const [kind, arg, n] of steps) {
-    if (run.stop) break;
-    if (kind === 'wait') await sleep(arg);
+    await hold(run); if (run.stop) break;
+    if (kind === 'wait') await runSleep(run, arg);
     else if (kind === 'tap') {                    /* showtime tap: grow in, squeeze on contact (the real click), open up and melt */
       const el = pick(arg, n); if (!el) break;
-      await reveal(el); if (run.stop) break;
+      await reveal(el); await hold(run); if (run.stop) break;
       const [x, y] = center(el), r = ring();
       const done = play(r, tapFrames(x, y, TAP), tapMs(TAP));
       /* click exactly at the squeeze: wait on the ring's own clock, not a timer */
@@ -387,7 +397,7 @@ async function runDemo(fr, steps, d){
     }
     else if (kind === 'point') {                  /* look here: the ring grows in, rests open, melts; no squeeze, no click */
       const el = pick(arg, n); if (!el) continue;
-      await reveal(el); if (run.stop) break;
+      await reveal(el); await hold(run); if (run.stop) break;
       const [x, y] = center(el), r = ring();
       const P = [[3,.47,.87,.05],[9,.78,.69,.33],[15,1,.6,.5],[40,.96,.6,.5],[52,1.08,.7,0]];
       await play(r, tapFrames(x, y, P), tapMs(P)); r.remove();
@@ -400,6 +410,7 @@ async function runDemo(fr, steps, d){
       r.getAnimations().forEach(an => an.cancel()); r.style.opacity = a * 2; r.style.setProperty('--dk-in', Math.round(hole * 100) + '%');
       await tween(1900, t => { r.style.transform = `translate(${x}px,${ya + (yb - ya) * t}px) scale(${k})`; win.scrollTo(0, s0 + arg * t); }, inout);
       fr.dataset.dirty = '1';
+      await hold(run); if (run.stop) break;
       await play(r, tapFrames(x, yb, OUT), tapMs(OUT)); r.remove();
     }
     else if (kind === 'top') await scrollBy(-win.scrollY, 1200);
@@ -418,12 +429,12 @@ function prescroll(fr, steps){
 /* Auto play: play, pause 2 s, reset the screen, play again */
 async function loopDemo(fr, v, d){
   const ok = await runDemo(fr, v.demo[d], d), run = fr._demo;
-  if (!ok || !AUTO) return;
-  await sleep(2000);
-  if (run.stop || !AUTO || fr._demo !== run) return;
+  if (!ok) return;
+  await runSleep(run, 2000); await hold(run);
+  if (run.stop || fr._demo !== run) return;
   if (fr.dataset.dirty) {                         /* the demo changed the screen: reload it under a short fade */
     fr.style.opacity = 0; await sleep(320);
-    if (run.stop || !AUTO) { fr.style.opacity = ''; return; }
+    if (run.stop) { fr.style.opacity = ''; return; }
     delete fr.dataset.dirty;
     fr._loading = true; fr.onload = onFrameLoad;
     fr.contentWindow.location.reload();
@@ -512,7 +523,14 @@ function setDev(d){ dev = d; store('sdh-dev', d); render(); }
 function setAuto(on, fromFrame){
   AUTO = on; store('sdh-auto', on ? 'on' : 'off'); $('#auto').setAttribute('aria-pressed', String(on));
   if (fromFrame) return;
-  ['#fD','#fM'].forEach(s => { const fr = $(s); demoStop(fr); fr.dataset.dirty = '1'; });
+  const frs = [$('#fD'), $('#fM')], cur = dev === 'd' ? frs[0] : frs[1];
+  if (!on) {                                       /* pause: the ring freezes where it is */
+    frs.forEach(pauseRun);
+    if (!cur._demo || cur._demo.stop) { try { demoClean(cur.contentDocument); hints(cur, cur._v, cur._d); } catch(e) {} }
+    return;
+  }
+  if (resumeRun(cur)) { resumeRun(frs[0]); resumeRun(frs[1]); return; }   /* resume where it stopped */
+  frs.forEach(fr => { demoStop(fr); fr.dataset.dirty = '1'; });         /* nothing to resume: start over */
   render();
 }
 
