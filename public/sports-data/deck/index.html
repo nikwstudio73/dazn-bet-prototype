@@ -58,18 +58,12 @@ button{font:inherit}
 
 /* main */
 .main{position:absolute;left:600px;right:72px;top:136px;bottom:40px}
-.bar{display:flex;align-items:center;gap:16px;height:48px;margin-bottom:16px}
-.bar .sp{flex:1}
 .ctl{position:absolute;right:72px;top:58px;display:flex;align-items:center;gap:16px}
 .seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:rgba(17,17,17,.06);box-shadow:inset 0 0 0 1px rgba(17,17,17,.06)}
 .seg button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:700;color:var(--mute);user-select:none}
 .seg button svg{width:16px;height:16px}
 .seg button:hover{color:var(--ink)}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(17,17,17,.14),inset 0 0 0 1px rgba(17,17,17,.08)}
-#ba button.on[data-s="after"]{background:var(--ink);color:#fff;box-shadow:inset 0 -3px 0 var(--yellow)}
-.open{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:700;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2)}
-.open:hover{background:#fff}
-.open[hidden]{display:none}
 
 /* side header: caption + variant chips */
 .sh{display:flex;align-items:center;gap:12px;min-width:0}
@@ -86,16 +80,17 @@ button{font:inherit}
 
 /* screens */
 .view{display:none}
-#stage[data-dev="d"] .view.d{display:block}
-#stage[data-dev="m"] .view.m{display:flex}
-.browser{width:1248px;border-radius:14px;overflow:hidden;background:#0c0f12;box-shadow:0 34px 70px -30px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.12)}
+#stage[data-dev="d"] .view.d,#stage[data-dev="m"] .view.m{display:flex}
+.browser{width:608px;border-radius:14px;overflow:hidden;background:#0c0f12;box-shadow:0 34px 70px -30px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.12)}
 .browser .bb{height:32px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#ececef}
 .browser .bb i{width:10px;height:10px;border-radius:50%;background:#d4d4d8}
 .browser .bb i:nth-child(1){background:#ff5f57}.browser .bb i:nth-child(2){background:#febc2e}.browser .bb i:nth-child(3){background:#28c840}
 .browser .bb span{margin-left:14px;flex:1;max-width:420px;height:20px;border-radius:6px;background:#fff;font-size:12px;line-height:20px;padding:0 10px;color:#777;overflow:hidden;white-space:nowrap}
 .scr{position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:#0c0f12}
 .scr::-webkit-scrollbar{display:none}
-.browser .scr{height:780px}
+.browser .scr{height:748px}
+/* production capture: crop to the content column (4–96% of the page) so it reads larger */
+.view.d .shot{width:calc(100% / .92);margin-left:calc(-100% * .04 / .92)}
 .shot{position:relative}
 .shot img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
 .hl{position:absolute;border-radius:14px;box-shadow:0 0 0 3px var(--yellow),0 0 0 9px rgba(255,250,0,.22);pointer-events:none;animation:hl 1.6s var(--ease) both}
@@ -105,21 +100,23 @@ button{font:inherit}
 .empty[hidden],.live[hidden]{display:none}
 .empty b{font-size:22px;color:#fff}
 .empty span{font-size:16px;max-width:520px;line-height:1.45}
-.pane{display:none;flex-direction:column;gap:12px}
-.pane.on{display:flex}
-#stage[data-dev="d"] .view.d .pane{animation:in .45s var(--ease) both}
+.pane{display:flex;flex-direction:column;gap:12px;flex:none}
 @keyframes in{from{opacity:0}to{opacity:1}}
 
 /* phones side by side: fixed columns, so the phones never move when captions or chips change */
-.view.m{gap:120px;justify-content:center;align-items:flex-start}
-.view.m .pane{display:flex;align-items:flex-start;width:372px;flex:none}
-.view.m .sh{width:372px;height:72px;flex-wrap:wrap;align-content:flex-start;row-gap:10px;overflow:hidden}
-.view.m .cap{width:100%;min-width:0;height:30px}
-.view.m .cap em{overflow:hidden;text-overflow:ellipsis}
+.view{align-items:flex-start}
+.view.m{gap:120px;justify-content:center}
+.view.d{gap:32px}
+.view .pane{align-items:flex-start}
+.view.m .pane{width:372px}
+.view.d .pane{width:608px}
+.view .sh{width:100%;height:72px;flex-wrap:wrap;align-content:flex-start;row-gap:10px;overflow:hidden}
+.view .cap{width:100%;min-width:0;height:30px}
+.view .cap em{overflow:hidden;text-overflow:ellipsis}
 .phone{position:relative;width:372px;height:780px;border-radius:50px;padding:11px;background:#111;box-shadow:0 30px 60px -28px rgba(0,0,0,.6),inset 0 0 0 2px #2b2b2b}
 .phone .scr{width:350px;height:758px;border-radius:40px}
 .phone::after{content:"";position:absolute;top:21px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:14px;background:#000;z-index:3;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.hl,#stage[data-dev="d"] .view.d .pane,.tp .x{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.hl,.tp .x,.live{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -128,10 +125,6 @@ button{font:inherit}
   <aside class="side" id="side"></aside>
 
   <div class="ctl">
-    <div class="seg" id="ba">
-      <button type="button" data-s="before">Before</button>
-      <button type="button" data-s="after">After</button>
-    </div>
     <div class="seg" id="dev">
       <button type="button" data-d="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button>
       <button type="button" data-d="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobile</button>
@@ -139,17 +132,12 @@ button{font:inherit}
   </div>
 
   <div class="main">
-    <div class="bar">
-      <div class="sh" id="shD"></div>
-      <div class="sp"></div>
-      <a class="open" id="open" target="_blank" rel="noopener">Open prototype ↗</a>
-    </div>
-
+    <!-- desktop: before and after side by side; the prototype renders 1024 wide so its text stays readable -->
     <div class="view d">
-      <div class="browser"><div class="bb"><i></i><i></i><i></i><span id="url"></span></div>
-        <div class="pane" data-side="before"><div class="scr" id="dBefore"></div></div>
-        <div class="pane" data-side="after"><div class="scr" id="dAfter"><iframe class="live" id="fD" title="Prototype, desktop" width="1440" height="900"></iframe><div class="empty" hidden></div></div></div>
-      </div>
+      <div class="pane" data-side="before"><div class="sh" id="shDB"></div>
+        <div class="browser"><div class="bb"><i></i><i></i><i></i><span>dazn.com</span></div><div class="scr" id="dBefore"></div></div></div>
+      <div class="pane" data-side="after"><div class="sh" id="shDA"></div>
+        <div class="browser"><div class="bb"><i></i><i></i><i></i><span>prototype · Sports Data</span></div><div class="scr" id="dAfter"><iframe class="live" id="fD" title="Prototype, desktop" width="1024" height="1260"></iframe><div class="empty" hidden></div></div></div></div>
     </div>
 
     <div class="view m">
@@ -159,7 +147,7 @@ button{font:inherit}
   </div>
 
   <img id="logo" src="img/logo.svg" alt="DAZN">
-  <div class="hint-keys">← → hypothesis · Space before / after · D / M device · A auto play</div>
+  <div class="hint-keys">← → hypothesis · D / M device · A auto play</div>
   <button type="button" class="auto" id="auto" aria-pressed="true"><i></i>Auto play</button>
 </div>
 
@@ -305,7 +293,7 @@ const STAND = location.pathname.includes('/sports-data/') ? '../index.html' : '.
 const ALL = []; GROUPS.forEach((g,gi) => g.sections.forEach(s => s.topics.forEach(t => { t.g = gi; ALL.push(t); })));
 
 const stage = $('#stage');
-let cur = 0, side = 'before', dev = 'd', vb = 0, va = 0, scale = 1;
+let cur = 0, dev = 'd', vb = 0, va = 0, scale = 1;
 
 /* ---------- left column ---------- */
 $('#groups').innerHTML = GROUPS.map((g,i) => `<button type="button" class="grp" data-g="${i}"><span>${esc(g.name)}</span></button>`).join('');
@@ -368,7 +356,7 @@ async function runDemo(fr, steps, d){
   const doc = fr.contentDocument, win = fr.contentWindow, H = () => win.innerHeight;
   const pick = (sel, n) => pickIn(doc, sel, n);
   const ease = t => 1 - Math.pow(1 - t, 3), inout = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-  const S = d === 'd' ? 190 : 182;                /* ring at its peak (0.485 of a 375 screen, as in showtime) */
+  const S = d === 'd' ? 200 : 182;                /* ring at its peak (0.485 of a 375 screen, as in showtime) */
   doc.documentElement.style.setProperty('--dk-s', S + 'px');
   /* the frame has its own clock: time it with the frame's performance.now(), not the deck's */
   const tween = (ms, f, curve = ease) => new Promise(res => { const P = win.performance, t0 = P.now();
@@ -423,7 +411,7 @@ async function runDemo(fr, steps, d){
 function prescroll(fr, steps){
   const doc = fr.contentDocument, win = fr.contentWindow, first = steps.find(s => s[0] === 'tap' || s[0] === 'point');
   const el = first && pickIn(doc, first[1], first[2]); if (!el) return;
-  const top = el.getBoundingClientRect().top; if (top > win.innerHeight * .45) win.scrollTo(0, win.scrollY + top - win.innerHeight * .3);
+  const top = el.getBoundingClientRect().top; if (top > win.innerHeight * .35) win.scrollTo(0, win.scrollY + top - win.innerHeight * .24);
 }
 
 /* Auto play: play, pause 2 s, reset the screen, play again */
@@ -484,8 +472,9 @@ function live(fr, wrap, v, d){
   } else if (!fr._loading) { try { fr.contentWindow.scrollTo(0, 0); } catch(e) {} decorate(fr, v, d); }
 }
 function fitFrames(){
-  const fd = $('#fD'), w = $('#dAfter').clientWidth || 1248;
-  fd.style.transform = `scale(${w / 1440})`;
+  /* desktop prototype: 1024 wide, as tall as the window shows */
+  const fd = $('#fD'), w = $('#dAfter').clientWidth || 608, k = w / 1024;
+  fd.style.transform = `scale(${k})`; fd.style.height = (($('#dAfter').clientHeight || 748) / k) + 'px';
   const fm = $('#fM'), wm = $('#mAfter').clientWidth || 350;
   fm.style.transform = `scale(${wm / 375})`; fm.style.height = (758 / (wm / 375)) + 'px';
 }
@@ -504,18 +493,12 @@ function header(kind, list, idx, pill){
 function render(){
   const t = ALL[cur], b = t.before[vb], a = t.after[va];
   stage.dataset.dev = dev;
-  document.querySelectorAll('#ba button').forEach(x => x.classList.toggle('on', x.dataset.s === side));
   document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x.dataset.d === dev));
-  $('#ba').style.visibility = dev === 'd' ? 'visible' : 'hidden';
-  $('#open').hidden = !a || dev === 'm' || side === 'before';
-  $('#open').href = a ? openUrl(a) : STAND;
   if (dev === 'd') {
-    document.querySelectorAll('.view.d .pane').forEach(p => p.classList.toggle('on', p.dataset.side === side));
-    $('#shD').innerHTML = side === 'before' ? header('before', t.before, vb) : header('after', t.after, va);
-    $('#url').textContent = side === 'before' ? (b ? 'dazn.com' : '') : 'prototype · Sports Data';
-    if (side === 'before') shot($('#dBefore'), b, 'd'); else live($('#fD'), $('#dAfter'), a, 'd');
+    $('#shDB').innerHTML = header('before', t.before, vb, true);
+    $('#shDA').innerHTML = header('after', t.after, va, true);
+    shot($('#dBefore'), b, 'd'); live($('#fD'), $('#dAfter'), a, 'd');
   } else {
-    $('#shD').innerHTML = '';
     $('#shMB').innerHTML = header('before', t.before, vb, true);
     $('#shMA').innerHTML = header('after', t.after, va, true);
     shot($('#mBefore'), b, 'm'); live($('#fM'), $('#mAfter'), a, 'm');
@@ -523,7 +506,6 @@ function render(){
   fitFrames();
 }
 function setTopic(i){ cur = (i + ALL.length) % ALL.length; vb = 0; va = 0; renderSide(); render(); store('sdh-topic', ALL[cur].id); history.replaceState(null, '', '#' + ALL[cur].id); }
-function setSide(s){ side = s; store('sdh-side', s); render(); }
 function setDev(d){ dev = d; store('sdh-dev', d); render(); }
 /* fromFrame: the viewer clicked inside the prototype; leave the screen as it is */
 function setAuto(on, fromFrame){
@@ -537,7 +519,6 @@ document.addEventListener('click', e => {
   const tp = e.target.closest('.tp'); if (tp) return setTopic(+tp.dataset.i);
   const g = e.target.closest('.grp'); if (g) return setTopic(ALL.findIndex(t => t.g === +g.dataset.g));
   const c = e.target.closest('.chip'); if (c) { if (c.dataset.kind === 'before') vb = +c.dataset.v; else va = +c.dataset.v; return render(); }
-  const s = e.target.closest('#ba button'); if (s) return setSide(s.dataset.s);
   const d = e.target.closest('#dev button'); if (d) return setDev(d.dataset.d);
   if (e.target.closest('#auto')) return setAuto(!AUTO);
 });
@@ -545,7 +526,6 @@ addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (['ArrowDown','ArrowRight','PageDown'].includes(e.key)) { setTopic(cur + 1); e.preventDefault(); }
   else if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)) { setTopic(cur - 1); e.preventDefault(); }
-  else if (e.key === ' ') { if (dev === 'd') setSide(side === 'before' ? 'after' : 'before'); e.preventDefault(); }
   else if (e.key === 'd' || e.key === 'D') setDev('d');
   else if (e.key === 'm' || e.key === 'M') setDev('m');
   else if (e.key === 'a' || e.key === 'A') setAuto(!AUTO);
@@ -563,7 +543,6 @@ document.addEventListener('pointerdown', e => {
 function fit(){ scale = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${scale})`; }
 addEventListener('resize', fit); fit();
 
-side = load('sdh-side') === 'after' ? 'after' : 'before';
 dev = load('sdh-dev') === 'm' ? 'm' : 'd';
 $('#auto').setAttribute('aria-pressed', String(AUTO));
 const want = location.hash.slice(1) || load('sdh-topic');
