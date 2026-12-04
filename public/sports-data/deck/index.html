@@ -212,13 +212,12 @@ const GROUPS = [
   { name:'Navigation', topics:[
    { id:'prev', t:'Upcoming / Previous',
      hyp:'Events are navigated by date, with an Upcoming / Previous switcher.',
-     today:'Past events are not in the schedule. You have to go to another tab: Previous Events in boxing, Archive in F1.',
+     today:'Past events are not in the schedule. You have to go to another tab: Archive in F1.',
      before:[
-      { label:'Boxing', src:'dazn.com · Boxing', d:'img/d-box-01.jpg', m:'img/m-box-01.jpg', hl:{ d:[[12.3,48.3,12.7,4],[61.1,48.3,12.1,4]] } },
       { label:'F1', src:'dazn.com (ES) · F1 · 26 Nov 2026', d:'img/d-f1-sched.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[12.2,24.6,17.6,5]] } } ],
      after:[ { label:'F1', q:'comp=f1', hl:['.f1-tabs'] } ] },
    { id:'gp', t:'A filter for each sport',
-     hyp:'Events need an extra filter for the sport: a fight card in boxing, a race weekend in F1.',
+     hyp:'Events need an extra filter for the sport, like a race weekend in F1.',
      today:'Every session is a separate card in one long feed, two race weekends in a row.',
      before:[ { label:'F1', src:'dazn.com (ES) · F1 · 26 Nov 2026', d:'img/d-f1-sched.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[4.5,32.8,75,28]] } } ],
      after:[ { label:'F1', q:'comp=f1', hl:['.f1-gp-wrap','.sc-comp[data-comp="f1"] .sc-week'], prep:'.f1-gp, .sc-comp[data-comp="f1"] .sc-wtab' } ] } ] },
@@ -227,16 +226,14 @@ const GROUPS = [
      hyp:'The card follows the session: reminder before, Watch and a live highlight during, Watch Replay after.',
      today:'Every card looks the same and has no Watch button.',
      before:[
-      { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[6.2,22,13.5,5.5],[6.2,51.8,13.5,5.5],[6.2,81.6,13.5,5.5]] } },
-      { label:'Boxing', src:'dazn.com · Boxing', d:'img/d-box-02.jpg', m:'img/m-box-02.jpg', hl:{ d:[[6.4,34.8,20.4,4.5],[6.4,59.6,20.4,4.5],[6.4,84.4,20.4,4.5]] } } ],
+      { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[6.2,22,13.5,5.5],[6.2,51.8,13.5,5.5],[6.2,81.6,13.5,5.5]] } } ],
      after:[ { label:'Upcoming', q:'comp=f1', hl:['.f1-row.is-live',['.f1-row.is-time',1],'.mt-f1.is-live',['.mt-f1.is-time',1]] },
              { label:'Previous', q:'comp=f1', hl:[['.f1-row',2],['.mt-f1',2]], prep:'.f1-tab:not(.on)' } ] },
    { id:'weekend', t:'The whole event on one screen',
      hyp:'All sessions of an event fit on one screen: compact cards with the session type as a label (Race, Qualifying, Show).',
      today:'One large card fills the first screen, and the type is hidden in a long title.',
      before:[
-      { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[11.6,7,30.5,7.5],[11.6,36.8,30.5,7.5],[11.6,66.6,30.5,7.5]] } },
-      { label:'Boxing', src:'dazn.com · Boxing', d:'img/d-box-02.jpg', m:'img/m-box-02.jpg', hl:{ d:[[4.5,17.8,75,23]] } } ],
+      { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[11.6,7,30.5,7.5],[11.6,36.8,30.5,7.5],[11.6,66.6,30.5,7.5]] } } ],
      after:[ { label:'F1', q:'comp=f1', hl:[['.f1-row .f1-t',8],['.mt-f1 .mt-f1-txt',8]] } ] } ] } ] },
 ];
 
