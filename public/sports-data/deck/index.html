@@ -19,9 +19,10 @@ button{font:inherit}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;
   background:radial-gradient(1100px 820px at 78% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),linear-gradient(100deg,#ECEBEF 0%,#F2F1F4 45%,#E4E3E8 100%)}
 #logo{position:absolute;left:72px;bottom:48px;width:44px;opacity:.9}
-.hint-keys{position:absolute;left:140px;bottom:56px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
-/* Auto play switch, bottom right */
-.auto{all:unset;position:absolute;right:72px;bottom:22px;display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 14px 0 8px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;color:var(--mute);user-select:none}
+.deck-name{position:absolute;left:140px;bottom:56px;padding-left:20px;box-shadow:inset 1px 0 0 var(--hair2);font-size:13px;line-height:28px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.hint-keys{position:absolute;right:72px;bottom:56px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
+/* Auto play switch (inside Controls) */
+.auto{all:unset;display:inline-flex;align-items:center;gap:10px;height:34px;cursor:pointer;font-size:15px;font-weight:700;color:var(--mute);user-select:none}
 .auto:hover{color:var(--ink)}
 .auto i{position:relative;width:32px;height:18px;border-radius:999px;background:rgba(17,17,17,.18);transition:background .25s}
 .auto i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
@@ -45,20 +46,34 @@ button{font:inherit}
 .tp .n{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--hair2);display:grid;place-items:center;font-size:15px;font-weight:700;color:var(--ink);transition:background .4s var(--ease),color .4s var(--ease)}
 .tp .t{display:flex;flex-direction:column;line-height:1.2;padding-top:6px}
 .tp b{font-size:24px;font-weight:700;color:var(--mute);transition:color .3s}
-.tp .x{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .4s var(--ease),margin .5s var(--ease)}
-.tp .x>div{min-height:0;overflow:hidden}
-.tp .x p{margin:0;font-size:19px;line-height:1.4;color:var(--ink)}
-.tp .x p.today{margin-top:10px;color:var(--mute)}
-.tp .x p.today::before{content:"Today";display:inline-block;margin-right:8px;padding:3px 10px;border-radius:999px;background:rgba(17,17,17,.08);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transform:translateY(-1px)}
 .tp:hover b{color:var(--ink)}
 .tp.on{background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px var(--hair),0 1px 0 rgba(255,255,255,.8) inset}
 .tp.on .n{background:var(--ink);color:#fff;box-shadow:none}
 .tp.on b{color:var(--ink)}
-.tp.on .x{grid-template-rows:1fr;opacity:1;margin-top:10px}
+/* active topic: restart button on the card, Controls panel under it */
+.tpw{position:relative}
+.rst{all:unset;position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2);background:#fff}
+.rst svg{width:16px;height:16px}
+.rst:hover{background:var(--ink);color:#fff;box-shadow:none}
+.tpw .tp{width:100%}
+.tpw .tp.on b{padding-right:40px}
+.ctrls{margin:6px 0 8px;padding:14px 16px 12px;border-radius:16px;background:rgba(17,17,17,.045);display:flex;flex-direction:column;gap:8px;animation:in .45s var(--ease) both}
+.ctrls .ch{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.ctrls .cr{display:flex;align-items:center;gap:12px;min-height:32px}
+.ctrls .cl{width:118px;flex:none;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.ctrls .chips{flex-wrap:wrap;gap:6px}
+.ctrls .chip{height:32px;padding:0 14px}
 
 /* main */
-.main{position:absolute;left:600px;right:72px;top:136px;bottom:40px}
-.ctl{position:absolute;right:72px;top:58px;display:flex;align-items:center;gap:16px}
+.main{position:absolute;left:600px;right:72px;top:150px;bottom:40px}
+/* desktop: one window, Production / Proposed switch centred above it */
+.ba{display:flex;justify-content:center;gap:10px;height:46px;margin-bottom:26px}
+#stage[data-dev="m"] .ba{display:none}
+.ba button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px 0 16px;border-radius:999px;cursor:pointer;font-size:20px;font-weight:700;color:var(--mute);box-shadow:inset 0 0 0 1px var(--hair2);user-select:none;transition:background .3s,color .3s}
+.ba button small{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--soft)}
+.ba button:hover{color:var(--ink)}
+.ba button.on{background:var(--ink);color:#fff;box-shadow:inset 0 -3px 0 var(--yellow)}
+.ba button.on small{color:rgba(255,255,255,.55)}
 .seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:rgba(17,17,17,.06);box-shadow:inset 0 0 0 1px rgba(17,17,17,.06)}
 .seg button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:700;color:var(--mute);user-select:none}
 .seg button svg{width:16px;height:16px}
@@ -68,29 +83,36 @@ button{font:inherit}
 /* side header: caption + variant chips */
 .sh{display:flex;align-items:center;gap:12px;min-width:0}
 .cap{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;white-space:nowrap}
-.cap small{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--hair2);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cap small{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;padding:0 6px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--hair2);font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--mute)}
 .cap a{margin-left:auto;flex:none;font-size:15px;font-weight:700;color:var(--ink);text-decoration:none}
 .cap a:hover{text-decoration:underline}
 .cap.after small{background:var(--ink);color:#fff;box-shadow:inset 0 -3px 0 var(--yellow)}
 .cap em{font-style:normal;font-size:16px;font-weight:400;color:var(--mute)}
 .chips{display:flex;gap:6px;flex-wrap:nowrap}
-.chip{all:unset;cursor:pointer;height:30px;padding:0 13px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mute);box-shadow:inset 0 0 0 1px var(--hair);display:inline-flex;align-items:center;white-space:nowrap}
+.chip{all:unset;cursor:pointer;height:34px;padding:0 15px;border-radius:999px;font-size:15px;font-weight:700;color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--hair);display:inline-flex;align-items:center;white-space:nowrap}
 .chip:hover{color:var(--ink)}
 .chip.on{background:var(--ink);color:#fff;box-shadow:none}
 
 /* screens */
 .view{display:none}
 #stage[data-dev="d"] .view.d,#stage[data-dev="m"] .view.m{display:flex}
-.browser{width:608px;border-radius:14px;overflow:hidden;background:#0c0f12;box-shadow:0 34px 70px -30px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.12)}
+.browser{width:1248px;border-radius:14px;overflow:hidden;background:#0c0f12;box-shadow:0 34px 70px -30px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.12)}
 .browser .bb{height:32px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#ececef}
 .browser .bb i{width:10px;height:10px;border-radius:50%;background:#d4d4d8}
 .browser .bb i:nth-child(1){background:#ff5f57}.browser .bb i:nth-child(2){background:#febc2e}.browser .bb i:nth-child(3){background:#28c840}
-.browser .bb span{margin-left:14px;flex:1;max-width:420px;height:20px;border-radius:6px;background:#fff;font-size:12px;line-height:20px;padding:0 10px;color:#777;overflow:hidden;white-space:nowrap}
+.browser .bb span{margin-left:14px;flex:1;max-width:520px;height:20px;border-radius:6px;background:#fff;font-size:12px;line-height:20px;padding:0 10px;color:#777;overflow:hidden;white-space:nowrap}
 .scr{position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:#0c0f12}
 .scr::-webkit-scrollbar{display:none}
-.browser .scr{height:342px}               /* 16:9 window: 608 × 342 */
-/* production capture: crop to the content column (4–96% of the page) so it reads larger */
-.view.d .shot{width:calc(100% / .92);margin-left:calc(-100% * .04 / .92)}
+.browser .bb a{margin-left:auto;font-size:12.5px;font-weight:700;color:#444;text-decoration:none}
+.browser .bb a:hover{color:#000}
+.browser .bb a[hidden]{display:none}
+.browser .scr{height:640px}
+/* the text of the hypothesis sits under the screens: Today under production, the hypothesis under proposed */
+.note{margin:18px 0 0;font-size:20px;line-height:1.45;color:var(--ink);max-width:1100px}
+.note .tag{display:inline-block;margin-right:10px;padding:3px 10px;border-radius:999px;background:rgba(17,17,17,.08);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transform:translateY(-2px)}
+.note.today{color:var(--mute)}
+.note.hyp .tag{background:var(--ink);color:#fff;box-shadow:inset 0 -2px 0 var(--yellow)}
+.view.m .note{width:440px;font-size:18px;text-align:center}
 .shot{position:relative}
 .shot img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
 .hl{position:absolute;border-radius:14px;box-shadow:0 0 0 3px var(--yellow),0 0 0 9px rgba(255,250,0,.22);pointer-events:none;animation:hl 1.6s var(--ease) both}
@@ -101,22 +123,23 @@ button{font:inherit}
 .empty b{font-size:22px;color:#fff}
 .empty span{font-size:16px;max-width:520px;line-height:1.45}
 .pane{display:flex;flex-direction:column;gap:12px;flex:none}
+.view.d .pane{display:none}
+.view.d .pane.on{display:block;animation:in .45s var(--ease) both}
 @keyframes in{from{opacity:0}to{opacity:1}}
 
 /* phones side by side: fixed columns, so the phones never move when captions or chips change */
 .view{align-items:flex-start}
-.view.m{gap:120px;justify-content:center}
-.view.d{gap:32px}                          /* two 16:9 windows, top-aligned like the phones */
+.view.m{gap:64px;justify-content:center}
 .view .pane{align-items:flex-start}
-.view.m .pane{width:372px}
-.view.d .pane{width:608px}
-.view .sh{width:100%;height:72px;flex-wrap:wrap;align-content:flex-start;row-gap:10px;overflow:hidden}
+.view.m .pane{width:440px;align-items:center}
+.view.m .sh{width:320px}
+.view .sh{width:100%;height:30px;overflow:hidden}
 .view .cap{width:100%;min-width:0;height:30px}
 .view .cap em{overflow:hidden;text-overflow:ellipsis}
-.phone{position:relative;width:372px;height:780px;border-radius:50px;padding:11px;background:#111;box-shadow:0 30px 60px -28px rgba(0,0,0,.6),inset 0 0 0 2px #2b2b2b}
-.phone .scr{width:350px;height:758px;border-radius:40px}
-.phone::after{content:"";position:absolute;top:21px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:14px;background:#000;z-index:3;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.hl,.tp .x,.live{animation:none;transition:none}}
+.phone{position:relative;width:320px;height:671px;border-radius:44px;padding:10px;background:#111;box-shadow:0 30px 60px -28px rgba(0,0,0,.6),inset 0 0 0 2px #2b2b2b}
+.phone .scr{width:300px;height:651px;border-radius:35px}
+.phone::after{content:"";position:absolute;top:18px;left:50%;width:72px;height:19px;margin-left:-36px;border-radius:12px;background:#000;z-index:3;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hl,.live,.ctrls,.view.d .pane.on{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -124,31 +147,30 @@ button{font:inherit}
   <div class="groups" id="groups"></div>
   <aside class="side" id="side"></aside>
 
-  <div class="ctl">
-    <div class="seg" id="dev">
-      <button type="button" data-d="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button>
-      <button type="button" data-d="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobile</button>
-    </div>
-  </div>
-
   <div class="main">
-    <!-- desktop: before and after side by side in 16:9 windows; the prototype renders 1024 × 576 so its text stays readable -->
-    <div class="view d">
-      <div class="pane" data-side="before"><div class="sh" id="shDB"></div>
-        <div class="browser"><div class="bb"><i></i><i></i><i></i><span>dazn.com</span></div><div class="scr" id="dBefore"></div></div></div>
-      <div class="pane" data-side="after"><div class="sh" id="shDA"></div>
-        <div class="browser"><div class="bb"><i></i><i></i><i></i><span>prototype · Sports Data</span></div><div class="scr" id="dAfter"><iframe class="live" id="fD" title="Prototype, desktop" width="1024" height="576"></iframe><div class="empty" hidden></div></div></div></div>
+    <div class="ba" id="ba">
+      <button type="button" data-s="before"><small>01</small>Production</button>
+      <button type="button" data-s="after"><small>02</small>Proposed</button>
     </div>
+
+    <!-- desktop: one 1440 × 864 window, production or proposed -->
+    <div class="view d"><div>
+      <div class="browser"><div class="bb"><i></i><i></i><i></i><span id="url"></span><a id="open" target="_blank" rel="noopener" hidden>Open prototype ↗</a></div>
+        <div class="pane" data-side="before"><div class="scr" id="dBefore"></div></div>
+        <div class="pane" data-side="after"><div class="scr" id="dAfter"><iframe class="live" id="fD" title="Prototype, desktop" width="1440" height="738"></iframe><div class="empty" hidden></div></div></div>
+      </div>
+      <p class="note" id="noteD"></p>
+    </div></div>
 
     <div class="view m">
-      <div class="pane" data-side="before"><div class="sh" id="shMB"></div><div class="phone"><div class="scr" id="mBefore"></div></div></div>
-      <div class="pane" data-side="after"><div class="sh" id="shMA"></div><div class="phone"><div class="scr" id="mAfter"><iframe class="live" id="fM" title="Prototype, mobile" width="375" height="812"></iframe><div class="empty" hidden></div></div></div></div>
+      <div class="pane" data-side="before"><div class="sh" id="shMB"></div><div class="phone"><div class="scr" id="mBefore"></div></div><p class="note today" id="noteMB"></p></div>
+      <div class="pane" data-side="after"><div class="sh" id="shMA"></div><div class="phone"><div class="scr" id="mAfter"><iframe class="live" id="fM" title="Prototype, mobile" width="375" height="812"></iframe><div class="empty" hidden></div></div></div><p class="note hyp" id="noteMA"></p></div>
     </div>
   </div>
 
   <img id="logo" src="img/logo.svg" alt="DAZN">
-  <div class="hint-keys">← → hypothesis · D / M device · A auto play</div>
-  <button type="button" class="auto" id="auto" aria-pressed="true"><i></i>Auto play</button>
+  <div class="deck-name">Schedule hypotheses</div>
+  <div class="hint-keys">← → hypothesis · Space production / proposed · D / M device · A auto play</div>
 </div>
 
 <script>
@@ -294,16 +316,19 @@ const STAND = location.pathname.includes('/sports-data/') ? '../index.html' : '.
 const ALL = []; GROUPS.forEach((g,gi) => g.sections.forEach(s => s.topics.forEach(t => { t.g = gi; ALL.push(t); })));
 
 const stage = $('#stage');
-let cur = 0, dev = 'd', vb = 0, va = 0, scale = 1;
+let cur = 0, side = 'after', dev = 'd', vb = 0, va = 0, scale = 1;
 
 /* ---------- left column ---------- */
 $('#groups').innerHTML = GROUPS.map((g,i) => `<button type="button" class="grp" data-g="${i}"><span>${esc(g.name)}</span></button>`).join('');
+const RST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
 function renderSide(){
   const g = GROUPS[ALL[cur].g];
   let n = 0;
   $('#side').innerHTML = g.sections.map(s => `<div><div class="k">${esc(s.name)}</div><div class="topics">${
     s.topics.map(t => { n++; const i = ALL.indexOf(t);
-      return `<button type="button" class="tp${i===cur?' on':''}" data-i="${i}"><div class="n">${pad(n)}</div><div class="t"><b>${esc(t.t)}</b><div class="x"><div><p>${esc(t.hyp)}</p>${t.today?`<p class="today">${esc(t.today)}</p>`:''}</div></div></div></button>`; }).join('')
+      const card = `<button type="button" class="tp${i===cur?' on':''}" data-i="${i}"><div class="n">${pad(n)}</div><div class="t"><b>${esc(t.t)}</b></div></button>`;
+      /* the active topic gets a restart button and the Controls panel under it */
+      return i !== cur ? card : `<div class="tpw">${card}${t.after.some(v => v.demo) ? `<button type="button" class="rst" title="Play from the start" aria-label="Play from the start">${RST}</button>` : ''}</div><div class="ctrls" id="ctrls"></div>`; }).join('')
   }</div></div>`).join('');
   document.querySelectorAll('.grp').forEach(b => b.classList.toggle('on', +b.dataset.g === ALL[cur].g));
 }
@@ -365,7 +390,7 @@ async function runDemo(fr, steps, d){
   const doc = fr.contentDocument, win = fr.contentWindow, H = () => win.innerHeight;
   const pick = (sel, n) => pickIn(doc, sel, n);
   const ease = t => 1 - Math.pow(1 - t, 3), inout = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-  const S = d === 'd' ? 150 : 182;                /* ring at its peak (0.485 of a 375 screen, as in showtime) */
+  const S = d === 'd' ? 190 : 182;                /* ring at its peak (0.485 of a 375 screen, as in showtime) */
   doc.documentElement.style.setProperty('--dk-s', S + 'px');
   /* the frame has its own clock: time it with the frame's performance.now(), not the deck's */
   /* time only runs while the demo is not paused */
@@ -484,44 +509,67 @@ function live(fr, wrap, v, d){
   } else if (!fr._loading) { try { fr.contentWindow.scrollTo(0, 0); } catch(e) {} decorate(fr, v, d); }
 }
 function fitFrames(){
-  /* desktop prototype: 1024 wide, as tall as the window shows */
-  const fd = $('#fD'), w = $('#dAfter').clientWidth || 608, k = w / 1024;
-  fd.style.transform = `scale(${k})`; fd.style.height = (($('#dAfter').clientHeight || 342) / k) + 'px';
-  const fm = $('#fM'), wm = $('#mAfter').clientWidth || 350;
-  fm.style.transform = `scale(${wm / 375})`; fm.style.height = (758 / (wm / 375)) + 'px';
+  /* desktop prototype: 1440 wide, as tall as the window shows */
+  const fd = $('#fD'), w = $('#dAfter').clientWidth || 1248, k = w / 1440;
+  fd.style.transform = `scale(${k})`; fd.style.height = (($('#dAfter').clientHeight || 640) / k) + 'px';
+  const fm = $('#fM'), wm = $('#mAfter').clientWidth || 300;
+  fm.style.transform = `scale(${wm / 375})`; fm.style.height = (($('#mAfter').clientHeight || 651) / (wm / 375)) + 'px';
 }
 
 /* ---------- headers with chips ---------- */
-function header(kind, list, idx, pill){
+/* mobile captions over the phones: «01 Production» and «02 Proposed» */
+function header(kind, list, idx){
   const v = list[idx];
-  const cap = kind === 'before'
-    ? `<div class="cap">${pill ? '<small>Before</small>' : ''}${v ? `<em>${esc(v.src)}</em>` : '<em>Production</em>'}</div>`
-    : `<div class="cap after">${pill ? '<small>After</small>' : ''}<em>Prototype · try it</em>${pill && v ? `<a href="${openUrl(v)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>`;
-  const chips = list.length > 1 ? `<div class="chips">${list.map((x,i) => `<button type="button" class="chip${i===idx?' on':''}" data-kind="${kind}" data-v="${i}">${esc(x.label)}</button>`).join('')}</div>` : '';
-  return cap + chips;
+  return kind === 'before'
+    ? `<div class="cap"><small>01</small>Production<em>${v ? esc(v.src) : ''}</em></div>`
+    : `<div class="cap after"><small>02</small>Proposed${v ? `<a href="${openUrl(v)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>`;
+}
+/* Controls under the active topic: device, the variants of each side, Auto play */
+function renderCtrls(){
+  const el = $('#ctrls'); if (!el) return;
+  const t = ALL[cur], chips = (kind, list, idx) => list.map((x, i) => `<button type="button" class="chip${i === idx ? ' on' : ''}" data-kind="${kind}" data-v="${i}">${esc(x.label)}</button>`).join('');
+  el.innerHTML = `<div class="ch">Controls</div>
+    <div class="cr"><div class="cl">Device</div><div class="chips"><button type="button" class="chip${dev === 'd' ? ' on' : ''}" data-dev="d">Desktop</button><button type="button" class="chip${dev === 'm' ? ' on' : ''}" data-dev="m">Mobile</button></div></div>
+    ${t.before.length > 1 ? `<div class="cr"><div class="cl">Production</div><div class="chips">${chips('before', t.before, vb)}</div></div>` : ''}
+    ${t.after.length > 1 ? `<div class="cr"><div class="cl">Proposed</div><div class="chips">${chips('after', t.after, va)}</div></div>` : ''}
+    ${t.after.some(v => v.demo) ? `<div class="cr"><div class="cl">Auto play</div><button type="button" class="auto" id="auto" aria-pressed="${AUTO}" aria-label="Auto play"><i></i><span>${AUTO ? 'On' : 'Off'}</span></button></div>` : ''}`;
 }
 
 /* ---------- render ---------- */
 function render(){
   const t = ALL[cur], b = t.before[vb], a = t.after[va];
   stage.dataset.dev = dev;
-  document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x.dataset.d === dev));
+  renderCtrls();
+  document.querySelectorAll('#ba button').forEach(x => x.classList.toggle('on', x.dataset.s === side));
+  const note = (el, kind) => { const txt = kind === 'hyp' ? t.hyp : t.today; el.className = 'note ' + kind; el.hidden = !txt;
+    el.innerHTML = txt ? `<b class="tag">${kind === 'hyp' ? 'Hypothesis' : 'Today'}</b>${esc(txt)}` : ''; };
   if (dev === 'd') {
-    $('#shDB').innerHTML = header('before', t.before, vb, true);
-    $('#shDA').innerHTML = header('after', t.after, va, true);
-    shot($('#dBefore'), b, 'd'); live($('#fD'), $('#dAfter'), a, 'd');
+    note($('#noteD'), side === 'before' ? 'today' : 'hyp');
+    document.querySelectorAll('.view.d .pane').forEach(p => p.classList.toggle('on', p.dataset.side === side));
+    $('#url').textContent = side === 'before' ? (b ? b.src : '') : 'prototype · Sports Data';
+    $('#open').hidden = side === 'before' || !a; if (a) $('#open').href = openUrl(a);
+    if (side === 'before') shot($('#dBefore'), b, 'd'); else live($('#fD'), $('#dAfter'), a, 'd');
   } else {
-    $('#shMB').innerHTML = header('before', t.before, vb, true);
-    $('#shMA').innerHTML = header('after', t.after, va, true);
+    note($('#noteMB'), 'today'); note($('#noteMA'), 'hyp');
+    $('#shMB').innerHTML = header('before', t.before, vb);
+    $('#shMA').innerHTML = header('after', t.after, va);
     shot($('#mBefore'), b, 'm'); live($('#fM'), $('#mAfter'), a, 'm');
   }
   fitFrames();
 }
 function setTopic(i){ cur = (i + ALL.length) % ALL.length; vb = 0; va = 0; renderSide(); render(); store('sdh-topic', ALL[cur].id); history.replaceState(null, '', '#' + ALL[cur].id); }
 function setDev(d){ dev = d; store('sdh-dev', d); render(); }
+function setSide(sd){ side = sd; store('sdh-side', sd); render(); }
+/* ↻ on the active topic: play the proposed demo from the start */
+function restart(){
+  [$('#fD'), $('#fM')].forEach(fr => { demoStop(fr); fr.dataset.dirty = '1'; });
+  if (dev === 'd') side = 'after';
+  if (!AUTO) { AUTO = true; store('sdh-auto', 'on'); }
+  render();
+}
 /* fromFrame: the viewer clicked inside the prototype; leave the screen as it is */
 function setAuto(on, fromFrame){
-  AUTO = on; store('sdh-auto', on ? 'on' : 'off'); $('#auto').setAttribute('aria-pressed', String(on));
+  AUTO = on; store('sdh-auto', on ? 'on' : 'off'); const sw = $('#auto'); if (sw) { sw.setAttribute('aria-pressed', String(on)); sw.querySelector('span').textContent = on ? 'On' : 'Off'; }
   if (fromFrame) return;
   const frs = [$('#fD'), $('#fM')], cur = dev === 'd' ? frs[0] : frs[1];
   if (!on) {                                       /* pause: the ring freezes where it is */
@@ -537,8 +585,10 @@ function setAuto(on, fromFrame){
 document.addEventListener('click', e => {
   const tp = e.target.closest('.tp'); if (tp) return setTopic(+tp.dataset.i);
   const g = e.target.closest('.grp'); if (g) return setTopic(ALL.findIndex(t => t.g === +g.dataset.g));
-  const c = e.target.closest('.chip'); if (c) { if (c.dataset.kind === 'before') vb = +c.dataset.v; else va = +c.dataset.v; return render(); }
-  const d = e.target.closest('#dev button'); if (d) return setDev(d.dataset.d);
+  const d = e.target.closest('[data-dev]'); if (d) return setDev(d.dataset.dev);
+  const c = e.target.closest('.chip[data-kind]'); if (c) { if (c.dataset.kind === 'before') vb = +c.dataset.v; else va = +c.dataset.v; return render(); }
+  const sb = e.target.closest('#ba button'); if (sb) return setSide(sb.dataset.s);
+  if (e.target.closest('.rst')) return restart();
   if (e.target.closest('#auto')) return setAuto(!AUTO);
 });
 addEventListener('keydown', e => {
@@ -548,6 +598,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'd' || e.key === 'D') setDev('d');
   else if (e.key === 'm' || e.key === 'M') setDev('m');
   else if (e.key === 'a' || e.key === 'A') setAuto(!AUTO);
+  else if (e.key === ' ') { if (dev === 'd') setSide(side === 'before' ? 'after' : 'before'); e.preventDefault(); }
 });
 
 /* drag to scroll a screenshot */
@@ -563,7 +614,7 @@ function fit(){ scale = Math.min(innerWidth / 1920, innerHeight / 1080); stage.s
 addEventListener('resize', fit); fit();
 
 dev = load('sdh-dev') === 'm' ? 'm' : 'd';
-$('#auto').setAttribute('aria-pressed', String(AUTO));
+side = load('sdh-side') === 'before' ? 'before' : 'after';
 const want = location.hash.slice(1) || load('sdh-topic');
 const start = ALL.findIndex(t => t.id === want);
 setTopic(start >= 0 ? start : 0);
