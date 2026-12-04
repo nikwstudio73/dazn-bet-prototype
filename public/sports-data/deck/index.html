@@ -188,43 +188,45 @@ button{font:inherit}
    ['swipe', px] drags the page · ['top'] scrolls back · ['wait', ms] · ['beacon', sel] a dot for manual mode only */
 const NEXT_M = '.msheet-o[aria-selected="true"] + .msheet-o';            /* next option in the mobile sheet */
 const PREV_M = '.msheet-o:has(+ .msheet-o[aria-selected="true"])';     /* previous option in the mobile sheet */
-const NAV_DEMO = {
-  d:[ ['tap','.sc-next'], ['wait',1600] ],
+const NAV_DEMO = {   /* next unit with the arrow, then the list of units */
+  d:[ ['tap','.sc-next'], ['wait',1100], ['tap','.sc-wtab'], ['wait',900], ['tap','.sc-rmenu .sc-ropt[aria-selected="true"] + .sc-ropt'], ['wait',1600] ],
   m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',NEXT_M], ['wait',1600] ] };
 /* the prototype has data for 2026/27 only: open the list, point at last season, keep the current one */
 const SEASON_DEMO = {
-  d:[ ['tap','.sc-season'], ['wait',700], ['point','.sc-season-wrap .sc-opt[aria-selected="true"] + .sc-opt'], ['tap','.sc-season-wrap .sc-opt[aria-selected="true"]'], ['wait',1400] ],
-  m:[ ['tap','.sc-season'], ['wait',900], ['point',NEXT_M], ['tap','.msheet-o[aria-selected="true"]'], ['wait',1400] ] };
+  d:[ ['tap','.sc-season'], ['wait',700], ['point','.sc-season-wrap .sc-opt[aria-selected="true"] + .sc-opt'], ['tap','.sc-season-wrap .sc-opt[aria-selected="true"]'], ['wait',1400], ['clean'] ],
+  m:[ ['tap','.sc-season'], ['wait',900], ['point',NEXT_M], ['tap','.msheet-o[aria-selected="true"]'], ['wait',1400], ['clean'] ] };
 const COMP_DEMO = {
   d:[ ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1000], ['tap','.tm-dd[data-dd="comp"] .sc-opt:nth-child(3)'], ['wait',1600] ],
   m:[ ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1100], ['tap','.msheet-o:nth-child(3)'], ['wait',1600] ] };
-const TEAM_DEMO = {
-  d:[ ['swipe',1500], ['wait',900], ['top'], ['beacon','.tm-dd[data-dd="comp"] .tm-dd-btn'] ],
-  m:[ ['swipe',1700], ['wait',900], ['top'], ['beacon','.tm-dd[data-dd="comp"] .tm-dd-btn'] ] };
-const ACTIONS_DEMO = {
-  d:[ ['point','.sc-card.is-ft .sc-watch'], ['point','.sc-card.is-time .sc-watch'], ['tap','.sc-card.is-time .sc-bell'], ['wait',1600] ],
-  m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-time .mt-watch'], ['tap','.mt.is-time .mt-bell'], ['wait',1600] ] };
-const STATES_DEMO = {
-  d:[ ['point','.sc-card.is-ft .sc-col-r'], ['point','.sc-card.is-live .sc-col-r'], ['point','.sc-card.is-time:has(.sc-partner) .sc-col-r'], ['point','.sc-card.is-time:not(:has(.sc-partner)) .sc-col-r'] ],
-  m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live .mt-watch'], ['point','.mt.is-time .mt-watch.is-partner'], ['point','.mt.is-time .mt-bell'] ] };
-const RESULT_DEMO = {   /* last matchweek is all results */
-  d:[ ['tap','.sc-prev'], ['wait',1200], ['point','.sc-card.is-ft .sc-score',0], ['point','.sc-card.is-ft .sc-score',1], ['point','.sc-card.is-ft .sc-score',2] ],
-  m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1200], ['point','.mt.is-ft .mt-teams',0], ['point','.mt.is-ft .mt-teams',1], ['point','.mt.is-ft .mt-teams',2] ] };
-const PREV_DEMO = {
-  d:[ ['tap','.f1-tab:not(.on)'], ['wait',1600] ],
-  m:[ ['tap','.f1-tab:not(.on)'], ['wait',1600] ] };
+const TEAM_DEMO = {   /* the whole season scrolls by, back up, then the competition filter */
+  d:[ ['swipe',1100], ['wait',900], ['swipe',-1100], ['point','.tm-dd[data-dd="comp"] .tm-dd-btn'] ],
+  m:[ ['swipe',1300], ['wait',900], ['swipe',-1300], ['point','.tm-dd[data-dd="comp"] .tm-dd-btn'] ] };
+const ACTIONS_DEMO = {   /* every action lives in the right column; on mobile the bell sits left, so only the right column is shown there */
+  d:[ ['point','.sc-card.is-ft .sc-watch'], ['point','.sc-card.is-live .sc-watch'], ['tap','.sc-card.is-time .sc-bell'], ['wait',900] ],
+  m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live:not(:has(.is-partner)) .mt-watch'], ['point','.mt.is-time .mt-watch'] ] };
+const STATES_DEMO = {   /* top to bottom: FT, live on a partner, live on DAZN, upcoming */
+  d:[ ['point','.sc-card.is-ft .sc-col-r'], ['point','.sc-card.is-live:has(.sc-partner) .sc-col-r'],
+      ['point','.sc-card.is-live:not(:has(.sc-partner)) .sc-col-r'], ['point','.sc-card.is-time:not(:has(.sc-partner)) .sc-col-r'] ],
+  m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live .mt-watch.is-partner'],
+      ['point','.mt.is-live:not(:has(.is-partner)) .mt-watch'], ['point','.mt.is-time .mt-bell'] ] };
+const RESULT_DEMO = {   /* last matchweek is all results; point at the greyed loser score */
+  d:[ ['tap','.sc-prev'], ['wait',1200], ['point','.sc-card.is-ft .sc-score',0], ['point','.sc-card.is-ft .sc-score',1], ['wait',600] ],
+  m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1200], ['point','.mt.is-ft .mt-team.is-lose .mt-r',0], ['point','.mt.is-ft .mt-team.is-lose .mt-r',1] ] };
+const PREV_DEMO = {   /* switch both ways, show a finished session in between */
+  d:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1-row.is-ft .f1-s'], ['tap','.f1-tab:not(.on)'], ['wait',1200] ],
+  m:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.mt-f1.is-ft .mt-f1-ty'], ['tap','.f1-tab:not(.on)'], ['wait',1200] ] };
 const GP_DEMO = {
-  d:[ ['tap','.f1-gp'], ['wait',1000], ['tap','.f1-opt:has(+ .f1-opt[aria-selected="true"])'], ['wait',1600] ],
-  m:[ ['tap','.sc-comp[data-comp="f1"] .sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1600] ] };
-const SESSION_UP_DEMO = {
-  d:[ ['point','.f1-row.is-live'], ['point','.f1-row.is-time'] ],
-  m:[ ['point','.mt-f1.is-live'], ['point','.mt-f1.is-time'] ] };
+  d:[ ['tap','.f1-gp'], ['wait',1000], ['tap','.f1-opt:has(+ .f1-opt[aria-selected="true"])'], ['wait',900], ['point','.f1-date',0] ],
+  m:[ ['tap','.sc-comp[data-comp="f1"] .sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',900], ['point','.mt-dayh',0] ] };
+const SESSION_UP_DEMO = {   /* live status, then Watch, then the reminder on an upcoming session */
+  d:[ ['point','.f1-row.is-live .f1-s'], ['point','.f1-row.is-live .f1-th'], ['tap','.f1-row.is-time .sc-bell'], ['wait',1200] ],
+  m:[ ['point','.mt-f1.is-live .mt-f1-ty'], ['point','.mt-f1.is-live .mt-f1-th'], ['tap','.mt-f1.is-time .mt-bell'], ['wait',1200] ] };
 const SESSION_PREV_DEMO = {
-  d:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1-row',0], ['point','.f1-row',1] ],
-  m:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.mt-f1',0], ['point','.mt-f1',1] ] };
-const WEEKEND_DEMO = {
-  d:[ ['point','.f1-row .f1-t',0], ['point','.f1-row .f1-t',1], ['point','.f1-row .f1-t',2] ],
-  m:[ ['point','.mt-f1 .mt-f1-txt',0], ['point','.mt-f1 .mt-f1-txt',1], ['point','.mt-f1 .mt-f1-txt',2] ] };
+  d:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1-row.is-ft .f1-s',0], ['point','.f1-row.is-ft .f1-th',0] ],
+  m:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.mt-f1.is-ft .mt-f1-ty',0], ['point','.mt-f1.is-ft .mt-f1-th',0] ] };
+const WEEKEND_DEMO = {   /* the session type leads each title: FP3, Qualifying, Race ('|' = aim at the text before it) */
+  d:[ ['point','.f1-row .f1-t',0,'|'], ['swipe',650], ['point','.f1-row .f1-t',3,'|'], ['swipe',890], ['point','.f1-row .f1-t',7,'|'] ],
+  m:[ ['point','.mt-f1 .mt-f1-t',0], ['point','.mt-f1 .mt-f1-t',3], ['swipe',420], ['point','.mt-f1 .mt-f1-t',7] ] };
 
 const GROUPS = [
  { id:'tvt', name:'Team vs team', sections:[
@@ -275,7 +277,7 @@ const GROUPS = [
      today:'The row looks the same before, during and after the match. A row without rights has no action and no explanation.',
      before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
                 hl:{ d:[[4.5,66.8,91,7]], m:[[4,82,92,10.8]] } } ],
-     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft','.sc-card.is-live','.sc-card.is-time:has(.sc-partner)','.mt.is-ft','.mt.is-live','.mt.is-time:has(.mt-watch.is-partner)'], demo:STATES_DEMO } ] },
+     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft','.sc-card.is-live:has(.sc-partner)','.sc-card.is-live:not(:has(.sc-partner))','.mt.is-ft','.mt.is-live:has(.is-partner)','.mt.is-live:not(:has(.is-partner))'], demo:STATES_DEMO } ] },
    { id:'result', t:'The result at a glance',
      hyp:'The result reads at a glance: the loser’s score is greyed.',
      today:'Both scores look the same.',
@@ -357,6 +359,8 @@ const CSS = '.dev-bar,.tm-dev{display:none!important}.dk-hl{outline:2px solid rg
   + '.dk-tap,.dk-dot{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;border-radius:50%;opacity:0;will-change:transform,opacity}'
   + '.dk-tap{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);box-sizing:border-box;border:calc(var(--dk-s) * .2) solid rgba(255,255,255,.55);box-shadow:0 4px 16px rgba(0,0,0,.25)}'
   /* the exact point of the tap: a small dot that appears at the squeeze */
+  /* look-only: a soft outline around the element */
+  + '.dk-pill{position:fixed;z-index:2147483646;pointer-events:none;box-sizing:border-box;opacity:0;will-change:transform,opacity;box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 8px rgba(255,255,255,.14)}'
   + '.dk-dot{width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35)}'
   /* beacon: where to click yourself, when Auto play is off */
   + '.dk-beacon{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.55);pointer-events:none;z-index:50}'
@@ -370,14 +374,14 @@ const hold = run => new Promise(r => { const f = () => (run.stop || !run.paused)
 async function runSleep(run, ms){ let left = ms, last = performance.now();
   while (left > 0 && !run.stop) { await sleep(Math.min(left, 80)); const now = performance.now(); if (!run.paused) left -= now - last; last = now; } }
 function pauseRun(fr){ const run = fr._demo; if (!run || run.stop) return false; run.paused = true;
-  try { fr.contentDocument.querySelectorAll('.dk-tap,.dk-dot').forEach(r => r.getAnimations().forEach(a => a.pause())); } catch(e) {} return true; }
+  try { fr.contentDocument.querySelectorAll('.dk-tap,.dk-dot,.dk-pill').forEach(r => r.getAnimations().forEach(a => a.pause())); } catch(e) {} return true; }
 function resumeRun(fr){ const run = fr._demo; if (!run || run.stop || !run.paused) return false; run.paused = false;
-  try { fr.contentDocument.querySelectorAll('.dk-tap,.dk-dot').forEach(r => r.getAnimations().forEach(a => a.play())); } catch(e) {} return true; }
+  try { fr.contentDocument.querySelectorAll('.dk-tap,.dk-dot,.dk-pill').forEach(r => r.getAnimations().forEach(a => a.play())); } catch(e) {} return true; }
 const isVis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
 /* nth visible match of a selector inside the frame */
 function pickIn(doc, sel, n = 0){ try { return [...doc.querySelectorAll(sel)].filter(isVis)[n] || null; } catch(e) { return null; } }
 function beaconOn(doc, el){ if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; const b = doc.createElement('i'); b.className = 'dk-beacon'; el.appendChild(b); }
-function demoClean(doc){ doc.querySelectorAll('.dk-tap,.dk-dot,.dk-beacon').forEach(e => e.remove()); doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl')); }
+function demoClean(doc){ doc.querySelectorAll('.dk-tap,.dk-dot,.dk-pill,.dk-beacon').forEach(e => e.remove()); doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl')); }
 function demoStop(fr){ if (fr._demo) fr._demo.stop = true; try { demoClean(fr.contentDocument); } catch(e) {} }
 
 /* showtime's tap, measured frame by frame (60 fps): [frame, outer size, hole as share of outer, alpha].
@@ -389,75 +393,127 @@ const tapFrames = (x, y, rows) => rows.map(([f, k, hole, a]) => ({ offset:(f - r
   transform:`translate(${x}px,${y}px) scale(${k})`, opacity:a * 2 }));
 const tapMs = rows => (rows[rows.length - 1][0] - rows[0][0]) / 60 * 1000 * SLOW;
 
+/* ---- geometry inside the prototype ---- */
+const isFixedish = el => { for (let e = el; e && e.nodeType === 1; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === 'sticky' || p === 'fixed') return e; } return null; };
+/* bottom of the stuck header stack (top bar, tabs, week bar…): targets are kept below it */
+function stickyBottom(doc, win){
+  if (doc.__sb != null) return doc.__sb;
+  const W = win.innerWidth; let b = 0;
+  doc.body.querySelectorAll('*').forEach(e => { if (/^dk-/.test(e.className)) return; const cs = getComputedStyle(e);
+    if (cs.position !== 'sticky' && cs.position !== 'fixed') return; const t = parseFloat(cs.top); if (isNaN(t) || t > 240) return;
+    const r = e.getBoundingClientRect(); if (r.width < W * .5 || r.height <= 0 || r.height > 260) return; b = Math.max(b, t + r.height); });
+  return (doc.__sb = Math.round(b));
+}
+/* where to aim: the text of a wide element (not the empty middle of a row), or text up to a marker like '|' */
+function aimRect(el, mark){
+  const r = el.getBoundingClientRect();
+  if (!mark && r.width < r.height * 2.4) return r;
+  const doc = el.ownerDocument, tw = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT); let box = null, n;
+  while ((n = tw.nextNode())) { if (!n.textContent.trim()) continue; const rg = doc.createRange(); rg.selectNodeContents(n);
+    if (mark) { const i = n.textContent.indexOf(mark); if (i > 0) rg.setEnd(n, i); }
+    const q = rg.getBoundingClientRect(); if (!q.width) continue;
+    box = box ? { left:Math.min(box.left, q.left), top:Math.min(box.top, q.top), right:Math.max(box.right, q.right), bottom:Math.max(box.bottom, q.bottom) } : { left:q.left, top:q.top, right:q.right, bottom:q.bottom };
+    if (mark) break; }
+  return box ? { left:box.left, top:box.top, width:box.right - box.left, height:box.bottom - box.top, right:box.right, bottom:box.bottom } : r;
+}
+
 /* plays the steps once; resolves true if it ran to the end */
 async function runDemo(fr, steps, d){
   demoStop(fr);
   const run = { stop:false, paused:false }; fr._demo = run;
   const doc = fr.contentDocument, win = fr.contentWindow, H = () => win.innerHeight;
   const pick = (sel, n) => pickIn(doc, sel, n);
-  const S = d === 'd' ? 120 : 100;                /* ring at its peak; at the squeeze it is about a fingertip (~52–62 px) */
-  doc.documentElement.style.setProperty('--dk-s', S + 'px');
-  /* the browser's own smooth scrolling: runs off the main thread, so it does not stutter */
-  const scrollTo = top => new Promise(res => { const y = Math.max(0, Math.round(top));
+  const S = d === 'd' ? 120 : 100;                /* largest ring; each ring is sized from its target */
+  run.y0 = win.scrollY;                           /* where this loop starts: a scroll-only demo glides back here */
+  /* scroll in step with the finger, frame by frame (pausable) */
+  const glide = (dist, ms, onT) => new Promise(res => { const P = win.performance, s0 = win.scrollY; let last = P.now(), el = 0;
+    const io = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+    const tick = () => { if (run.stop) return res(); const now = P.now(); if (!run.paused) el += now - last; last = now;
+      const t = Math.min(1, el / ms), e = io(t); win.scrollTo(0, s0 + dist * e); if (onT) onT(e); t < 1 ? win.requestAnimationFrame(tick) : res(); };
+    win.requestAnimationFrame(tick); });
+  const frame2 = () => new Promise(f => win.requestAnimationFrame(() => win.requestAnimationFrame(f)));
+  /* the browser's own smooth scrolling; resolve only when the page has really arrived */
+  const scrollTo = top => new Promise(res => { const max = doc.documentElement.scrollHeight - H(), y = Math.round(Math.max(0, Math.min(max, top)));
     if (Math.abs(win.scrollY - y) < 2) return res();
-    let done = false; const fin = () => { if (done) return; done = true; win.removeEventListener('scrollend', fin); res(); };
-    win.addEventListener('scrollend', fin); setTimeout(fin, 1400); win.scrollTo({ top:y, behavior:'smooth' }); });
+    const t0 = performance.now(); win.scrollTo({ top:y, behavior:'smooth' });
+    const chk = () => (Math.abs(win.scrollY - y) < 2 || performance.now() - t0 > 1500) ? res() : win.requestAnimationFrame(chk); win.requestAnimationFrame(chk); });
   const scrollBy = dy => scrollTo(win.scrollY + dy);
-  /* keep the target in the upper-middle of the screen; menus scroll themselves */
-  const reveal = async el => { el.scrollIntoView({ block:'nearest' }); const r = el.getBoundingClientRect();
-    if (r.top < H() * .12 || r.bottom > H() * .86) await scrollBy(r.top - H() * .36); };
-  const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  const ring = () => { const r = doc.createElement('i'); r.className = 'dk-tap'; doc.body.appendChild(r); return r; };
-  /* opacity and scale run as browser animations: smooth even when the script is busy */
+  /* bring a target into view with the least movement: inside its menu/sheet first, then the page, clear of the sticky header */
+  const reveal = async (el, size) => {
+    if (isFixedish(el) && !el.closest('.msheet-list, .sc-menu, .tm-menu, .f1-menu')) return;
+    for (let c = el.parentElement; c && c !== doc.body; c = c.parentElement) {
+      const cs = getComputedStyle(c); if (!/(auto|scroll)/.test(cs.overflowY) || c.scrollHeight <= c.clientHeight + 2) continue;
+      const cr = c.getBoundingClientRect(), r = el.getBoundingClientRect(), dy = r.top < cr.top + 8 ? r.top - cr.top - 8 : r.bottom > cr.bottom - 8 ? r.bottom - cr.bottom + 8 : 0;
+      if (dy) { const t = c.scrollTop + dy, t0 = performance.now(); c.scrollTo({ top:t, behavior:'smooth' });
+        await new Promise(res => { const chk = () => (Math.abs(c.scrollTop - t) < 2 || performance.now() - t0 > 900) ? res() : win.requestAnimationFrame(chk); win.requestAnimationFrame(chk); }); }
+      break; }
+    if (isFixedish(el)) { await frame2(); return; }
+    const r = el.getBoundingClientRect(), pad = Math.max(24, size / 2 - r.height / 2 + 12), T = stickyBottom(doc, win) + pad, B = H() - pad;
+    const dy = r.top < T ? r.top - T : r.bottom > B ? Math.min(r.bottom - B, r.top - T) : 0;
+    if (dy) await scrollBy(dy);
+    await frame2(); };
+  /* ring size from the target: hugs it at the squeeze, never dwarfs it */
+  const sizeFor = q => Math.round(Math.max(60, Math.min(S, Math.min(q.width, q.height) * 1.9)));
+  const mk = cls => { const e = doc.createElement('i'); e.className = cls; doc.body.appendChild(e); return e; };
   /* the tables are dense samples of the real motion: play them linearly so the contact frame lands on time */
-  const play = (el, frames, ms) => el.animate(frames, { duration:ms, easing:'linear', fill:'forwards' }).finished.catch(() => {});
-  for (const [kind, arg, n] of steps) {
+  const play = (el, frames, ms, ease = 'linear') => el.animate(frames, { duration:ms, easing:ease, fill:'forwards' });
+  const done = a => a.finished.catch(() => {});
+  for (const [kind, arg, n, mark] of steps) {
     await hold(run); if (run.stop) break;
     if (kind === 'wait') await runSleep(run, arg);
     else if (kind === 'tap') {                    /* showtime tap: grow in, squeeze on contact (the real click), open up and melt */
       const el = pick(arg, n); if (!el) break;
-      await reveal(el); await hold(run); if (run.stop) break;
-      const [x, y] = center(el), r = ring(), dot = doc.createElement('i'); dot.className = 'dk-dot'; doc.body.appendChild(dot);
-      const done = play(r, tapFrames(x, y, TAP), tapMs(TAP)), at = tapMs(TAP.filter(t => t[0] <= CONTACT)) / tapMs(TAP);
-      /* the dot marks the exact spot: in just before the squeeze, out with the release */
-      play(dot, [{ transform:`translate(${x}px,${y}px) scale(.4)`, opacity:0, offset:0 }, { transform:`translate(${x}px,${y}px) scale(.4)`, opacity:0, offset:at - .12 },
-        { transform:`translate(${x}px,${y}px) scale(1)`, opacity:1, offset:at }, { transform:`translate(${x}px,${y}px) scale(1)`, opacity:1, offset:Math.min(.95, at + .14) },
-        { transform:`translate(${x}px,${y}px) scale(.8)`, opacity:0, offset:1 }], tapMs(TAP));
+      let q = aimRect(el, mark); const size = sizeFor(q);
+      await reveal(el, size); await hold(run); if (run.stop) break;
+      q = aimRect(el, mark); const x = q.left + q.width / 2, y = q.top + q.height / 2;
+      const r = mk('dk-tap'), dot = mk('dk-dot'); r.style.setProperty('--dk-s', size + 'px');
+      const ms = tapMs(TAP), at = tapMs(TAP.filter(t => t[0] <= CONTACT)) / ms, T2 = k => `translate(${x}px,${y}px) scale(${k})`;
+      const ra = play(r, tapFrames(x, y, TAP), ms);
+      const da = play(dot, [{ transform:T2(.4), opacity:0, offset:0 }, { transform:T2(.4), opacity:0, offset:at - .12 }, { transform:T2(1), opacity:1, offset:at }, { transform:T2(1), opacity:1, offset:1 }], ms);
       /* click exactly at the squeeze: wait on the ring's own clock, not a timer */
-      await r.animate([], { duration:tapMs(TAP) * at }).finished.catch(() => {}); if (run.stop) break;
+      await done(r.animate([], { duration:ms * at })); if (run.stop) break;
       el.click(); fr.dataset.dirty = '1';
-      await done; r.remove(); dot.remove();
+      /* the page reacts under the ring: let the dot go at once and the ring release quickly, so nothing lingers on the new screen */
+      da.cancel(); play(dot, [{ transform:T2(1), opacity:1 }, { transform:T2(.6), opacity:0 }], 140);
+      ra.playbackRate = 2.2;
+      await done(ra); r.remove(); dot.remove();
     }
-    else if (kind === 'point') {                  /* look here: the ring grows in, rests open, melts; no squeeze, no click */
+    else if (kind === 'point') {                  /* look here: a soft outline around the thing, no ring, no click */
       const el = pick(arg, n); if (!el) continue;
-      await reveal(el); await hold(run); if (run.stop) break;
-      const [x, y] = center(el), r = ring();
-      const P = [[3,.47,.87,.05],[9,.78,.69,.33],[15,1,.6,.5],[40,.96,.6,.5],[52,1.08,.7,0]];
-      await play(r, tapFrames(x, y, P), tapMs(P)); r.remove();
+      await reveal(el, 0); await hold(run); if (run.stop) break;
+      const q = aimRect(el, mark), p = mk('dk-pill'), g = 8;
+      Object.assign(p.style, { left:(q.left - g) + 'px', top:(q.top - g) + 'px', width:(q.width + g * 2) + 'px', height:(q.height + g * 2) + 'px', borderRadius:Math.min(q.height / 2 + g, 20) + 'px' });
+      await done(play(p, [{ opacity:0, transform:'scale(1.06)', offset:0 }, { opacity:1, transform:'scale(1)', offset:.2 }, { opacity:1, transform:'scale(1)', offset:.8 }, { opacity:0, transform:'scale(1.02)', offset:1 }], 2000, 'ease-out'));
+      p.remove();
     }
-    else if (kind === 'swipe') {                  /* lands as a tap, holds the squeeze while dragging the page, then lets go */
-      const W = win.innerWidth, x = W / 2 + (d === 'd' ? 220 : 60), ya = H() * .72, yb = H() * .32, r = ring();
+    else if (kind === 'swipe') {                  /* lands as a tap, drags the page (up for +px, down for -px) with the finger, then lets go */
+      const W = win.innerWidth, x = W * (d === 'd' ? .5 : .62), up = arg > 0, ya = H() * (up ? .72 : .32), yb = H() * (up ? .32 : .72), r = mk('dk-tap');
+      r.style.setProperty('--dk-s', S + 'px');
       const IN = TAP.filter(t => t[0] <= CONTACT), OUT = TAP.filter(t => t[0] >= CONTACT);
-      await play(r, tapFrames(x, ya, IN), tapMs(IN)); if (run.stop) break;
+      await done(play(r, tapFrames(x, ya, IN), tapMs(IN))); if (run.stop) break;
       const [, k] = IN[IN.length - 1];
-      /* the finger drags up (a browser animation) while the page scrolls itself smoothly */
-      const drag = play(r, [{ transform:`translate(${x}px,${ya}px) scale(${k})`, opacity:1 }, { transform:`translate(${x}px,${yb}px) scale(${k})`, opacity:1 }], 1000);
-      await Promise.all([drag, scrollBy(arg)]);
-      fr.dataset.dirty = '1';
+      r.getAnimations().forEach(an => an.cancel()); r.style.opacity = 1;
+      const max = doc.documentElement.scrollHeight - H(), s0 = win.scrollY, dist = Math.max(-s0, Math.min(max - s0, arg));
+      await glide(dist, 1500, e => { r.style.transform = `translate(${x}px,${ya + (yb - ya) * e}px) scale(${k})`; });
       await hold(run); if (run.stop) break;
-      await play(r, tapFrames(x, yb, OUT), tapMs(OUT)); r.remove();
+      await done(play(r, tapFrames(x, yb, OUT), tapMs(OUT))); r.remove();
     }
-    else if (kind === 'top') await scrollTo(0);
+    else if (kind === 'top') await glide(-win.scrollY, 1200);
+    else if (kind === 'clean') delete fr.dataset.dirty;   /* the demo put the screen back as it was: no reload needed */
     /* 'beacon' steps are hints for manual mode only */
   }
   return !run.stop;
 }
 
-/* before the screen shows: bring the first target to the upper third, as the old frames did */
+/* before the screen shows: the same start every loop. A target in a sticky bar → scroll until that bar just sticks;
+   any other target → right under the stuck header. Works up and down. */
 function prescroll(fr, steps){
   const doc = fr.contentDocument, win = fr.contentWindow, first = steps.find(s => s[0] === 'tap' || s[0] === 'point');
   const el = first && pickIn(doc, first[1], first[2]); if (!el) return;
-  const top = el.getBoundingClientRect().top; if (top > win.innerHeight * .35) win.scrollTo(0, win.scrollY + top - win.innerHeight * .24);
+  const st = isFixedish(el);
+  if (st) { if (getComputedStyle(st).position === 'fixed') return;
+    const top = st.getBoundingClientRect().top + win.scrollY - (parseFloat(getComputedStyle(st).top) || 0); win.scrollTo(0, Math.max(0, top)); return; }
+  const r = aimRect(el, first[3]); win.scrollTo(0, Math.max(0, win.scrollY + r.top - stickyBottom(doc, win) - 40));
 }
 
 /* Auto play: play, pause 2 s, reset the screen, play again */
@@ -466,11 +522,14 @@ async function loopDemo(fr, v, d){
   if (!ok) return;
   await runSleep(run, 2000); await hold(run);
   if (run.stop || fr._demo !== run) return;
+  if (!fr.dataset.dirty && Math.abs(fr.contentWindow.scrollY - run.y0) > 2) {   /* only scrolled: glide back, no reload */
+    fr.contentWindow.scrollTo({ top:run.y0, behavior:'smooth' }); await sleep(700); if (run.stop) return; }
   if (fr.dataset.dirty) {                         /* the demo changed the screen: reload it under a short fade */
     fr.style.opacity = 0; await sleep(320);
     if (run.stop) { fr.style.opacity = ''; return; }
     delete fr.dataset.dirty;
     fr._loading = true; fr.onload = onFrameLoad;
+    try { fr.contentWindow.scrollTo(0, 0); } catch(e) {}
     fr.contentWindow.location.reload();
     setTimeout(() => { if (fr.style.opacity === '0') fr.style.opacity = ''; }, 2500);   /* never leave the screen faded out */
   } else loopDemo(fr, v, d);
@@ -495,6 +554,7 @@ function decorate(fr, v, d){
   let doc; try { doc = fr.contentDocument; } catch(e) { return; }
   if (!doc || !doc.body) return;
   fr.style.opacity = '';
+  try { fr.contentWindow.history.scrollRestoration = 'manual'; } catch(e) {}   /* every loop starts from the same place */
   if (!doc.getElementById('dk-css')) { const s = doc.createElement('style'); s.id = 'dk-css'; s.textContent = CSS; doc.head.appendChild(s);
     /* a real click in the prototype hands it over to the viewer: Auto play goes off */
     doc.addEventListener('pointerdown', () => { fr.dataset.dirty = '1'; demoStop(fr); if (AUTO) setAuto(false, true); }, true); }
@@ -515,6 +575,8 @@ function live(fr, wrap, v, d){
   if (fr.dataset.url !== url || fr.dataset.dirty) {
     fr.dataset.url = url; delete fr.dataset.dirty;
     fr._loading = true; fr.onload = onFrameLoad;
+    if (AUTO && !RM.matches && v.demo && v.demo[d]) { fr.style.opacity = 0;   /* show it only once it sits at its start position */
+      setTimeout(() => { if (fr.style.opacity === '0') fr.style.opacity = ''; }, 3000); }   /* never stay dark if the page fails to load */
     fr.src = url;
   } else if (!fr._loading) { try { fr.contentWindow.scrollTo(0, 0); } catch(e) {} decorate(fr, v, d); }
 }
