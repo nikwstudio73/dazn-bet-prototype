@@ -353,8 +353,7 @@ function shot(el, v, d){
 }
 
 /* ---------- after: live prototype ---------- */
-/* .dk-hl: a quiet white frame, used only when Auto play is off on a look-only screen */
-const CSS = '.dev-bar,.tm-dev{display:none!important}.dk-hl{outline:2px solid rgba(255,255,255,.9)!important;outline-offset:4px;box-shadow:0 0 0 9px rgba(255,255,255,.12)!important}'
+const CSS = '.dev-bar,.tm-dev{display:none!important}'
   /* tap ring, after showtime's tap: a thick half-white ring. Only transform and opacity move (no blur, no repaint), so it stays smooth */
   + '.dk-tap,.dk-dot{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;border-radius:50%;opacity:0;will-change:transform,opacity}'
   + '.dk-tap{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);box-sizing:border-box;border:calc(var(--dk-s) * .2) solid rgba(255,255,255,.55);box-shadow:0 4px 16px rgba(0,0,0,.25)}'
@@ -533,15 +532,12 @@ async function loopDemo(fr, v, d){
   } else loopDemo(fr, v, d);
 }
 
-/* Auto play off: dots on what you can press; a quiet frame on what you only look at */
+/* Auto play off: dots on what you can press */
 function hints(fr, v, d){
   const doc = fr.contentDocument, win = fr.contentWindow, demo = v.demo && v.demo[d];
   const targets = [];
   if (demo) demo.forEach(([kind, sel, n]) => { if (kind === 'tap' || kind === 'beacon') { const el = pickIn(doc, sel, n); if (el && !targets.includes(el)) targets.push(el); } });
-  if (targets.length) targets.forEach(el => beaconOn(doc, el));
-  else (v.hl || []).forEach(h => { const [sel, n] = Array.isArray(h) ? h : [h, 1];
-    let list = []; try { list = [...doc.querySelectorAll(sel)].filter(isVis); } catch(e) {}
-    list.slice(0, n).forEach(e => { e.classList.add('dk-hl'); targets.push(e); }); });
+  targets.forEach(el => beaconOn(doc, el));      /* no frames on the prototype: only dots on what you can press */
   if (targets.length) { const top = Math.min(...targets.map(e => e.getBoundingClientRect().top));
     if (top > win.innerHeight * .55) win.scrollTo(0, win.scrollY + top - win.innerHeight * .32); }
 }
