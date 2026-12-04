@@ -208,13 +208,13 @@ const ACTIONS_DEMO = {   /* every action lives in the right column; on mobile th
   m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live:not(:has(.is-partner)) .mt-watch'], ['point','.mt.is-time .mt-watch'] ] };
 /* one match lives its day: Ipswich – Aston Villa goes Upcoming → Live (the score changes) → FT, via the stand's sdDemo hook */
 const MID = 'pl-ipswich-town-aston-villa', RD = `.sc-card[data-mid="${MID}"]`, RMT = `.mt[data-mid="${MID}"]`;
-const STATES_DEMO = {   /* the score just changes by itself; rings only on what you can do: reminder, Watch, Watch Replay */
-  d:[ ['point',RD+' .sc-time'], ['point',RD+' .sc-bell'],
+const STATES_DEMO = {   /* the score and time just change by themselves; rings only on what you can press: reminder, Watch, Watch Replay */
+  d:[ ['wait',600], ['point',RD+' .sc-bell'],
       ['state',MID,{kind:'live',minute:1,score:[0,0]}], ['wait',900], ['point',RD+' .sc-watch'],
       ['state',MID,{kind:'live',minute:23,score:[1,0]}], ['wait',1500],
       ['state',MID,{kind:'live',minute:67,score:[1,1]}], ['wait',1500],
       ['state',MID,{kind:'ft',score:[2,1]}], ['wait',900], ['point',RD+' .sc-watch'], ['wait',800] ],
-  m:[ ['point',RMT+' .mt-ko'], ['point',RMT+' .mt-bell'],
+  m:[ ['wait',600], ['point',RMT+' .mt-bell'],
       ['state',MID,{kind:'live',minute:1,score:[0,0]}], ['wait',900], ['point',RMT+' .mt-watch'],
       ['state',MID,{kind:'live',minute:23,score:[1,0]}], ['wait',1500],
       ['state',MID,{kind:'live',minute:67,score:[1,1]}], ['wait',1500],
