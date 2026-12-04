@@ -185,7 +185,7 @@ button{font:inherit}
    --------------------------------------------------------------- */
 /* demo = a ghost touch that shows how to use the screen, per device; it loops while Auto play is on.
    ['tap', sel, n] presses the n-th visible match for real · ['point', sel, n] hovers over it, no press
-   ['swipe', px] drags the page · ['top'] scrolls back · ['wait', ms] · ['beacon', sel] a dot for manual mode only */
+   ['swipe', px] drags the page · ['top'] scrolls back · ['wait', ms] · ['clean'] no reload needed */
 const NEXT_M = '.msheet-o[aria-selected="true"] + .msheet-o';            /* next option in the mobile sheet */
 const PREV_M = '.msheet-o:has(+ .msheet-o[aria-selected="true"])';     /* previous option in the mobile sheet */
 const NAV_DEMO = {   /* next unit with the arrow, then the list of units */
@@ -359,10 +359,6 @@ const CSS = '.dev-bar,.tm-dev{display:none!important}'
   + '.dk-tap{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);box-sizing:border-box;border:calc(var(--dk-s) * .2) solid rgba(255,255,255,.55);box-shadow:0 4px 16px rgba(0,0,0,.25)}'
   /* the exact point of the tap: a small dot that appears at the squeeze */
   + '.dk-dot{width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35)}'
-  /* beacon: where to click yourself, when Auto play is off */
-  + '.dk-beacon{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.55);pointer-events:none;z-index:50}'
-  + '.dk-beacon::after{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;animation:dkp 1.8s cubic-bezier(.2,.7,.2,1) infinite}'
-  + '@keyframes dkp{from{transform:scale(1);opacity:.95}to{transform:scale(3.4);opacity:0}}';
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 let AUTO = load('sdh-auto') !== 'off';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -377,7 +373,6 @@ function resumeRun(fr){ const run = fr._demo; if (!run || run.stop || !run.pause
 const isVis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
 /* nth visible match of a selector inside the frame */
 function pickIn(doc, sel, n = 0){ try { return [...doc.querySelectorAll(sel)].filter(isVis)[n] || null; } catch(e) { return null; } }
-function beaconOn(doc, el){ if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; const b = doc.createElement('i'); b.className = 'dk-beacon'; el.appendChild(b); }
 function demoClean(doc){ doc.querySelectorAll('.dk-tap,.dk-dot,.dk-pill,.dk-beacon').forEach(e => e.remove()); doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl')); }
 function demoStop(fr){ if (fr._demo) fr._demo.stop = true; try { demoClean(fr.contentDocument); } catch(e) {} }
 
@@ -497,7 +492,6 @@ async function runDemo(fr, steps, d){
     }
     else if (kind === 'top') await glide(-win.scrollY, 1200);
     else if (kind === 'clean') delete fr.dataset.dirty;   /* the demo put the screen back as it was: no reload needed */
-    /* 'beacon' steps are hints for manual mode only */
   }
   return !run.stop;
 }
@@ -532,15 +526,8 @@ async function loopDemo(fr, v, d){
   } else loopDemo(fr, v, d);
 }
 
-/* Auto play off: dots on what you can press */
-function hints(fr, v, d){
-  const doc = fr.contentDocument, win = fr.contentWindow, demo = v.demo && v.demo[d];
-  const targets = [];
-  if (demo) demo.forEach(([kind, sel, n]) => { if (kind === 'tap' || kind === 'beacon') { const el = pickIn(doc, sel, n); if (el && !targets.includes(el)) targets.push(el); } });
-  targets.forEach(el => beaconOn(doc, el));      /* no frames on the prototype: only dots on what you can press */
-  if (targets.length) { const top = Math.min(...targets.map(e => e.getBoundingClientRect().top));
-    if (top > win.innerHeight * .55) win.scrollTo(0, win.scrollY + top - win.innerHeight * .32); }
-}
+/* Auto play off: nothing is drawn on the prototype; it just starts where the demo would */
+function hints(fr, v, d){ const demo = v && v.demo && v.demo[d]; if (demo) prescroll(fr, demo); }
 
 function frameUrl(v){ return STAND + '?embed' + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
