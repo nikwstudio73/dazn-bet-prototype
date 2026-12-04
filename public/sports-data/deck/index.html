@@ -196,9 +196,13 @@ const NAV_DEMO = {   /* next unit with the arrow, then the list of units */
 const SEASON_DEMO = {
   d:[ ['tap','.sc-season'], ['wait',700], ['point','.sc-season-wrap .sc-opt[aria-selected="true"] + .sc-opt'], ['tap','.sc-season-wrap .sc-opt[aria-selected="true"]'], ['wait',1400], ['clean'] ],
   m:[ ['tap','.sc-season'], ['wait',900], ['point',NEXT_M], ['tap','.msheet-o[aria-selected="true"]'], ['wait',1400], ['clean'] ] };
-const COMP_DEMO = {   /* the team's whole season scrolls by in one list, back up, then the competition filter */
-  d:[ ['swipe',1100], ['wait',700], ['swipe',-1100], ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1000], ['tap','.tm-dd[data-dd="comp"] .sc-opt:nth-child(3)'], ['wait',1600] ],
-  m:[ ['swipe',1300], ['wait',700], ['swipe',-1300], ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1100], ['tap','.msheet-o:nth-child(3)'], ['wait',1600] ] };
+const COMP_DEMO = {   /* 1) the whole season in one list, 2) the dropdowns: season opens and closes, 3) competition → Champions League, the list narrows */
+  d:[ ['swipe',1100], ['wait',600], ['swipe',-1100], ['wait',300],
+      ['tap','.tm-dd[data-dd="season"] .tm-dd-btn'], ['wait',700], ['point','.tm-dd[data-dd="season"] .sc-opt[aria-selected="true"] + .sc-opt'], ['tap','.tm-dd[data-dd="season"] .sc-opt[aria-selected="true"]'], ['wait',500],
+      ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',900], ['tap','.tm-dd[data-dd="comp"] .sc-opt:nth-child(3)'], ['wait',900], ['swipe',500], ['wait',1200] ],
+  m:[ ['swipe',1300], ['wait',600], ['swipe',-1300], ['wait',300],
+      ['tap','.tm-dd[data-dd="season"] .tm-dd-btn'], ['wait',900], ['point',NEXT_M], ['tap','.msheet-o[aria-selected="true"]'], ['wait',600],
+      ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1000], ['tap','.msheet-o:nth-child(3)'], ['wait',900], ['swipe',500], ['wait',1200] ] };
 const ACTIONS_DEMO = {   /* every action lives in the right column; on mobile the bell sits left, so only the right column is shown there */
   d:[ ['point','.sc-card.is-ft .sc-watch'], ['point','.sc-card.is-live .sc-watch'], ['tap','.sc-card.is-time .sc-bell'], ['wait',900] ],
   m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live:not(:has(.is-partner)) .mt-watch'], ['point','.mt.is-time .mt-watch'] ] };
