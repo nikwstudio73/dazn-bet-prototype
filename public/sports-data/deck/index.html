@@ -20,15 +20,15 @@ button{font:inherit}
   background:radial-gradient(1100px 820px at 78% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),linear-gradient(100deg,#ECEBEF 0%,#F2F1F4 45%,#E4E3E8 100%)}
 #logo{position:absolute;left:72px;bottom:48px;width:44px;opacity:.9}
 .deck-name{position:absolute;left:140px;bottom:56px;padding-left:20px;box-shadow:inset 1px 0 0 var(--hair2);font-size:13px;line-height:28px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.hint-keys{position:absolute;right:72px;bottom:56px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
-/* Auto play switch (inside Controls) */
-.auto{all:unset;display:inline-flex;align-items:center;gap:10px;height:34px;cursor:pointer;font-size:15px;font-weight:700;color:var(--mute);user-select:none}
+.hint-keys{position:absolute;left:600px;bottom:56px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
+/* Auto play: a small button under the screens */
+.auto{all:unset;position:absolute;right:72px;bottom:46px;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 15px 0 12px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;color:var(--mute);box-shadow:inset 0 0 0 1px var(--hair2);user-select:none}
 .auto:hover{color:var(--ink)}
-.auto i{position:relative;width:32px;height:18px;border-radius:999px;background:rgba(17,17,17,.18);transition:background .25s}
-.auto i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
-.auto[aria-pressed="true"]{color:var(--ink)}
-.auto[aria-pressed="true"] i{background:var(--ink)}
-.auto[aria-pressed="true"] i::after{transform:translateX(14px)}
+.auto svg{width:14px;height:14px}
+.auto .pa{display:none}
+.auto[aria-pressed="true"]{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}
+.auto[aria-pressed="true"] .pa{display:block}
+.auto[aria-pressed="true"] .pl{display:none}
 
 /* group switch = title */
 .groups{position:absolute;left:72px;top:48px;display:flex;gap:40px;align-items:baseline}
@@ -171,6 +171,7 @@ button{font:inherit}
   <img id="logo" src="img/logo.svg" alt="DAZN">
   <div class="deck-name">Schedule hypotheses</div>
   <div class="hint-keys">← → hypothesis · Space production / proposed · D / M device · A auto play</div>
+  <button type="button" class="auto" id="auto" aria-pressed="true" title="Auto play (A)"><svg class="pa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Auto play</button>
 </div>
 
 <script>
@@ -531,8 +532,7 @@ function renderCtrls(){
   el.innerHTML = `<div class="ch">Controls</div>
     <div class="cr"><div class="cl">Device</div><div class="chips"><button type="button" class="chip${dev === 'd' ? ' on' : ''}" data-dev="d">Desktop</button><button type="button" class="chip${dev === 'm' ? ' on' : ''}" data-dev="m">Mobile</button></div></div>
     ${t.before.length > 1 ? `<div class="cr"><div class="cl">Production</div><div class="chips">${chips('before', t.before, vb)}</div></div>` : ''}
-    ${t.after.length > 1 ? `<div class="cr"><div class="cl">Proposed</div><div class="chips">${chips('after', t.after, va)}</div></div>` : ''}
-    ${t.after.some(v => v.demo) ? `<div class="cr"><div class="cl">Auto play</div><button type="button" class="auto" id="auto" aria-pressed="${AUTO}" aria-label="Auto play"><i></i><span>${AUTO ? 'On' : 'Off'}</span></button></div>` : ''}`;
+    ${t.after.length > 1 ? `<div class="cr"><div class="cl">Proposed</div><div class="chips">${chips('after', t.after, va)}</div></div>` : ''}`;
 }
 
 /* ---------- render ---------- */
@@ -564,12 +564,12 @@ function setSide(sd){ side = sd; store('sdh-side', sd); render(); }
 function restart(){
   [$('#fD'), $('#fM')].forEach(fr => { demoStop(fr); fr.dataset.dirty = '1'; });
   if (dev === 'd') side = 'after';
-  if (!AUTO) { AUTO = true; store('sdh-auto', 'on'); }
+  if (!AUTO) { AUTO = true; store('sdh-auto', 'on'); $('#auto').setAttribute('aria-pressed', 'true'); }
   render();
 }
 /* fromFrame: the viewer clicked inside the prototype; leave the screen as it is */
 function setAuto(on, fromFrame){
-  AUTO = on; store('sdh-auto', on ? 'on' : 'off'); const sw = $('#auto'); if (sw) { sw.setAttribute('aria-pressed', String(on)); sw.querySelector('span').textContent = on ? 'On' : 'Off'; }
+  AUTO = on; store('sdh-auto', on ? 'on' : 'off'); $('#auto').setAttribute('aria-pressed', String(on));
   if (fromFrame) return;
   const frs = [$('#fD'), $('#fM')], cur = dev === 'd' ? frs[0] : frs[1];
   if (!on) {                                       /* pause: the ring freezes where it is */
@@ -585,7 +585,7 @@ function setAuto(on, fromFrame){
 document.addEventListener('click', e => {
   const tp = e.target.closest('.tp'); if (tp) return setTopic(+tp.dataset.i);
   const g = e.target.closest('.grp'); if (g) return setTopic(ALL.findIndex(t => t.g === +g.dataset.g));
-  const d = e.target.closest('[data-dev]'); if (d) return setDev(d.dataset.dev);
+  const d = e.target.closest('.chip[data-dev]'); if (d) return setDev(d.dataset.dev);   /* #stage has data-dev too: match only the chips */
   const c = e.target.closest('.chip[data-kind]'); if (c) { if (c.dataset.kind === 'before') vb = +c.dataset.v; else va = +c.dataset.v; return render(); }
   const sb = e.target.closest('#ba button'); if (sb) return setSide(sb.dataset.s);
   if (e.target.closest('.rst')) return restart();
@@ -615,6 +615,7 @@ addEventListener('resize', fit); fit();
 
 dev = load('sdh-dev') === 'm' ? 'm' : 'd';
 side = load('sdh-side') === 'before' ? 'before' : 'after';
+$('#auto').setAttribute('aria-pressed', String(AUTO));
 const want = location.hash.slice(1) || load('sdh-topic');
 const start = ALL.findIndex(t => t.id === want);
 setTopic(start >= 0 ? start : 0);
