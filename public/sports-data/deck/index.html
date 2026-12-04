@@ -557,7 +557,9 @@ async function loopDemo(fr, v, d){
 /* Auto play off: nothing is drawn on the prototype; it just starts where the demo would */
 function hints(fr, v, d){ const demo = v && v.demo && v.demo[d]; if (demo) prescroll(fr, demo); }
 
-function frameUrl(v){ return STAND + '?embed' + (v.q ? '&' + v.q : ''); }
+/* bump when the deck needs a newer stand (e.g. the sdDemo hook): a cached old stand can't be reused */
+const STAND_V = '20261204b';
+function frameUrl(v){ return STAND + '?embed&v=' + STAND_V + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
 function decorate(fr, v, d){
   let doc; try { doc = fr.contentDocument; } catch(e) { return; }
