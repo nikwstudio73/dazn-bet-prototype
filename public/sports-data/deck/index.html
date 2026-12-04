@@ -243,8 +243,10 @@ const GROUPS = [
      before:[
       { label:'Football', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]], m:[[4,62.5,92,8]] } },
       { label:'Basketball', src:'dazn.com · Basketball Champions League', d:'img/d-bcl-01.jpg', m:'img/m-bcl-01.jpg', hl:{ d:[[5,61,90,7]] } },
-      { label:'NRL', src:'dazn.com · NRL', d:'img/d-nrl-01.jpg', m:'img/m-nrl-01.jpg', hl:{ d:[[4.5,55.5,91,5.6]] } },
-      { label:'NFL', src:'dazn.com · NFL Game Pass', d:'img/d-nflg-01.jpg', m:'img/m-nflg-01.jpg', hl:{ d:[[12.3,48.3,17.4,4],[4.5,56,91,30]] } } ],
+      { label:'NFL', src:'dazn.com · NFL Game Pass', d:'img/d-nflg-01.jpg', m:'img/m-nflg-01.jpg', hl:{ d:[[12.3,48.3,17.4,4],[4.5,56,91,30]] } },
+      { label:'NHL', src:'dazn.com · NHL.TV', d:'img/d-nhl-01.jpg', m:'img/m-nhl-01.jpg', hl:{ d:[[4.4,56.5,91.2,30]], m:[[4,77,92,23]] } } ],
+     /* one choice compares the same sport on both sides: [label, production #, proposed #]; NBA has no production page, so basketball (BCL) stands in */
+     vars:[['Premier League',0,0],['NFL',2,1],['NBA',1,2],['NHL',3,3]],
      after:[
       { label:'Premier League', q:'', hl:['.sc-week'], demo:NAV_DEMO },
       { label:'NFL', q:'comp=nfl', hl:['.sc-week'], demo:NAV_DEMO },
@@ -258,15 +260,16 @@ const GROUPS = [
    { id:'filters', t:'Extra filters',
      hyp:'Some competitions need extra filters, like season or competition, to help users find fixtures and results faster.',
      today:'The only control is a bar of months.',
-     before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]], m:[[4,62.5,92,8]] } } ],
+     before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]], m:[[4,62.5,92,8]] } },
+              { label:'Manchester City', src:'dazn.com · Manchester City', d:'img/d-mci-01.jpg', m:'img/m-mci-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]] } } ],
+     vars:[['Season',0,0],['Competition',1,1]],
      after:[ { label:'Season', q:'', hl:['.sc-season-wrap'], demo:SEASON_DEMO },
              { label:'Competition', q:'team=manchester-city', hl:['.tm-dds'], demo:COMP_DEMO } ] },
    { id:'team', t:'Team page',
      hyp:'The team page shows the team’s whole season in one list, across all competitions, with a competition filter.',
      today:'Football teams show it by month. NFL, NHL and basketball teams have no fixtures at all, only video rails.',
      before:[
-      { label:'Manchester City', src:'dazn.com · Manchester City', d:'img/d-mci-01.jpg', m:'img/m-mci-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]] } },
-      { label:'Toronto Maple Leafs', src:'dazn.com · Toronto Maple Leafs', d:'img/d-tor-02.jpg', m:'img/m-tor-02.jpg', hl:{ d:[[4.5,10,91,27]] } } ],
+      { label:'Manchester City', src:'dazn.com · Manchester City', d:'img/d-mci-01.jpg', m:'img/m-mci-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]] } } ],
      after:[ { label:'Manchester City', q:'team=manchester-city', hl:['.tm-dds','.tm-gh'], demo:TEAM_DEMO } ] } ] },
   { name:'Fixture component', topics:[
    { id:'actions', t:'Actions on the right',
@@ -307,7 +310,8 @@ const GROUPS = [
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[6.2,22,13.5,5.5],[6.2,51.8,13.5,5.5],[6.2,81.6,13.5,5.5]] } } ],
      after:[ { label:'Upcoming', q:'comp=f1', hl:['.f1-row.is-live',['.f1-row.is-time',1],'.mt-f1.is-live',['.mt-f1.is-time',1]], demo:SESSION_UP_DEMO },
-             { label:'Previous', q:'comp=f1', hl:[['.f1-row',2],['.mt-f1',2]], demo:SESSION_PREV_DEMO } ] },
+             { label:'Previous', q:'comp=f1', hl:[['.f1-row',2],['.mt-f1',2]], demo:SESSION_PREV_DEMO } ],
+     vars:[['Upcoming',0,0],['Previous',0,1]] },
    { id:'weekend', t:'The whole event on one screen',
      hyp:'All sessions of an event fit on one screen: compact cards with the session type as a label (Race, Qualifying, Show).',
      today:'One large card fills the first screen, and the type is hidden in a long title.',
@@ -326,7 +330,7 @@ const STAND = location.pathname.includes('/sports-data/') ? '../index.html' : '.
 const ALL = []; GROUPS.forEach((g,gi) => g.sections.forEach(s => s.topics.forEach(t => { t.g = gi; ALL.push(t); })));
 
 const stage = $('#stage');
-let cur = 0, side = 'after', dev = 'd', vb = 0, va = 0, scale = 1;
+let cur = 0, side = 'after', dev = 'd', vi = 0, scale = 1;
 
 /* ---------- left column ---------- */
 $('#groups').innerHTML = GROUPS.map((g,i) => `<button type="button" class="grp" data-g="${i}"><span>${esc(g.name)}</span></button>`).join('');
@@ -529,24 +533,23 @@ function fitFrames(){
 
 /* ---------- headers with chips ---------- */
 /* mobile captions over the phones: «01 Production» and «02 Proposed» */
-function header(kind, list, idx){
-  const v = list[idx];
+/* the chosen pair: one label, a production capture and a proposed view of the same thing */
+function pair(t){ const V = t.vars || [[null, 0, 0]], [, bi, ai] = V[vi] || V[0]; return [t.before[bi], t.after[ai]]; }
+function header(kind, v){
   return kind === 'before'
     ? `<div class="cap"><small>01</small>Production<em>${v ? esc(v.src) : ''}</em></div>`
     : `<div class="cap after"><small>02</small>Proposed${v ? `<a href="${openUrl(v)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>`;
 }
-/* Controls under the active topic: the variants of each side */
+/* Controls under the active topic: one row of choices, each compares the same thing on both sides */
 function renderCtrls(){
   const el = $('#ctrls'); if (!el) return;
-  const t = ALL[cur], chips = (kind, list, idx) => list.map((x, i) => `<button type="button" class="chip${i === idx ? ' on' : ''}" data-kind="${kind}" data-v="${i}">${esc(x.label)}</button>`).join('');
-  const rows = `${t.before.length > 1 ? `<div class="cr"><div class="cl">Production</div><div class="chips">${chips('before', t.before, vb)}</div></div>` : ''}
-    ${t.after.length > 1 ? `<div class="cr"><div class="cl">Proposed</div><div class="chips">${chips('after', t.after, va)}</div></div>` : ''}`;
-  el.innerHTML = rows.trim() ? `<div class="ch">Controls</div>${rows}` : '';      /* no variants: no panel */
+  const V = ALL[cur].vars;
+  el.innerHTML = V && V.length > 1 ? `<div class="ch">Controls</div><div class="chips">${V.map(([label], i) => `<button type="button" class="chip${i === vi ? ' on' : ''}" data-v="${i}">${esc(label)}</button>`).join('')}</div>` : '';
 }
 
 /* ---------- render ---------- */
 function render(){
-  const t = ALL[cur], b = t.before[vb], a = t.after[va];
+  const t = ALL[cur], [b, a] = pair(t);
   stage.dataset.dev = dev;
   renderCtrls();
   document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x.dataset.d === dev));
@@ -561,13 +564,13 @@ function render(){
     if (side === 'before') shot($('#dBefore'), b, 'd'); else live($('#fD'), $('#dAfter'), a, 'd');
   } else {
     note($('#noteMB'), 'today'); note($('#noteMA'), 'hyp');
-    $('#shMB').innerHTML = header('before', t.before, vb);
-    $('#shMA').innerHTML = header('after', t.after, va);
+    $('#shMB').innerHTML = header('before', b);
+    $('#shMA').innerHTML = header('after', a);
     shot($('#mBefore'), b, 'm'); live($('#fM'), $('#mAfter'), a, 'm');
   }
   fitFrames();
 }
-function setTopic(i){ cur = (i + ALL.length) % ALL.length; vb = 0; va = 0; renderSide(); render(); store('sdh-topic', ALL[cur].id); history.replaceState(null, '', '#' + ALL[cur].id); }
+function setTopic(i){ cur = (i + ALL.length) % ALL.length; vi = 0; renderSide(); render(); store('sdh-topic', ALL[cur].id); history.replaceState(null, '', '#' + ALL[cur].id); }
 function setDev(d){ dev = d; store('sdh-dev', d); render(); }
 function setSide(sd){ side = sd; store('sdh-side', sd); render(); }
 /* ↻ on the active topic: play the proposed demo from the start */
@@ -596,7 +599,7 @@ document.addEventListener('click', e => {
   const tp = e.target.closest('.tp'); if (tp) return setTopic(+tp.dataset.i);
   const g = e.target.closest('.grp'); if (g) return setTopic(ALL.findIndex(t => t.g === +g.dataset.g));
   const d = e.target.closest('#dev button'); if (d) return setDev(d.dataset.d);
-  const c = e.target.closest('.chip[data-kind]'); if (c) { if (c.dataset.kind === 'before') vb = +c.dataset.v; else va = +c.dataset.v; return render(); }
+  const c = e.target.closest('.chip[data-v]'); if (c) { vi = +c.dataset.v; return render(); }
   const sb = e.target.closest('#ba button'); if (sb) return setSide(sb.dataset.s);
   if (e.target.closest('.rst')) return restart();
   if (e.target.closest('#auto')) return setAuto(!AUTO);
