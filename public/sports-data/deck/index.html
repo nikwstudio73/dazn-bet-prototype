@@ -276,12 +276,14 @@ const GROUPS = [
   { name:'Fixture component', topics:[
    { id:'actions', t:'Actions on the right',
      hyp:'All actions sit together on the right as one clear button.',
+     hypM:'Watch sits on the right as one clear button; the reminder stays next to the time.',
      today:'The reminder is on the far left and Watch is a thumbnail on the far right. The thumbnail repeats both crests and club colours, and cuts team names on mobile.',
      before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
                 hl:{ d:[[4.6,30,4.6,70],[86.4,30,9,70]], m:[[7.5,34.5,14,45],[36.5,39.5,22,28],[63.5,34.5,29.5,45]] } } ],
      after:[ { label:'Premier League', q:'', hl:[['.sc-card .sc-col-r',6],['.mt .mt-watch',6]], demo:ACTIONS_DEMO } ] },
    { id:'states', t:'The row follows the match',
      hyp:'The row shows what you can do right now: Upcoming – time and reminder, Live – live status, score and Watch, FT – final score and Watch Replay, not on DAZN – where to watch it.',
+     hypM:'The row shows what you can do right now: Upcoming – time and reminder, Live – live status, score and Watch, FT – final score and replay, not on DAZN – where to watch it.',
      today:'The row looks the same before, during and after the match. A row without rights has no action and no explanation.',
      before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
                 hl:{ d:[[4.5,66.8,91,7]], m:[[4,82,92,10.8]] } } ],
@@ -316,6 +318,7 @@ const GROUPS = [
      vars:[['Upcoming',0,0],['Previous',0,1]] },
    { id:'weekend', t:'The whole event on one screen',
      hyp:'All sessions of an event fit on one screen: compact cards with the session type as a label (Race, Qualifying, Show).',
+     hypM:'Compact cards with the session type as a label (Race, Qualifying, Show): a whole day of sessions on one screen.',
      today:'One large card fills the first screen, and the type is hidden in a long title.',
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[11.6,7,30.5,7.5],[11.6,36.8,30.5,7.5],[11.6,66.6,30.5,7.5]] } } ],
@@ -610,7 +613,8 @@ function render(){
   document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x.dataset.d === dev));
   document.querySelectorAll('#ba button').forEach(x => x.classList.toggle('on', x.dataset.s === side));
   const V = t.vars && (t.vars[vi] || t.vars[0]), own = V && V[3] || {};     /* a variant can have its own texts */
-  const note = (el, kind) => { const txt = kind === 'hyp' ? (own.hyp || t.hyp) : (own.today || t.today); el.className = 'note ' + kind; el.hidden = !txt;
+  const note = (el, kind) => { const m = dev === 'm';    /* mobile can have its own wording where the phone layout differs */
+    const txt = kind === 'hyp' ? ((m && (own.hypM || t.hypM)) || own.hyp || t.hyp) : ((m && (own.todayM || t.todayM)) || own.today || t.today); el.className = 'note ' + kind; el.hidden = !txt;
     el.textContent = txt || ''; };
   if (dev === 'd') {
     note($('#noteD'), side === 'before' ? 'today' : 'hyp');
