@@ -209,16 +209,16 @@ const ACTIONS_DEMO = {   /* every action lives in the right column; on mobile th
 /* one match lives its day: Ipswich – Aston Villa goes Upcoming → Live (the score changes) → FT, via the stand's sdDemo hook */
 const MID = 'pl-ipswich-town-aston-villa', RD = `.sc-card[data-mid="${MID}"]`, RMT = `.mt[data-mid="${MID}"]`;
 const STATES_DEMO = {   /* the score and time just change by themselves; every ring is a real press: reminder, Watch, Watch Replay */
-  d:[ ['wait',600], ['tap',RD+' .sc-bell'], ['wait',700],
+  d:[ ['spot',RD], ['wait',500], ['tap',RD+' .sc-bell'], ['wait',700],
       ['state',MID,{kind:'live',minute:1,score:[0,0]}], ['wait',900], ['tap',RD+' .sc-watch'],
       ['state',MID,{kind:'live',minute:23,score:[1,0]}], ['wait',1500],
       ['state',MID,{kind:'live',minute:67,score:[1,1]}], ['wait',1500],
-      ['state',MID,{kind:'ft',score:[2,1]}], ['wait',900], ['tap',RD+' .sc-watch'], ['wait',800] ],
-  m:[ ['wait',600], ['tap',RMT+' .mt-bell'], ['wait',700],
+      ['state',MID,{kind:'ft',score:[2,1]}], ['wait',900], ['tap',RD+' .sc-watch'], ['wait',900], ['unspot'], ['wait',300] ],
+  m:[ ['spot',RMT], ['wait',500], ['tap',RMT+' .mt-bell'], ['wait',700],
       ['state',MID,{kind:'live',minute:1,score:[0,0]}], ['wait',900], ['tap',RMT+' .mt-watch'],
       ['state',MID,{kind:'live',minute:23,score:[1,0]}], ['wait',1500],
       ['state',MID,{kind:'live',minute:67,score:[1,1]}], ['wait',1500],
-      ['state',MID,{kind:'ft',score:[2,1]}], ['wait',900], ['tap',RMT+' .mt-watch'], ['wait',800] ] };
+      ['state',MID,{kind:'ft',score:[2,1]}], ['wait',900], ['tap',RMT+' .mt-watch'], ['wait',900], ['unspot'], ['wait',300] ] };
 const RESULT_DEMO = {   /* last matchweek is all results; point at the greyed loser score */
   d:[ ['tap','.sc-prev'], ['wait',1200], ['point','.sc-card.is-ft .sc-score',0], ['point','.sc-card.is-ft .sc-score',1], ['wait',600] ],
   m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1200], ['point','.mt.is-ft .mt-team.is-lose .mt-r',0], ['point','.mt.is-ft .mt-team.is-lose .mt-r',1] ] };
@@ -384,6 +384,8 @@ const CSS = '.dev-bar,.tm-dev{display:none!important}'
   /* tap ring, after showtime's tap: a thick half-white ring. Only transform and opacity move (no blur, no repaint), so it stays smooth */
   + '.dk-tap,.dk-dot{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;border-radius:50%;opacity:0;will-change:transform,opacity}'
   + '.dk-tap{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);box-sizing:border-box;border:calc(var(--dk-s) * .2) solid rgba(255,255,255,.55);box-shadow:0 4px 16px rgba(0,0,0,.25)}'
+  /* spotlight: everything but one tile dims; the hole follows the tile, its shadow lifts it off the list */
+  + '.dk-spot{position:fixed;left:0;top:0;z-index:2147483640;pointer-events:none;opacity:0;box-shadow:0 0 0 200vmax rgba(5,7,9,.62),0 26px 50px -10px rgba(0,0,0,.75)}'
   /* the exact point of the tap: a small dot that appears at the squeeze */
   + '.dk-dot{width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35)}'
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -394,13 +396,14 @@ const hold = run => new Promise(r => { const f = () => (run.stop || !run.paused)
 async function runSleep(run, ms){ let left = ms, last = performance.now();
   while (left > 0 && !run.stop) { await sleep(Math.min(left, 80)); const now = performance.now(); if (!run.paused) left -= now - last; last = now; } }
 function pauseRun(fr){ const run = fr._demo; if (!run || run.stop) return false; run.paused = true;
-  try { fr.contentDocument.querySelectorAll('.dk-tap,.dk-dot,.dk-pill').forEach(r => r.getAnimations().forEach(a => a.pause())); } catch(e) {} return true; }
+  try { fr.contentDocument.querySelectorAll('.dk-tap,.dk-dot,.dk-pill,.dk-spot').forEach(r => r.getAnimations().forEach(a => a.pause())); } catch(e) {} return true; }
 function resumeRun(fr){ const run = fr._demo; if (!run || run.stop || !run.paused) return false; run.paused = false;
-  try { fr.contentDocument.querySelectorAll('.dk-tap,.dk-dot,.dk-pill').forEach(r => r.getAnimations().forEach(a => a.play())); } catch(e) {} return true; }
+  try { fr.contentDocument.querySelectorAll('.dk-tap,.dk-dot,.dk-pill,.dk-spot').forEach(r => r.getAnimations().forEach(a => a.play())); } catch(e) {} return true; }
 const isVis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
 /* nth visible match of a selector inside the frame */
 function pickIn(doc, sel, n = 0){ try { return [...doc.querySelectorAll(sel)].filter(isVis)[n] || null; } catch(e) { return null; } }
-function demoClean(doc){ doc.querySelectorAll('.dk-tap,.dk-dot,.dk-pill,.dk-beacon').forEach(e => e.remove()); doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl')); }
+function demoClean(doc){ doc.querySelectorAll('.dk-tap,.dk-dot,.dk-pill,.dk-beacon,.dk-spot').forEach(e => e.remove());
+  doc.querySelectorAll('[data-dk-lift]').forEach(e => { e.style.transform = ''; e.style.transition = ''; e.removeAttribute('data-dk-lift'); }); doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl')); }
 function demoStop(fr){ if (fr._demo) fr._demo.stop = true; try { demoClean(fr.contentDocument); } catch(e) {} }
 
 /* showtime's tap, measured frame by frame (60 fps): [frame, outer size, hole as share of outer, alpha].
@@ -518,8 +521,34 @@ async function runDemo(fr, steps, d){
       await done(play(r, tapFrames(x, yb, OUT), tapMs(OUT))); r.remove();
     }
     else if (kind === 'top') await glide(-win.scrollY, 1200);
+    else if (kind === 'spot') {                   /* dim everything but this tile and lift it a little; follows the tile while it redraws */
+      const el = pick(arg, n); if (!el) continue;
+      await reveal(el, 0); if (run.stop) break;
+      const sp = mk('dk-spot'), K = 1.018;
+      run.spot = { sel:arg, sp };
+      const follow = () => { if (run.stop || run.spot?.sp !== sp) return; const t = pick(arg, n);
+        if (t) { if (!t.hasAttribute('data-dk-lift')) { t.setAttribute('data-dk-lift', ''); t.style.transition = 'transform .5s cubic-bezier(.2,.7,.2,1)'; t.style.transform = `scale(${K})`; }
+          const r = t.getBoundingClientRect(), rad = getComputedStyle(t).borderRadius;
+          Object.assign(sp.style, { left:r.left + 'px', top:r.top + 'px', width:r.width + 'px', height:r.height + 'px', borderRadius:rad }); }
+        win.requestAnimationFrame(follow); };
+      follow();
+      await done(play(sp, [{ opacity:0 }, { opacity:1 }], 600, 'ease-out'));
+    }
+    else if (kind === 'unspot') {                 /* the light comes back */
+      const s0 = run.spot; if (!s0) continue;
+      doc.querySelectorAll('[data-dk-lift]').forEach(e => { e.style.transform = ''; });
+      await done(play(s0.sp, [{ opacity:1 }, { opacity:0 }], 600, 'ease-in-out'));
+      run.spot = null; s0.sp.remove();
+      doc.querySelectorAll('[data-dk-lift]').forEach(e => { e.style.transition = ''; e.removeAttribute('data-dk-lift'); });
+    }
     else if (kind === 'clean') delete fr.dataset.dirty;
-    else if (kind === 'state') { try { win.sdDemo.setRowState(arg, n); fr.dataset.dirty = '1'; } catch(e) { break; } }   /* stand hook: redraw one row in a given state */   /* the demo put the screen back as it was: no reload needed */
+    else if (kind === 'state') {                  /* stand hook: redraw one row in a given state */
+      const rows = () => [...doc.querySelectorAll(`[data-mid="${arg}"]`)];
+      /* what the viewer switched on (the reminder) stays on after the redraw */
+      const on = new Set(rows().flatMap(r => [...r.querySelectorAll('[aria-pressed="true"]')].map(b => b.className)));
+      try { win.sdDemo.setRowState(arg, n); fr.dataset.dirty = '1'; } catch(e) { break; }
+      rows().forEach(r => on.forEach(cls => { const b = [...r.querySelectorAll('[aria-pressed]')].find(x => x.className === cls); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }));
+    }   /* the demo put the screen back as it was: no reload needed */
   }
   return !run.stop;
 }
