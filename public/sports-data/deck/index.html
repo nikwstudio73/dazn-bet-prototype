@@ -206,11 +206,19 @@ const COMP_DEMO = {   /* 1) the whole season in one list, 2) the dropdowns: seas
 const ACTIONS_DEMO = {   /* every action lives in the right column; on mobile the bell sits left, so only the right column is shown there */
   d:[ ['point','.sc-card.is-ft .sc-watch'], ['point','.sc-card.is-live .sc-watch'], ['tap','.sc-card.is-time .sc-bell'], ['wait',900] ],
   m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live:not(:has(.is-partner)) .mt-watch'], ['point','.mt.is-time .mt-watch'] ] };
-const STATES_DEMO = {   /* top to bottom: FT, live on a partner, live on DAZN, upcoming */
-  d:[ ['point','.sc-card.is-ft .sc-col-r'], ['point','.sc-card.is-live:has(.sc-partner) .sc-col-r'],
-      ['point','.sc-card.is-live:not(:has(.sc-partner)) .sc-col-r'], ['point','.sc-card.is-time:not(:has(.sc-partner)) .sc-col-r'] ],
-  m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live .mt-watch.is-partner'],
-      ['point','.mt.is-live:not(:has(.is-partner)) .mt-watch'], ['point','.mt.is-time .mt-bell'] ] };
+/* one match lives its day: Ipswich – Aston Villa goes Upcoming → Live (the score changes) → FT, via the stand's sdDemo hook */
+const MID = 'pl-ipswich-town-aston-villa', RD = `.sc-card[data-mid="${MID}"]`, RMT = `.mt[data-mid="${MID}"]`;
+const STATES_DEMO = {
+  d:[ ['point',RD+' .sc-time'], ['point',RD+' .sc-bell'],
+      ['state',MID,{kind:'live',minute:1,score:[0,0]}], ['wait',500], ['point',RD+' .sc-score'], ['point',RD+' .sc-watch'],
+      ['state',MID,{kind:'live',minute:23,score:[1,0]}], ['wait',500], ['point',RD+' .sc-score'],
+      ['state',MID,{kind:'live',minute:67,score:[1,1]}], ['wait',500], ['point',RD+' .sc-score'],
+      ['state',MID,{kind:'ft',score:[2,1]}], ['wait',500], ['point',RD+' .sc-score'], ['point',RD+' .sc-watch'], ['wait',800] ],
+  m:[ ['point',RMT+' .mt-ko'], ['point',RMT+' .mt-bell'],
+      ['state',MID,{kind:'live',minute:1,score:[0,0]}], ['wait',500], ['point',RMT+' .mt-r'], ['point',RMT+' .mt-watch'],
+      ['state',MID,{kind:'live',minute:23,score:[1,0]}], ['wait',500], ['point',RMT+' .mt-r'],
+      ['state',MID,{kind:'live',minute:67,score:[1,1]}], ['wait',500], ['point',RMT+' .mt-r',1],
+      ['state',MID,{kind:'ft',score:[2,1]}], ['wait',500], ['point',RMT+' .mt-ko'], ['point',RMT+' .mt-watch'], ['wait',800] ] };
 const RESULT_DEMO = {   /* last matchweek is all results; point at the greyed loser score */
   d:[ ['tap','.sc-prev'], ['wait',1200], ['point','.sc-card.is-ft .sc-score',0], ['point','.sc-card.is-ft .sc-score',1], ['wait',600] ],
   m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1200], ['point','.mt.is-ft .mt-team.is-lose .mt-r',0], ['point','.mt.is-ft .mt-team.is-lose .mt-r',1] ] };
@@ -510,7 +518,8 @@ async function runDemo(fr, steps, d){
       await done(play(r, tapFrames(x, yb, OUT), tapMs(OUT))); r.remove();
     }
     else if (kind === 'top') await glide(-win.scrollY, 1200);
-    else if (kind === 'clean') delete fr.dataset.dirty;   /* the demo put the screen back as it was: no reload needed */
+    else if (kind === 'clean') delete fr.dataset.dirty;
+    else if (kind === 'state') { try { win.sdDemo.setRowState(arg, n); fr.dataset.dirty = '1'; } catch(e) { break; } }   /* stand hook: redraw one row in a given state */   /* the demo put the screen back as it was: no reload needed */
   }
   return !run.stop;
 }
