@@ -359,8 +359,6 @@ const CSS = '.dev-bar,.tm-dev{display:none!important}.dk-hl{outline:2px solid rg
   + '.dk-tap,.dk-dot{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;border-radius:50%;opacity:0;will-change:transform,opacity}'
   + '.dk-tap{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);box-sizing:border-box;border:calc(var(--dk-s) * .2) solid rgba(255,255,255,.55);box-shadow:0 4px 16px rgba(0,0,0,.25)}'
   /* the exact point of the tap: a small dot that appears at the squeeze */
-  /* look-only: a soft outline around the element */
-  + '.dk-pill{position:fixed;z-index:2147483646;pointer-events:none;box-sizing:border-box;opacity:0;will-change:transform,opacity;box-shadow:0 0 0 2.5px rgba(255,255,255,.9),0 0 0 8px rgba(255,255,255,.14)}'
   + '.dk-dot{width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35)}'
   /* beacon: where to click yourself, when Auto play is off */
   + '.dk-beacon{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.55);pointer-events:none;z-index:50}'
@@ -478,13 +476,13 @@ async function runDemo(fr, steps, d){
       ra.playbackRate = 2.2;
       await done(ra); r.remove(); dot.remove();
     }
-    else if (kind === 'point') {                  /* look here: a soft outline around the thing, no ring, no click */
+    else if (kind === 'point') {                  /* look here: the ring grows in, rests, melts; no squeeze, no dot, no click */
       const el = pick(arg, n); if (!el) continue;
-      await reveal(el, 0); await hold(run); if (run.stop) break;
-      const q = aimRect(el, mark), p = mk('dk-pill'), g = 8;
-      Object.assign(p.style, { left:(q.left - g) + 'px', top:(q.top - g) + 'px', width:(q.width + g * 2) + 'px', height:(q.height + g * 2) + 'px', borderRadius:Math.min(q.height / 2 + g, 20) + 'px' });
-      await done(play(p, [{ opacity:0, transform:'scale(1.06)', offset:0 }, { opacity:1, transform:'scale(1)', offset:.2 }, { opacity:1, transform:'scale(1)', offset:.8 }, { opacity:0, transform:'scale(1.02)', offset:1 }], 2000, 'ease-out'));
-      p.remove();
+      let q = aimRect(el, mark); const size = sizeFor(q);
+      await reveal(el, size); await hold(run); if (run.stop) break;
+      q = aimRect(el, mark); const r = mk('dk-tap'); r.style.setProperty('--dk-s', size + 'px');
+      const P = [[3,.47,.87,.05],[9,.78,.69,.33],[15,1,.6,.5],[40,.96,.6,.5],[52,1.08,.7,0]];
+      await done(play(r, tapFrames(q.left + q.width / 2, q.top + q.height / 2, P), tapMs(P))); r.remove();
     }
     else if (kind === 'swipe') {                  /* lands as a tap, drags the page (up for +px, down for -px) with the finger, then lets go */
       const W = win.innerWidth, x = W * (d === 'd' ? .5 : .62), up = arg > 0, ya = H() * (up ? .72 : .32), yb = H() * (up ? .32 : .72), r = mk('dk-tap');
