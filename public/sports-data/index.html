@@ -11878,6 +11878,22 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       var n = tmp.firstElementChild; el.parentNode.replaceChild(n, el);
       [].slice.call(n.querySelectorAll('.sc-bell, .mt-bell')).forEach(bindBell);
     }
+    // Live → Live: та же разметка, меняются только счёт и минута — правим текст
+    // и атрибуты на месте, строку не пересоздаём (не мигает; нажатый колокольчик
+    // остаётся нажатым). Анимации гола на стенде нет — цифры меняются как есть.
+    function same(a, b){
+      if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || a.childNodes.length !== b.childNodes.length) return false;
+      for (var i = 0; i < a.childNodes.length; i++) if (!same(a.childNodes[i], b.childNodes[i])) return false;
+      return true;
+    }
+    function patch(a, b){
+      if (a.nodeType === 3) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+      if (a.nodeType !== 1) return;
+      [].slice.call(b.attributes).forEach(function(at){
+        if (at.name !== 'aria-pressed' && a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+      });
+      for (var i = 0; i < a.childNodes.length; i++) patch(a.childNodes[i], b.childNodes[i]);
+    }
     function setRowState(id, state){
       var t = T[id]; if (!t) throw new Error('sdDemo: unknown id ' + id + ' (known: ' + Object.keys(T).join(', ') + ')');
       var k = state && state.kind, key, sub = {}, sc = (state && state.score) || [0, 0];
@@ -11891,6 +11907,11 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       els.forEach(function(el){
         var html = t[view(el)][key];
         for (var m in sub) html = html.split(m).join(String(sub[m]));
+        if (key === 'live' && el.classList.contains('is-live')) {
+          var tmp = document.createElement('div'); tmp.innerHTML = html;
+          var n = tmp.firstElementChild;
+          if (same(el, n)) { patch(el, n); return; }
+        }
         put(el, html);
       });
       return els.length;
