@@ -333,11 +333,10 @@ function shot(el, v, d){
 /* ---------- after: live prototype ---------- */
 /* .dk-hl: a quiet white frame, used only when Auto play is off on a look-only screen */
 const CSS = '.dev-bar,.tm-dev{display:none!important}.dk-hl{outline:2px solid rgba(255,255,255,.9)!important;outline-offset:4px;box-shadow:0 0 0 9px rgba(255,255,255,.12)!important}'
-  /* ghost touch: a finger-sized white circle, a white ripple on press, a trail while dragging */
-  + '.dk-touch,.dk-ring,.dk-trail{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none}'
-  + '.dk-touch{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);border-radius:50%;background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 2px rgba(255,255,255,.95),0 8px 24px rgba(0,0,0,.45);opacity:0}'
-  + '.dk-ring{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9);opacity:0}'
-  + '.dk-trail{width:var(--dk-s);margin-left:calc(var(--dk-s)/-2);border-radius:999px;z-index:2147483645}'
+  /* tap ring (after showtime): a frosted glass ring that appears on the spot, squeezes on contact and melts away */
+  + '.dk-tap{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none;width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);border-radius:50%;opacity:0;'
+  + 'background:radial-gradient(circle,rgba(255,255,255,.06) 0 52%,rgba(255,255,255,.26) 70%,rgba(255,255,255,.1) 100%);-webkit-backdrop-filter:blur(7px) saturate(1.25);backdrop-filter:blur(7px) saturate(1.25);'
+  + 'box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),inset 0 0 22px rgba(255,255,255,.28),0 10px 30px rgba(0,0,0,.28)}'
   /* beacon: where to click yourself, when Auto play is off */
   + '.dk-beacon{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.55);pointer-events:none;z-index:50}'
   + '.dk-beacon::after{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;animation:dkp 1.8s cubic-bezier(.2,.7,.2,1) infinite}'
@@ -349,7 +348,7 @@ const isVis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && 
 /* nth visible match of a selector inside the frame */
 function pickIn(doc, sel, n = 0){ try { return [...doc.querySelectorAll(sel)].filter(isVis)[n] || null; } catch(e) { return null; } }
 function beaconOn(doc, el){ if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; const b = doc.createElement('i'); b.className = 'dk-beacon'; el.appendChild(b); }
-function demoClean(doc){ doc.querySelectorAll('.dk-touch,.dk-ring,.dk-trail,.dk-beacon').forEach(e => e.remove()); doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl')); }
+function demoClean(doc){ doc.querySelectorAll('.dk-tap,.dk-beacon').forEach(e => e.remove()); doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl')); }
 function demoStop(fr){ if (fr._demo) fr._demo.stop = true; try { demoClean(fr.contentDocument); } catch(e) {} }
 
 /* plays the steps once; resolves true if it ran to the end */
@@ -359,7 +358,7 @@ async function runDemo(fr, steps, d){
   const doc = fr.contentDocument, win = fr.contentWindow, H = () => win.innerHeight;
   const pick = (sel, n) => pickIn(doc, sel, n);
   const ease = t => 1 - Math.pow(1 - t, 3), inout = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-  const S = d === 'd' ? 64 : 46;
+  const S = d === 'd' ? 104 : 96;                 /* ring diameter at contact, in prototype px */
   doc.documentElement.style.setProperty('--dk-s', S + 'px');
   /* the frame has its own clock: time it with the frame's performance.now(), not the deck's */
   const tween = (ms, f, curve = ease) => new Promise(res => { const P = win.performance, t0 = P.now();
@@ -369,58 +368,62 @@ async function runDemo(fr, steps, d){
   /* keep the target in the upper-middle of the screen; menus scroll themselves */
   const reveal = async el => { el.scrollIntoView({ block:'nearest' }); const r = el.getBoundingClientRect();
     if (r.top < H() * .12 || r.bottom > H() * .86) await scrollBy(r.top - H() * .36, 900); };
-  const dot = doc.createElement('i'); dot.className = 'dk-touch'; doc.body.appendChild(dot);
-  let x = 0, y = 0, k = 1, shown = false;
-  const put = () => { dot.style.transform = `translate(${x}px,${y}px) scale(${k})`; };
-  /* the circle fades in and out softly: opacity with a slight grow / shrink */
-  /* opacity runs as a browser animation, so it stays smooth even when the script is busy */
-  const fade = (to, ms) => { const a = dot.animate([{ opacity:getComputedStyle(dot).opacity }, { opacity:to }], { duration:ms, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards' }); return a.finished.catch(() => {}); };
-  const show = async (nx, ny) => { x = nx; y = ny; k = .88; put(); const f = fade(1, 700); await tween(700, t => { k = .88 + .12 * t; put(); }, inout); await f; shown = true; };
-  const hide = async () => { if (!shown) return; const k0 = k, f = fade(0, 700); await tween(700, t => { k = k0 - .12 * t; put(); }, inout); await f; shown = false; };
-  const move = async (nx, ny, ms = 1000) => { const x0 = x, y0 = y; await tween(ms, t => { x = x0 + (nx - x0) * t; y = y0 + (ny - y0) * t; put(); }, inout); };
-  const press = async on => { const a = k, b = on ? .78 : 1; await tween(on ? 200 : 300, t => { k = a + (b - a) * t; put(); }); };
-  const ring = (tx, ty, from, to, ms) => { const r = doc.createElement('i'); r.className = 'dk-ring'; doc.body.appendChild(r);
-    r.animate([{ transform:`translate(${tx}px,${ty}px) scale(${from})`, opacity:1 }, { transform:`translate(${tx}px,${ty}px) scale(${to})`, opacity:0 }], { duration:ms, easing:'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => r.remove(); };
-  const goTo = async el => { await reveal(el); if (run.stop) return null;
-    const r = el.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
-    if (!shown) await show(tx + S * 1.6, ty + S * 1.2);
-    await move(tx, ty); return [tx, ty]; };
+  const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const T = (x, y, k) => `translate(${x}px,${y}px) scale(${k})`;
+  const ring = () => { const r = doc.createElement('i'); r.className = 'dk-tap'; doc.body.appendChild(r); return r; };
+  /* opacity and scale run as browser animations: smooth even when the script is busy */
+  const play = (el, frames, ms) => el.animate(frames, { duration:ms, easing:'cubic-bezier(.33,0,.2,1)', fill:'forwards' }).finished.catch(() => {});
   for (const [kind, arg, n] of steps) {
     if (run.stop) break;
     if (kind === 'wait') await sleep(arg);
-    else if (kind === 'tap') {                    /* press it for real */
+    else if (kind === 'tap') {                    /* fade in and grow, squeeze on contact (the real click), release and melt */
       const el = pick(arg, n); if (!el) break;
-      const p = await goTo(el); if (!p || run.stop) break;
-      await press(true); if (run.stop) break;
-      ring(p[0], p[1], .7, 2.4, 800);
+      await reveal(el); if (run.stop) break;
+      const [x, y] = center(el), r = ring(), MS = 1700;
+      const done = play(r, [
+        { transform:T(x,y,.6),  opacity:0, offset:0 },
+        { transform:T(x,y,1.14), opacity:1, offset:.42 },
+        { transform:T(x,y,.88), opacity:1, offset:.56 },     /* contact */
+        { transform:T(x,y,1),   opacity:.95, offset:.68 },
+        { transform:T(x,y,1.08), opacity:0, offset:1 } ], MS);
+      /* click exactly at the squeeze: wait on the ring's own clock, not a timer */
+      await r.animate([], { duration:MS * .56 }).finished.catch(() => {}); if (run.stop) break;
       el.click(); fr.dataset.dirty = '1';
-      await press(false);
+      await done; r.remove();
     }
-    else if (kind === 'point') {                  /* look here: hover and breathe, no press */
+    else if (kind === 'point') {                  /* look here: the ring appears and breathes, no press */
       const el = pick(arg, n); if (!el) continue;
-      const p = await goTo(el); if (!p || run.stop) break;
-      ring(p[0], p[1], 1, 2.1, 1300);
-      await tween(1300, t => { k = 1 + .16 * Math.sin(Math.PI * t); put(); });
+      await reveal(el); if (run.stop) break;
+      const [x, y] = center(el), r = ring();
+      await play(r, [
+        { transform:T(x,y,.7),  opacity:0, offset:0 },
+        { transform:T(x,y,1.06), opacity:1, offset:.3 },
+        { transform:T(x,y,.97), opacity:1, offset:.55 },
+        { transform:T(x,y,1.03), opacity:1, offset:.75 },
+        { transform:T(x,y,1.1), opacity:0, offset:1 } ], 2200);
+      r.remove();
     }
-    else if (kind === 'swipe') {                  /* finger drags up, the page scrolls down */
-      const W = win.innerWidth, sx = W / 2 + (d === 'd' ? 220 : 60), ya = H() * .74, yb = H() * .30, s0 = win.scrollY;
-      if (!shown) await show(sx, ya); else await move(sx, ya, 700);
-      await press(true); if (run.stop) break;
-      const trail = doc.createElement('i'); trail.className = 'dk-trail'; doc.body.appendChild(trail);
-      trail.style.background = 'linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,0))';
-      await tween(1900, t => { y = ya + (yb - ya) * t; put(); win.scrollTo(0, s0 + arg * t);
-        trail.style.transform = `translate(${sx}px,${y}px)`; trail.style.height = (ya - y) + 'px'; }, inout);
+    else if (kind === 'swipe') {                  /* the ring lands, holds, drags up while the page scrolls, then lifts */
+      const W = win.innerWidth, x = W / 2 + (d === 'd' ? 220 : 60), ya = H() * .72, yb = H() * .32, s0 = win.scrollY, r = ring();
+      await play(r, [ { transform:T(x,ya,.6), opacity:0 }, { transform:T(x,ya,1.1), opacity:1, offset:.6 }, { transform:T(x,ya,.9), opacity:1 } ], 900);
+      if (run.stop) break;
+      r.getAnimations().forEach(a => a.cancel()); r.style.opacity = 1; r.style.transform = T(x, ya, .9);
+      await tween(1900, t => { r.style.transform = T(x, ya + (yb - ya) * t, .9); win.scrollTo(0, s0 + arg * t); }, inout);
       fr.dataset.dirty = '1';
-      trail.animate([{ opacity:1 }, { opacity:0 }], { duration:700, fill:'forwards' }).onfinish = () => trail.remove();
-      /* finger lifted: the circle leaves softly with the trail */
-      await press(false); await hide();
+      await play(r, [ { transform:T(x,yb,.9), opacity:1 }, { transform:T(x,yb,1.08), opacity:0 } ], 700);
+      r.remove();
     }
     else if (kind === 'top') await scrollBy(-win.scrollY, 1200);
     /* 'beacon' steps are hints for manual mode only */
   }
-  await hide();
-  dot.remove();
   return !run.stop;
+}
+
+/* before the screen shows: bring the first target to the upper third, as the old frames did */
+function prescroll(fr, steps){
+  const doc = fr.contentDocument, win = fr.contentWindow, first = steps.find(s => s[0] === 'tap' || s[0] === 'point');
+  const el = first && pickIn(doc, first[1], first[2]); if (!el) return;
+  const top = el.getBoundingClientRect().top; if (top > win.innerHeight * .45) win.scrollTo(0, win.scrollY + top - win.innerHeight * .3);
 }
 
 /* Auto play: play, pause 2 s, reset the screen, play again */
@@ -433,7 +436,7 @@ async function loopDemo(fr, v, d){
     fr.style.opacity = 0; await sleep(320);
     if (run.stop || !AUTO) { fr.style.opacity = ''; return; }
     delete fr.dataset.dirty;
-    fr.onload = () => setTimeout(() => decorate(fr, v, d), 350);
+    fr._loading = true; fr.onload = onFrameLoad;
     fr.contentWindow.location.reload();
   } else loopDemo(fr, v, d);
 }
@@ -463,20 +466,22 @@ function decorate(fr, v, d){
   demoStop(fr);
   if (v.prep) { const p = pickIn(doc, v.prep); if (p) { p.click(); fr.dataset.dirty = '1'; } }
   const tok = fr._tok = {};
-  if (v.demo && v.demo[d] && AUTO && !RM.matches) setTimeout(() => { if (fr._tok === tok) loopDemo(fr, v, d); }, 700);
+  if (v.demo && v.demo[d] && AUTO && !RM.matches) { prescroll(fr, v.demo[d]); setTimeout(() => { if (fr._tok === tok) loopDemo(fr, v, d); }, 700); }
   else setTimeout(() => hints(fr, v, d), v.prep ? 250 : 60);
 }
+function onFrameLoad(){ const fr = this; fr._loading = false; setTimeout(() => decorate(fr, fr._v, fr._d), 350); }
 function live(fr, wrap, v, d){
   const empty = wrap.querySelector('.empty');
   if (!v) { fr.hidden = true; empty.hidden = false; empty.innerHTML = `<b>Prototype</b><span>${esc(ALL[cur].emptyAfter || 'Not on the prototype yet.')}</span>`; return; }
   fr.hidden = false; empty.hidden = true;
   const url = frameUrl(v);
+  fr._v = v; fr._d = d;                            /* what the frame should show now: read again when it finishes loading */
   /* reload when the page differs, or when it was changed by a click or a prep step */
   if (fr.dataset.url !== url || fr.dataset.dirty) {
     fr.dataset.url = url; delete fr.dataset.dirty;
-    fr.onload = () => setTimeout(() => decorate(fr, v, d), 350);
+    fr._loading = true; fr.onload = onFrameLoad;
     fr.src = url;
-  } else { try { fr.contentWindow.scrollTo(0, 0); } catch(e) {} decorate(fr, v, d); }
+  } else if (!fr._loading) { try { fr.contentWindow.scrollTo(0, 0); } catch(e) {} decorate(fr, v, d); }
 }
 function fitFrames(){
   const fd = $('#fD'), w = $('#dAfter').clientWidth || 1248;
