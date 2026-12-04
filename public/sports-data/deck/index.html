@@ -195,12 +195,9 @@ const NAV_DEMO = {   /* next unit with the arrow, then the list of units */
 const SEASON_DEMO = {
   d:[ ['tap','.sc-season'], ['wait',700], ['point','.sc-season-wrap .sc-opt[aria-selected="true"] + .sc-opt'], ['tap','.sc-season-wrap .sc-opt[aria-selected="true"]'], ['wait',1400], ['clean'] ],
   m:[ ['tap','.sc-season'], ['wait',900], ['point',NEXT_M], ['tap','.msheet-o[aria-selected="true"]'], ['wait',1400], ['clean'] ] };
-const COMP_DEMO = {
-  d:[ ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1000], ['tap','.tm-dd[data-dd="comp"] .sc-opt:nth-child(3)'], ['wait',1600] ],
-  m:[ ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1100], ['tap','.msheet-o:nth-child(3)'], ['wait',1600] ] };
-const TEAM_DEMO = {   /* the whole season scrolls by, back up, then the competition filter */
-  d:[ ['swipe',1100], ['wait',900], ['swipe',-1100], ['point','.tm-dd[data-dd="comp"] .tm-dd-btn'] ],
-  m:[ ['swipe',1300], ['wait',900], ['swipe',-1300], ['point','.tm-dd[data-dd="comp"] .tm-dd-btn'] ] };
+const COMP_DEMO = {   /* the team's whole season scrolls by in one list, back up, then the competition filter */
+  d:[ ['swipe',1100], ['wait',700], ['swipe',-1100], ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1000], ['tap','.tm-dd[data-dd="comp"] .sc-opt:nth-child(3)'], ['wait',1600] ],
+  m:[ ['swipe',1300], ['wait',700], ['swipe',-1300], ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1100], ['tap','.msheet-o:nth-child(3)'], ['wait',1600] ] };
 const ACTIONS_DEMO = {   /* every action lives in the right column; on mobile the bell sits left, so only the right column is shown there */
   d:[ ['point','.sc-card.is-ft .sc-watch'], ['point','.sc-card.is-live .sc-watch'], ['tap','.sc-card.is-time .sc-bell'], ['wait',900] ],
   m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live:not(:has(.is-partner)) .mt-watch'], ['point','.mt.is-time .mt-watch'] ] };
@@ -258,13 +255,7 @@ const GROUPS = [
               { label:'Manchester City', src:'dazn.com · Manchester City', d:'img/d-mci-01.jpg', m:'img/m-mci-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]] } } ],
      vars:[['Season',0,0],['Team',1,1]],
      after:[ { label:'Season', q:'', hl:['.sc-season-wrap'], demo:SEASON_DEMO },
-             { label:'Team', q:'team=manchester-city', hl:['.tm-dds'], demo:COMP_DEMO } ] },
-   { id:'team', t:'Team page',
-     hyp:'The team page shows the team’s whole season in one list, across all competitions, with a competition filter.',
-     today:'Football teams show it by month. NFL, NHL and basketball teams have no fixtures at all, only video rails.',
-     before:[
-      { label:'Manchester City', src:'dazn.com · Manchester City', d:'img/d-mci-01.jpg', m:'img/m-mci-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]] } } ],
-     after:[ { label:'Manchester City', q:'team=manchester-city', hl:['.tm-dds','.tm-gh'], demo:TEAM_DEMO } ] } ] },
+             { label:'Team', q:'team=manchester-city', hl:['.tm-dds'], demo:COMP_DEMO } ] } ] },
   { name:'Fixture component', topics:[
    { id:'actions', t:'Actions on the right',
      hyp:'All actions sit together on the right as one clear button.',
