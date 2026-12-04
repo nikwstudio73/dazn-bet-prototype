@@ -20,6 +20,14 @@ button{font:inherit}
   background:radial-gradient(1100px 820px at 78% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),linear-gradient(100deg,#ECEBEF 0%,#F2F1F4 45%,#E4E3E8 100%)}
 #logo{position:absolute;left:72px;bottom:48px;width:44px;opacity:.9}
 .hint-keys{position:absolute;left:140px;bottom:56px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
+/* Auto play switch, bottom right */
+.auto{all:unset;position:absolute;right:72px;bottom:22px;display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 14px 0 8px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:700;color:var(--mute);user-select:none}
+.auto:hover{color:var(--ink)}
+.auto i{position:relative;width:32px;height:18px;border-radius:999px;background:rgba(17,17,17,.18);transition:background .25s}
+.auto i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.auto[aria-pressed="true"]{color:var(--ink)}
+.auto[aria-pressed="true"] i{background:var(--ink)}
+.auto[aria-pressed="true"] i::after{transform:translateX(14px)}
 
 /* group switch = title */
 .groups{position:absolute;left:72px;top:48px;display:flex;gap:40px;align-items:baseline}
@@ -92,7 +100,7 @@ button{font:inherit}
 .shot img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
 .hl{position:absolute;border-radius:14px;box-shadow:0 0 0 3px var(--yellow),0 0 0 9px rgba(255,250,0,.22);pointer-events:none;animation:hl 1.6s var(--ease) both}
 @keyframes hl{0%{opacity:0;transform:scale(1.04)}30%{opacity:1;transform:none}100%{opacity:1}}
-.live{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#0c0f12}
+.live{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#0c0f12;transition:opacity .3s}
 .empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:40px;color:rgba(255,255,255,.55)}
 .empty[hidden],.live[hidden]{display:none}
 .empty b{font-size:22px;color:#fff}
@@ -134,7 +142,6 @@ button{font:inherit}
     <div class="bar">
       <div class="sh" id="shD"></div>
       <div class="sp"></div>
-      <button class="open" id="replay" type="button" hidden>↻ Show again</button>
       <a class="open" id="open" target="_blank" rel="noopener">Open prototype ↗</a>
     </div>
 
@@ -152,7 +159,8 @@ button{font:inherit}
   </div>
 
   <img id="logo" src="img/logo.svg" alt="DAZN">
-  <div class="hint-keys">← → hypothesis · Space before / after · D / M device</div>
+  <div class="hint-keys">← → hypothesis · Space before / after · D / M device · A auto play</div>
+  <button type="button" class="auto" id="auto" aria-pressed="true"><i></i>Auto play</button>
 </div>
 
 <script>
@@ -163,15 +171,47 @@ button{font:inherit}
    after: the live prototype. q = URL query, hl = CSS selectors
      ([selector, how many]), prep = what to open first.
    --------------------------------------------------------------- */
-/* demo = a ghost touch that shows how to use the screen: steps per device.
-   ['tap', sel] presses the element for real, ['swipe', px] scrolls the page under a dragging finger,
-   ['top'] scrolls back, ['wait', ms], ['beacon', sel] leaves a pulsing dot: your turn. */
+/* demo = a ghost touch that shows how to use the screen, per device; it loops while Auto play is on.
+   ['tap', sel, n] presses the n-th visible match for real · ['point', sel, n] hovers over it, no press
+   ['swipe', px] drags the page · ['top'] scrolls back · ['wait', ms] · ['beacon', sel] a dot for manual mode only */
+const NEXT_M = '.msheet-o[aria-selected="true"] + .msheet-o';            /* next option in the mobile sheet */
+const PREV_M = '.msheet-o:has(+ .msheet-o[aria-selected="true"])';     /* previous option in the mobile sheet */
 const NAV_DEMO = {
-  d:[ ['tap','.sc-next'], ['wait',600], ['beacon','.sc-wtab'] ],
-  m:[ ['tap','.sc-wtab'], ['wait',650], ['tap','.msheet-o[aria-selected="true"] + .msheet-o'], ['wait',600], ['beacon','.sc-wtab'] ] };
+  d:[ ['tap','.sc-next'], ['wait',1600] ],
+  m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',NEXT_M], ['wait',1600] ] };
+const SEASON_DEMO = {
+  d:[ ['tap','.sc-season'], ['wait',1000], ['tap','.sc-season-wrap .sc-opt[aria-selected="true"] + .sc-opt'], ['wait',1600] ],
+  m:[ ['tap','.sc-season'], ['wait',1100], ['tap',NEXT_M], ['wait',1600] ] };
+const COMP_DEMO = {
+  d:[ ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1000], ['tap','.tm-dd[data-dd="comp"] .sc-opt:nth-child(3)'], ['wait',1600] ],
+  m:[ ['tap','.tm-dd[data-dd="comp"] .tm-dd-btn'], ['wait',1100], ['tap','.msheet-o:nth-child(3)'], ['wait',1600] ] };
 const TEAM_DEMO = {
-  d:[ ['swipe',1500], ['wait',700], ['top'], ['wait',500], ['beacon','.tm-dd[data-dd="comp"] .tm-dd-btn'] ],
-  m:[ ['swipe',1700], ['wait',700], ['top'], ['wait',500], ['beacon','.tm-dd[data-dd="comp"] .tm-dd-btn'] ] };
+  d:[ ['swipe',1500], ['wait',900], ['top'], ['beacon','.tm-dd[data-dd="comp"] .tm-dd-btn'] ],
+  m:[ ['swipe',1700], ['wait',900], ['top'], ['beacon','.tm-dd[data-dd="comp"] .tm-dd-btn'] ] };
+const ACTIONS_DEMO = {
+  d:[ ['point','.sc-card.is-ft .sc-watch'], ['point','.sc-card.is-time .sc-watch'], ['tap','.sc-card.is-time .sc-bell'], ['wait',1600] ],
+  m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-time .mt-watch'], ['tap','.mt.is-time .mt-bell'], ['wait',1600] ] };
+const STATES_DEMO = {
+  d:[ ['point','.sc-card.is-ft .sc-col-r'], ['point','.sc-card.is-live .sc-col-r'], ['point','.sc-card.is-time:has(.sc-partner) .sc-col-r'], ['point','.sc-card.is-time:not(:has(.sc-partner)) .sc-col-r'] ],
+  m:[ ['point','.mt.is-ft .mt-watch'], ['point','.mt.is-live .mt-watch'], ['point','.mt.is-time .mt-watch.is-partner'], ['point','.mt.is-time .mt-bell'] ] };
+const RESULT_DEMO = {   /* last matchweek is all results */
+  d:[ ['tap','.sc-prev'], ['wait',1200], ['point','.sc-card.is-ft .sc-score',0], ['point','.sc-card.is-ft .sc-score',1], ['point','.sc-card.is-ft .sc-score',2] ],
+  m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1200], ['point','.mt.is-ft .mt-teams',0], ['point','.mt.is-ft .mt-teams',1], ['point','.mt.is-ft .mt-teams',2] ] };
+const PREV_DEMO = {
+  d:[ ['tap','.f1-tab:not(.on)'], ['wait',1600] ],
+  m:[ ['tap','.f1-tab:not(.on)'], ['wait',1600] ] };
+const GP_DEMO = {
+  d:[ ['tap','.f1-gp'], ['wait',1000], ['tap','.f1-opt:has(+ .f1-opt[aria-selected="true"])'], ['wait',1600] ],
+  m:[ ['tap','.sc-comp[data-comp="f1"] .sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1600] ] };
+const SESSION_UP_DEMO = {
+  d:[ ['point','.f1-row.is-live'], ['point','.f1-row.is-time'] ],
+  m:[ ['point','.mt-f1.is-live'], ['point','.mt-f1.is-time'] ] };
+const SESSION_PREV_DEMO = {
+  d:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1-row',0], ['point','.f1-row',1] ],
+  m:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.mt-f1',0], ['point','.mt-f1',1] ] };
+const WEEKEND_DEMO = {
+  d:[ ['point','.f1-row .f1-t',0], ['point','.f1-row .f1-t',1], ['point','.f1-row .f1-t',2] ],
+  m:[ ['point','.mt-f1 .mt-f1-txt',0], ['point','.mt-f1 .mt-f1-txt',1], ['point','.mt-f1 .mt-f1-txt',2] ] };
 
 const GROUPS = [
  { id:'tvt', name:'Team vs team', sections:[
@@ -198,8 +238,8 @@ const GROUPS = [
      hyp:'Some competitions need extra filters, like season or competition, to help users find fixtures and results faster.',
      today:'The only control is a bar of months.',
      before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]], m:[[4,62.5,92,8]] } } ],
-     after:[ { label:'Season', q:'', hl:['.sc-season-wrap'], prep:'.sc-season' },
-             { label:'Competition', q:'team=manchester-city', hl:['.tm-dds'] } ] },
+     after:[ { label:'Season', q:'', hl:['.sc-season-wrap'], demo:SEASON_DEMO },
+             { label:'Competition', q:'team=manchester-city', hl:['.tm-dds'], demo:COMP_DEMO } ] },
    { id:'team', t:'Team page',
      hyp:'The team page shows the team’s whole season in one list, across all competitions, with a competition filter.',
      today:'Football teams show it by month. NFL, NHL and basketball teams have no fixtures at all, only video rails.',
@@ -213,18 +253,18 @@ const GROUPS = [
      today:'The reminder is on the far left and Watch is a thumbnail on the far right. The thumbnail repeats both crests and club colours, and cuts team names on mobile.',
      before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
                 hl:{ d:[[4.6,30,4.6,70],[86.4,30,9,70]], m:[[7.5,34.5,14,45],[36.5,39.5,22,28],[63.5,34.5,29.5,45]] } } ],
-     after:[ { label:'Premier League', q:'', hl:[['.sc-card .sc-col-r',6],['.mt .mt-watch',6]] } ] },
+     after:[ { label:'Premier League', q:'', hl:[['.sc-card .sc-col-r',6],['.mt .mt-watch',6]], demo:ACTIONS_DEMO } ] },
    { id:'states', t:'The row follows the match',
      hyp:'The row shows what you can do right now: Upcoming – time and reminder, Live – live status, score and Watch, FT – final score and Watch Replay, not on DAZN – where to watch it.',
      today:'The row looks the same before, during and after the match. A row without rights has no action and no explanation.',
      before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
                 hl:{ d:[[4.5,66.8,91,7]], m:[[4,82,92,10.8]] } } ],
-     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft','.sc-card.is-live','.sc-card.is-time:has(.sc-partner)','.mt.is-ft','.mt.is-live','.mt.is-time:has(.mt-watch.is-partner)'] } ] },
+     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft','.sc-card.is-live','.sc-card.is-time:has(.sc-partner)','.mt.is-ft','.mt.is-live','.mt.is-time:has(.mt-watch.is-partner)'], demo:STATES_DEMO } ] },
    { id:'result', t:'The result at a glance',
      hyp:'The result reads at a glance: the loser’s score is greyed.',
      today:'Both scores look the same.',
      before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[43.5,73,13,5.5]], m:[[83,80.5,9,9]] } } ],
-     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft .sc-score','.mt.is-ft .mt-teams'] } ] } ] } ] },
+     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft .sc-score','.mt.is-ft .mt-teams'], demo:RESULT_DEMO } ] } ] } ] },
 
  { id:'evt', name:'Event based', sections:[
   { name:'Navigation', topics:[
@@ -233,26 +273,26 @@ const GROUPS = [
      today:'Past events are not in the schedule. You have to go to another tab: Archive in F1.',
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 26 Nov 2026', d:'img/d-f1-sched.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[12.2,24.6,17.6,5]] } } ],
-     after:[ { label:'F1', q:'comp=f1', hl:['.f1-tabs'] } ] },
+     after:[ { label:'F1', q:'comp=f1', hl:['.f1-tabs'], demo:PREV_DEMO } ] },
    { id:'gp', t:'A filter for each sport',
      hyp:'Events need an extra filter for the sport, like a race weekend in F1.',
      today:'Every session is a separate card in one long feed, two race weekends in a row.',
      before:[ { label:'F1', src:'dazn.com (ES) · F1 · 26 Nov 2026', d:'img/d-f1-sched.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[4.5,32.8,75,28]] } } ],
-     after:[ { label:'F1', q:'comp=f1', hl:['.f1-gp-wrap','.sc-comp[data-comp="f1"] .sc-week'], prep:'.f1-gp, .sc-comp[data-comp="f1"] .sc-wtab' } ] } ] },
+     after:[ { label:'F1', q:'comp=f1', hl:['.f1-gp-wrap','.sc-comp[data-comp="f1"] .sc-week'], demo:GP_DEMO } ] } ] },
   { name:'Event card', topics:[
    { id:'session', t:'The card follows the session',
      hyp:'The card follows the session: reminder before, Watch and a live highlight during, Watch Replay after.',
      today:'Every card looks the same and has no Watch button.',
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[6.2,22,13.5,5.5],[6.2,51.8,13.5,5.5],[6.2,81.6,13.5,5.5]] } } ],
-     after:[ { label:'Upcoming', q:'comp=f1', hl:['.f1-row.is-live',['.f1-row.is-time',1],'.mt-f1.is-live',['.mt-f1.is-time',1]] },
-             { label:'Previous', q:'comp=f1', hl:[['.f1-row',2],['.mt-f1',2]], prep:'.f1-tab:not(.on)' } ] },
+     after:[ { label:'Upcoming', q:'comp=f1', hl:['.f1-row.is-live',['.f1-row.is-time',1],'.mt-f1.is-live',['.mt-f1.is-time',1]], demo:SESSION_UP_DEMO },
+             { label:'Previous', q:'comp=f1', hl:[['.f1-row',2],['.mt-f1',2]], demo:SESSION_PREV_DEMO } ] },
    { id:'weekend', t:'The whole event on one screen',
      hyp:'All sessions of an event fit on one screen: compact cards with the session type as a label (Race, Qualifying, Show).',
      today:'One large card fills the first screen, and the type is hidden in a long title.',
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[11.6,7,30.5,7.5],[11.6,36.8,30.5,7.5],[11.6,66.6,30.5,7.5]] } } ],
-     after:[ { label:'F1', q:'comp=f1', hl:[['.f1-row .f1-t',8],['.mt-f1 .mt-f1-txt',8]] } ] } ] } ] },
+     after:[ { label:'F1', q:'comp=f1', hl:[['.f1-row .f1-t',8],['.mt-f1 .mt-f1-txt',8]], demo:WEEKEND_DEMO } ] } ] } ] },
 ];
 
 /* ---------- helpers ---------- */
@@ -291,102 +331,140 @@ function shot(el, v, d){
 }
 
 /* ---------- after: live prototype ---------- */
-const CSS = '.dev-bar,.tm-dev{display:none!important}.dk-hl{outline:3px solid #FFFA00!important;outline-offset:4px;box-shadow:0 0 0 10px rgba(255,250,0,.18)!important}'
-  /* ghost touch: a finger-sized circle, a yellow ripple on press, a trail while dragging, a pulsing beacon at the end */
+/* .dk-hl: a quiet white frame, used only when Auto play is off on a look-only screen */
+const CSS = '.dev-bar,.tm-dev{display:none!important}.dk-hl{outline:2px solid rgba(255,255,255,.9)!important;outline-offset:4px;box-shadow:0 0 0 9px rgba(255,255,255,.12)!important}'
+  /* ghost touch: a finger-sized white circle, a white ripple on press, a trail while dragging */
   + '.dk-touch,.dk-ring,.dk-trail{position:fixed;left:0;top:0;z-index:2147483646;pointer-events:none}'
-  + '.dk-touch{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);border-radius:50%;background:rgba(255,255,255,.32);box-shadow:inset 0 0 0 2px rgba(255,255,255,.95),0 8px 24px rgba(0,0,0,.45);opacity:0}'
-  + '.dk-ring{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);border-radius:50%;box-shadow:inset 0 0 0 3px #FFFA00;opacity:0}'
+  + '.dk-touch{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);border-radius:50%;background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 2px rgba(255,255,255,.95),0 8px 24px rgba(0,0,0,.45);opacity:0}'
+  + '.dk-ring{width:var(--dk-s);height:var(--dk-s);margin:calc(var(--dk-s)/-2) 0 0 calc(var(--dk-s)/-2);border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9);opacity:0}'
   + '.dk-trail{width:var(--dk-s);margin-left:calc(var(--dk-s)/-2);border-radius:999px;z-index:2147483645}'
-  + '.dk-beacon{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#FFFA00;box-shadow:0 0 0 2px #111;pointer-events:none;z-index:50}'
-  + '.dk-beacon::after{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:inset 0 0 0 2px #FFFA00;animation:dkp 1.6s cubic-bezier(.2,.7,.2,1) infinite}'
+  /* beacon: where to click yourself, when Auto play is off */
+  + '.dk-beacon{position:absolute;top:-6px;right:-6px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.55);pointer-events:none;z-index:50}'
+  + '.dk-beacon::after{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;animation:dkp 1.8s cubic-bezier(.2,.7,.2,1) infinite}'
   + '@keyframes dkp{from{transform:scale(1);opacity:.95}to{transform:scale(3.4);opacity:0}}';
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
-function demoClean(doc){ doc.querySelectorAll('.dk-touch,.dk-ring,.dk-trail,.dk-beacon').forEach(e => e.remove()); }
+let AUTO = load('sdh-auto') !== 'off';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const isVis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+/* nth visible match of a selector inside the frame */
+function pickIn(doc, sel, n = 0){ try { return [...doc.querySelectorAll(sel)].filter(isVis)[n] || null; } catch(e) { return null; } }
+function beaconOn(doc, el){ if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; const b = doc.createElement('i'); b.className = 'dk-beacon'; el.appendChild(b); }
+function demoClean(doc){ doc.querySelectorAll('.dk-touch,.dk-ring,.dk-trail,.dk-beacon').forEach(e => e.remove()); doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl')); }
 function demoStop(fr){ if (fr._demo) fr._demo.stop = true; try { demoClean(fr.contentDocument); } catch(e) {} }
+
+/* plays the steps once; resolves true if it ran to the end */
 async function runDemo(fr, steps, d){
   demoStop(fr);
   const run = { stop:false }; fr._demo = run;
-  const doc = fr.contentDocument, win = fr.contentWindow;
-  const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-  const pick = sel => { try { return [...doc.querySelectorAll(sel)].find(vis); } catch(e) { return null; } };
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const doc = fr.contentDocument, win = fr.contentWindow, H = () => win.innerHeight;
+  const pick = (sel, n) => pickIn(doc, sel, n);
   const ease = t => 1 - Math.pow(1 - t, 3), inout = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
   const S = d === 'd' ? 64 : 46;
   doc.documentElement.style.setProperty('--dk-s', S + 'px');
-  const beacon = el => { if (getComputedStyle(el).position === 'static') el.style.position = 'relative'; const b = doc.createElement('i'); b.className = 'dk-beacon'; el.appendChild(b); };
-  if (RM.matches) { steps.filter(s => s[0] === 'beacon').forEach(s => { const el = pick(s[1]); if (el) beacon(el); }); return; }
-  /* bring the first target into the upper part of the screen, as the yellow frames did */
-  const first = steps.find(s => s[0] === 'tap' || s[0] === 'beacon'), fe = first && pick(first[1]);
-  if (fe && steps[0][0] !== 'swipe') { const top = fe.getBoundingClientRect().top; if (top > win.innerHeight * .55) { win.scrollTo(0, win.scrollY + top - win.innerHeight * .32); await sleep(120); } }
-  const dot = doc.createElement('i'); dot.className = 'dk-touch'; doc.body.appendChild(dot);
-  let x = 0, y = 0, k = 1, shown = false;
-  const put = () => { dot.style.transform = `translate(${x}px,${y}px) scale(${k})`; };
   /* the frame has its own clock: time it with the frame's performance.now(), not the deck's */
   const tween = (ms, f, curve = ease) => new Promise(res => { const P = win.performance, t0 = P.now();
     const tick = () => { if (run.stop) return res(); const t = Math.min(1, Math.max(0, (P.now() - t0) / ms)); f(curve(t)); t < 1 ? win.requestAnimationFrame(tick) : res(); };
     win.requestAnimationFrame(tick); });
-  const show = async (nx, ny) => { x = nx; y = ny; k = 1.15; put(); await tween(260, t => { dot.style.opacity = t; k = 1.15 - .15 * t; put(); }); shown = true; };
-  const move = async (nx, ny, ms = 650) => { const x0 = x, y0 = y; await tween(ms, t => { x = x0 + (nx - x0) * t; y = y0 + (ny - y0) * t; put(); }, inout); };
-  const press = async on => { const a = k, b = on ? .78 : 1; await tween(on ? 110 : 180, t => { k = a + (b - a) * t; put(); }); };
-  for (const [kind, arg] of steps) {
+  const scrollBy = (dy, ms) => { const s0 = win.scrollY; return tween(ms, t => win.scrollTo(0, s0 + dy * t), inout); };
+  /* keep the target in the upper-middle of the screen; menus scroll themselves */
+  const reveal = async el => { el.scrollIntoView({ block:'nearest' }); const r = el.getBoundingClientRect();
+    if (r.top < H() * .12 || r.bottom > H() * .86) await scrollBy(r.top - H() * .36, 900); };
+  const dot = doc.createElement('i'); dot.className = 'dk-touch'; doc.body.appendChild(dot);
+  let x = 0, y = 0, k = 1, shown = false;
+  const put = () => { dot.style.transform = `translate(${x}px,${y}px) scale(${k})`; };
+  /* the circle fades in and out softly: opacity with a slight grow / shrink */
+  /* opacity runs as a browser animation, so it stays smooth even when the script is busy */
+  const fade = (to, ms) => { const a = dot.animate([{ opacity:getComputedStyle(dot).opacity }, { opacity:to }], { duration:ms, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards' }); return a.finished.catch(() => {}); };
+  const show = async (nx, ny) => { x = nx; y = ny; k = .88; put(); const f = fade(1, 700); await tween(700, t => { k = .88 + .12 * t; put(); }, inout); await f; shown = true; };
+  const hide = async () => { if (!shown) return; const k0 = k, f = fade(0, 700); await tween(700, t => { k = k0 - .12 * t; put(); }, inout); await f; shown = false; };
+  const move = async (nx, ny, ms = 1000) => { const x0 = x, y0 = y; await tween(ms, t => { x = x0 + (nx - x0) * t; y = y0 + (ny - y0) * t; put(); }, inout); };
+  const press = async on => { const a = k, b = on ? .78 : 1; await tween(on ? 200 : 300, t => { k = a + (b - a) * t; put(); }); };
+  const ring = (tx, ty, from, to, ms) => { const r = doc.createElement('i'); r.className = 'dk-ring'; doc.body.appendChild(r);
+    r.animate([{ transform:`translate(${tx}px,${ty}px) scale(${from})`, opacity:1 }, { transform:`translate(${tx}px,${ty}px) scale(${to})`, opacity:0 }], { duration:ms, easing:'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => r.remove(); };
+  const goTo = async el => { await reveal(el); if (run.stop) return null;
+    const r = el.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+    if (!shown) await show(tx + S * 1.6, ty + S * 1.2);
+    await move(tx, ty); return [tx, ty]; };
+  for (const [kind, arg, n] of steps) {
     if (run.stop) break;
     if (kind === 'wait') await sleep(arg);
-    else if (kind === 'tap') {
-      const el = pick(arg); if (!el) break;
-      const r = el.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
-      if (!shown) await show(tx + S * 1.6, ty + S * 1.2);
-      await move(tx, ty); if (run.stop) break;
+    else if (kind === 'tap') {                    /* press it for real */
+      const el = pick(arg, n); if (!el) break;
+      const p = await goTo(el); if (!p || run.stop) break;
       await press(true); if (run.stop) break;
-      const ring = doc.createElement('i'); ring.className = 'dk-ring'; ring.style.transform = `translate(${tx}px,${ty}px)`; doc.body.appendChild(ring);
-      ring.animate([{ transform:`translate(${tx}px,${ty}px) scale(.7)`, opacity:1 }, { transform:`translate(${tx}px,${ty}px) scale(2.3)`, opacity:0 }], { duration:560, easing:'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => ring.remove();
+      ring(p[0], p[1], .7, 2.4, 800);
       el.click(); fr.dataset.dirty = '1';
       await press(false);
     }
-    else if (kind === 'swipe' || kind === 'top') {
-      const W = win.innerWidth, H = win.innerHeight, s0 = win.scrollY;
-      if (kind === 'top') { await tween(700, t => win.scrollTo(0, s0 * (1 - t)), inout); continue; }
-      const sx = W / 2 + (d === 'd' ? 220 : 60), ya = H * .74, yb = H * .30;
-      if (!shown) await show(sx, ya); else await move(sx, ya, 450);
+    else if (kind === 'point') {                  /* look here: hover and breathe, no press */
+      const el = pick(arg, n); if (!el) continue;
+      const p = await goTo(el); if (!p || run.stop) break;
+      ring(p[0], p[1], 1, 2.1, 1300);
+      await tween(1300, t => { k = 1 + .16 * Math.sin(Math.PI * t); put(); });
+    }
+    else if (kind === 'swipe') {                  /* finger drags up, the page scrolls down */
+      const W = win.innerWidth, sx = W / 2 + (d === 'd' ? 220 : 60), ya = H() * .74, yb = H() * .30, s0 = win.scrollY;
+      if (!shown) await show(sx, ya); else await move(sx, ya, 700);
       await press(true); if (run.stop) break;
       const trail = doc.createElement('i'); trail.className = 'dk-trail'; doc.body.appendChild(trail);
-      await tween(1100, t => { y = ya + (yb - ya) * t; put(); win.scrollTo(0, s0 + arg * t);
-        trail.style.transform = `translate(${sx}px,${y}px)`; trail.style.height = (ya - y) + 'px';
-        trail.style.background = 'linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,0))'; }, inout);
+      trail.style.background = 'linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,0))';
+      await tween(1900, t => { y = ya + (yb - ya) * t; put(); win.scrollTo(0, s0 + arg * t);
+        trail.style.transform = `translate(${sx}px,${y}px)`; trail.style.height = (ya - y) + 'px'; }, inout);
       fr.dataset.dirty = '1';
-      trail.animate([{ opacity:1 }, { opacity:0 }], { duration:300, fill:'forwards' }).onfinish = () => trail.remove();
-      /* finger lifted: the circle leaves with the trail */
-      await tween(300, t => { k = .78 + .3 * t; put(); dot.style.opacity = 1 - t; }); shown = false;
+      trail.animate([{ opacity:1 }, { opacity:0 }], { duration:700, fill:'forwards' }).onfinish = () => trail.remove();
+      /* finger lifted: the circle leaves softly with the trail */
+      await press(false); await hide();
     }
-    else if (kind === 'beacon') {
-      const el = pick(arg); if (!el) continue;
-      if (shown) { await tween(260, t => { dot.style.opacity = 1 - t; }); shown = false; }
-      beacon(el);
-    }
+    else if (kind === 'top') await scrollBy(-win.scrollY, 1200);
+    /* 'beacon' steps are hints for manual mode only */
   }
-  if (shown && !run.stop) await tween(260, t => { dot.style.opacity = 1 - t; });
+  await hide();
   dot.remove();
+  return !run.stop;
 }
+
+/* Auto play: play, pause 2 s, reset the screen, play again */
+async function loopDemo(fr, v, d){
+  const ok = await runDemo(fr, v.demo[d], d), run = fr._demo;
+  if (!ok || !AUTO) return;
+  await sleep(2000);
+  if (run.stop || !AUTO || fr._demo !== run) return;
+  if (fr.dataset.dirty) {                         /* the demo changed the screen: reload it under a short fade */
+    fr.style.opacity = 0; await sleep(320);
+    if (run.stop || !AUTO) { fr.style.opacity = ''; return; }
+    delete fr.dataset.dirty;
+    fr.onload = () => setTimeout(() => decorate(fr, v, d), 350);
+    fr.contentWindow.location.reload();
+  } else loopDemo(fr, v, d);
+}
+
+/* Auto play off: dots on what you can press; a quiet frame on what you only look at */
+function hints(fr, v, d){
+  const doc = fr.contentDocument, win = fr.contentWindow, demo = v.demo && v.demo[d];
+  const targets = [];
+  if (demo) demo.forEach(([kind, sel, n]) => { if (kind === 'tap' || kind === 'beacon') { const el = pickIn(doc, sel, n); if (el && !targets.includes(el)) targets.push(el); } });
+  if (targets.length) targets.forEach(el => beaconOn(doc, el));
+  else (v.hl || []).forEach(h => { const [sel, n] = Array.isArray(h) ? h : [h, 1];
+    let list = []; try { list = [...doc.querySelectorAll(sel)].filter(isVis); } catch(e) {}
+    list.slice(0, n).forEach(e => { e.classList.add('dk-hl'); targets.push(e); }); });
+  if (targets.length) { const top = Math.min(...targets.map(e => e.getBoundingClientRect().top));
+    if (top > win.innerHeight * .55) win.scrollTo(0, win.scrollY + top - win.innerHeight * .32); }
+}
+
 function frameUrl(v){ return STAND + '?embed' + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
 function decorate(fr, v, d){
   let doc; try { doc = fr.contentDocument; } catch(e) { return; }
   if (!doc || !doc.body) return;
+  fr.style.opacity = '';
   if (!doc.getElementById('dk-css')) { const s = doc.createElement('style'); s.id = 'dk-css'; s.textContent = CSS; doc.head.appendChild(s);
-    doc.addEventListener('pointerdown', () => { fr.dataset.dirty = '1'; demoStop(fr); doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl')); }, true); }
+    /* a real click in the prototype hands it over to the viewer: Auto play goes off */
+    doc.addEventListener('pointerdown', () => { fr.dataset.dirty = '1'; demoStop(fr); if (AUTO) setAuto(false, true); }, true); }
   demoStop(fr);
-  doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl'));
-  const win = fr.contentWindow, vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-  if (v.prep) { const p = [...doc.querySelectorAll(v.prep)].find(vis); if (p) { p.click(); fr.dataset.dirty = '1'; } }
-  const demo = v.demo && v.demo[d];
-  if (demo) { setTimeout(() => runDemo(fr, demo, d), 600); return; }
-  setTimeout(() => {
-    const hits = [];
-    (v.hl || []).forEach(h => { const [sel, n] = Array.isArray(h) ? h : [h, 1];
-      let list = []; try { list = [...doc.querySelectorAll(sel)].filter(vis); } catch(e) {}
-      list.slice(0, n).forEach(e => { e.classList.add('dk-hl'); hits.push(e); }); });
-    if (hits.length && !v.prep) { const y = Math.min(...hits.map(e => e.getBoundingClientRect().top)) + win.scrollY;
-      if (y > win.innerHeight * .6) win.scrollTo({ top: y - win.innerHeight * .3 }); }
-  }, v.prep ? 250 : 60);
+  if (v.prep) { const p = pickIn(doc, v.prep); if (p) { p.click(); fr.dataset.dirty = '1'; } }
+  const tok = fr._tok = {};
+  if (v.demo && v.demo[d] && AUTO && !RM.matches) setTimeout(() => { if (fr._tok === tok) loopDemo(fr, v, d); }, 700);
+  else setTimeout(() => hints(fr, v, d), v.prep ? 250 : 60);
 }
 function live(fr, wrap, v, d){
   const empty = wrap.querySelector('.empty');
@@ -425,7 +503,6 @@ function render(){
   document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x.dataset.d === dev));
   $('#ba').style.visibility = dev === 'd' ? 'visible' : 'hidden';
   $('#open').hidden = !a || dev === 'm' || side === 'before';
-  $('#replay').hidden = !(a && a.demo) || (dev === 'd' && side === 'before');
   $('#open').href = a ? openUrl(a) : STAND;
   if (dev === 'd') {
     document.querySelectorAll('.view.d .pane').forEach(p => p.classList.toggle('on', p.dataset.side === side));
@@ -443,6 +520,13 @@ function render(){
 function setTopic(i){ cur = (i + ALL.length) % ALL.length; vb = 0; va = 0; renderSide(); render(); store('sdh-topic', ALL[cur].id); history.replaceState(null, '', '#' + ALL[cur].id); }
 function setSide(s){ side = s; store('sdh-side', s); render(); }
 function setDev(d){ dev = d; store('sdh-dev', d); render(); }
+/* fromFrame: the viewer clicked inside the prototype; leave the screen as it is */
+function setAuto(on, fromFrame){
+  AUTO = on; store('sdh-auto', on ? 'on' : 'off'); $('#auto').setAttribute('aria-pressed', String(on));
+  if (fromFrame) return;
+  ['#fD','#fM'].forEach(s => { const fr = $(s); demoStop(fr); fr.dataset.dirty = '1'; });
+  render();
+}
 
 document.addEventListener('click', e => {
   const tp = e.target.closest('.tp'); if (tp) return setTopic(+tp.dataset.i);
@@ -450,7 +534,7 @@ document.addEventListener('click', e => {
   const c = e.target.closest('.chip'); if (c) { if (c.dataset.kind === 'before') vb = +c.dataset.v; else va = +c.dataset.v; return render(); }
   const s = e.target.closest('#ba button'); if (s) return setSide(s.dataset.s);
   const d = e.target.closest('#dev button'); if (d) return setDev(d.dataset.d);
-  if (e.target.closest('#replay')) { const fr = dev === 'd' ? $('#fD') : $('#fM'); fr.dataset.dirty = '1'; return render(); }
+  if (e.target.closest('#auto')) return setAuto(!AUTO);
 });
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -459,6 +543,7 @@ addEventListener('keydown', e => {
   else if (e.key === ' ') { if (dev === 'd') setSide(side === 'before' ? 'after' : 'before'); e.preventDefault(); }
   else if (e.key === 'd' || e.key === 'D') setDev('d');
   else if (e.key === 'm' || e.key === 'M') setDev('m');
+  else if (e.key === 'a' || e.key === 'A') setAuto(!AUTO);
 });
 
 /* drag to scroll a screenshot */
@@ -475,6 +560,7 @@ addEventListener('resize', fit); fit();
 
 side = load('sdh-side') === 'after' ? 'after' : 'before';
 dev = load('sdh-dev') === 'm' ? 'm' : 'd';
+$('#auto').setAttribute('aria-pressed', String(AUTO));
 const want = location.hash.slice(1) || load('sdh-topic');
 const start = ALL.findIndex(t => t.id === want);
 setTopic(start >= 0 ? start : 0);
