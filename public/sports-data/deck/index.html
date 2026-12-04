@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Schedule Hypotheses</title>
+<script>/* relative paths need a trailing slash: /sports-data/deck → /sports-data/deck/ */
+if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+<style>
+@font-face{font-family:"DAZN Oscine";font-weight:400;src:url("../../assets/fonts/DAZN-Oscine-Regular.woff2") format("woff2")}
+@font-face{font-family:"DAZN Oscine";font-weight:700;src:url("../../assets/fonts/DAZN-Oscine-Bold.woff2") format("woff2")}
+:root{--bg:#F4F2F6;--ink:#111;--mute:#6B6B6B;--soft:#9A969F;--hair:rgba(17,17,17,.12);--hair2:rgba(17,17,17,.22);--yellow:#FFFA00;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#E9E8EC;font-family:"DAZN Oscine","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit}
+
+/* 1920×1080 stage, scaled to the window */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;
+  background:radial-gradient(1100px 820px at 78% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),linear-gradient(100deg,#ECEBEF 0%,#F2F1F4 45%,#E4E3E8 100%)}
+#logo{position:absolute;left:72px;bottom:48px;width:44px;opacity:.9}
+.hint-keys{position:absolute;left:140px;bottom:56px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
+
+/* group switch = title */
+.groups{position:absolute;left:72px;top:48px;display:flex;gap:40px;align-items:baseline}
+.grp{all:unset;cursor:pointer;font-size:64px;font-weight:700;line-height:1.05;letter-spacing:-.02em;color:rgba(17,17,17,.22);transition:color .3s}
+.grp:hover{color:rgba(17,17,17,.45)}
+.grp.on{color:var(--ink)}
+.grp.on span{background:linear-gradient(transparent 72%,var(--yellow) 72%)}
+
+/* left column */
+.side{position:absolute;left:72px;top:160px;width:476px;bottom:110px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+.k{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding-left:10px;margin-bottom:8px}
+.k::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 1.5px var(--ink) inset;flex:none}
+.topics{display:flex;flex-direction:column;gap:2px;margin-left:-4px}
+.tp{all:unset;box-sizing:border-box;display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start;padding:10px 16px 10px 12px;border-radius:16px;cursor:pointer;transition:background .45s var(--ease),box-shadow .45s var(--ease)}
+.tp .n{width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--hair2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink);transition:background .4s var(--ease),color .4s var(--ease)}
+.tp .t{display:flex;flex-direction:column;line-height:1.2;padding-top:5px}
+.tp b{font-size:19px;font-weight:700;color:var(--mute);transition:color .3s}
+.tp .x{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .4s var(--ease),margin .5s var(--ease)}
+.tp .x>div{min-height:0;overflow:hidden}
+.tp .x p{margin:0;font-size:15.5px;line-height:1.42;color:var(--ink)}
+.tp .x p.today{margin-top:8px;color:var(--mute)}
+.tp .x p.today::before{content:"Today";display:inline-block;margin-right:8px;padding:2px 8px;border-radius:999px;background:rgba(17,17,17,.08);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transform:translateY(-1px)}
+.tp:hover b{color:var(--ink)}
+.tp.on{background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px var(--hair),0 1px 0 rgba(255,255,255,.8) inset}
+.tp.on .n{background:var(--ink);color:#fff;box-shadow:none}
+.tp.on b{color:var(--ink)}
+.tp.on .x{grid-template-rows:1fr;opacity:1;margin-top:8px}
+
+/* main */
+.main{position:absolute;left:600px;right:72px;top:136px;bottom:40px}
+.bar{display:flex;align-items:center;gap:16px;height:48px;margin-bottom:16px}
+.bar .sp{flex:1}
+.seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:rgba(17,17,17,.06);box-shadow:inset 0 0 0 1px rgba(17,17,17,.06)}
+.seg button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:15px;font-weight:700;color:var(--mute);user-select:none}
+.seg button svg{width:16px;height:16px}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(17,17,17,.14),inset 0 0 0 1px rgba(17,17,17,.08)}
+#ba button.on[data-s="after"]{background:var(--ink);color:#fff;box-shadow:inset 0 -3px 0 var(--yellow)}
+.open{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:700;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2)}
+.open:hover{background:#fff}
+
+/* side header: caption + variant chips */
+.sh{display:flex;align-items:center;gap:12px;min-width:0}
+.cap{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;white-space:nowrap}
+.cap small{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--hair2);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cap.after small{background:var(--ink);color:#fff;box-shadow:inset 0 -3px 0 var(--yellow)}
+.cap em{font-style:normal;font-size:15px;font-weight:400;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:nowrap}
+.chip{all:unset;cursor:pointer;height:30px;padding:0 13px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mute);box-shadow:inset 0 0 0 1px var(--hair);display:inline-flex;align-items:center;white-space:nowrap}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;box-shadow:none}
+
+/* screens */
+.view{display:none}
+#stage[data-dev="d"] .view.d{display:block}
+#stage[data-dev="m"] .view.m{display:flex}
+.browser{width:1248px;border-radius:14px;overflow:hidden;background:#0c0f12;box-shadow:0 34px 70px -30px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.12)}
+.browser .bb{height:32px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#ececef}
+.browser .bb i{width:10px;height:10px;border-radius:50%;background:#d4d4d8}
+.browser .bb i:nth-child(1){background:#ff5f57}.browser .bb i:nth-child(2){background:#febc2e}.browser .bb i:nth-child(3){background:#28c840}
+.browser .bb span{margin-left:14px;flex:1;max-width:420px;height:20px;border-radius:6px;background:#fff;font-size:12px;line-height:20px;padding:0 10px;color:#777;overflow:hidden;white-space:nowrap}
+.scr{position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:#0c0f12}
+.scr::-webkit-scrollbar{display:none}
+.browser .scr{height:780px}
+.shot{position:relative}
+.shot img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.hl{position:absolute;border-radius:14px;box-shadow:0 0 0 3px var(--yellow),0 0 0 9px rgba(255,250,0,.22);pointer-events:none;animation:hl 1.6s var(--ease) both}
+@keyframes hl{0%{opacity:0;transform:scale(1.04)}30%{opacity:1;transform:none}100%{opacity:1}}
+.live{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#0c0f12}
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:40px;color:rgba(255,255,255,.55)}
+.empty[hidden],.live[hidden]{display:none}
+.empty b{font-size:22px;color:#fff}
+.empty span{font-size:16px;max-width:520px;line-height:1.45}
+.pane{display:none;flex-direction:column;gap:12px}
+.pane.on{display:flex}
+#stage[data-dev="d"] .view.d .pane{animation:in .45s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* phones side by side */
+.view.m{gap:72px;justify-content:center;align-items:flex-start}
+.view.m .pane{display:flex;align-items:flex-start}
+.phone{position:relative;width:372px;height:780px;border-radius:50px;padding:11px;background:#111;box-shadow:0 30px 60px -28px rgba(0,0,0,.6),inset 0 0 0 2px #2b2b2b}
+.phone .scr{width:350px;height:758px;border-radius:40px}
+.phone::after{content:"";position:absolute;top:21px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:14px;background:#000;z-index:3;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hl,#stage[data-dev="d"] .view.d .pane,.tp .x{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" data-dev="d">
+  <div class="groups" id="groups"></div>
+  <aside class="side" id="side"></aside>
+
+  <div class="main">
+    <div class="bar">
+      <div class="sh" id="shD"></div>
+      <div class="sp"></div>
+      <div class="seg" id="ba">
+        <button type="button" data-s="before">Before</button>
+        <button type="button" data-s="after">After</button>
+      </div>
+      <div class="seg" id="dev">
+        <button type="button" data-d="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button>
+        <button type="button" data-d="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobile</button>
+      </div>
+      <a class="open" id="open" target="_blank" rel="noopener">Open prototype ↗</a>
+    </div>
+
+    <div class="view d">
+      <div class="browser"><div class="bb"><i></i><i></i><i></i><span id="url"></span></div>
+        <div class="pane" data-side="before"><div class="scr" id="dBefore"></div></div>
+        <div class="pane" data-side="after"><div class="scr" id="dAfter"><iframe class="live" id="fD" title="Prototype, desktop" width="1440" height="900"></iframe><div class="empty" hidden></div></div></div>
+      </div>
+    </div>
+
+    <div class="view m">
+      <div class="pane" data-side="before"><div class="sh" id="shMB"></div><div class="phone"><div class="scr" id="mBefore"></div></div></div>
+      <div class="pane" data-side="after"><div class="sh" id="shMA"></div><div class="phone"><div class="scr" id="mAfter"><iframe class="live" id="fM" title="Prototype, mobile" width="375" height="812"></iframe><div class="empty" hidden></div></div></div></div>
+    </div>
+  </div>
+
+  <img id="logo" src="img/logo.svg" alt="DAZN">
+  <div class="hint-keys">← → hypothesis · Space before / after · D / M device</div>
+</div>
+
+<script>
+/* ---------------------------------------------------------------
+   Content. Texts follow the Figma frame «Hypothesis» (Schedule 3.0).
+   before: production screenshots (dazn.com, 2 Dec 2026 unless noted).
+     hl: highlight boxes in % of the image [x, y, w, h].
+   after: the live prototype. q = URL query, hl = CSS selectors
+     ([selector, how many]), prep = what to open first.
+   --------------------------------------------------------------- */
+const GROUPS = [
+ { id:'tvt', name:'Team vs team', sections:[
+  { name:'Navigation', topics:[
+   { id:'nav', t:'One navigation',
+     hyp:'One navigation for all team vs team fixtures, with the unit of the sport: matchweek, week or day.',
+     today:'Four different ones: by month in football, days with a month picker in basketball, days with a calendar in NRL, video rails by week in NFL.',
+     before:[
+      { label:'Football', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]], m:[[4,62.5,92,8]] } },
+      { label:'Basketball', src:'dazn.com · Basketball Champions League', d:'img/d-bcl-01.jpg', m:'img/m-bcl-01.jpg', hl:{ d:[[5,61,90,7]] } },
+      { label:'NRL', src:'dazn.com · NRL', d:'img/d-nrl-01.jpg', m:'img/m-nrl-01.jpg', hl:{ d:[[4.5,55.5,91,5.6]] } },
+      { label:'NFL', src:'dazn.com · NFL Game Pass', d:'img/d-nflg-01.jpg', m:'img/m-nflg-01.jpg', hl:{ d:[[12.3,48.3,17.4,4],[4.5,56,91,30]] } } ],
+     after:[
+      { label:'Premier League', q:'', hl:['.sc-week'] },
+      { label:'NFL', q:'comp=nfl', hl:['.sc-week'] },
+      { label:'NBA', q:'comp=nba', hl:['.sc-week'] },
+      { label:'NHL', q:'comp=nhl', hl:['.sc-week'] } ] },
+   { id:'knockout', t:'Knockouts inside Fixtures',
+     hyp:'No separate tabs for the regular season and the knockout phase. Knockouts become another view inside the Fixtures tab once they start.',
+     before:[], after:[],
+     emptyBefore:'No production capture for this one yet.',
+     emptyAfter:'The knockout view is not on the prototype yet.' },
+   { id:'filters', t:'Extra filters',
+     hyp:'Some competitions need extra filters, like season or competition, to help users find fixtures and results faster.',
+     today:'The only control is a bar of months.',
+     before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]], m:[[4,62.5,92,8]] } } ],
+     after:[ { label:'Season', q:'', hl:['.sc-season-wrap'], prep:'.sc-season' },
+             { label:'Competition', q:'team=manchester-city', hl:['.tm-dds'] } ] },
+   { id:'team', t:'Team page',
+     hyp:'The team page shows the team’s whole season in one list, across all competitions, with a competition filter.',
+     today:'Football teams show it by month. NFL, NHL and basketball teams have no fixtures at all, only video rails.',
+     before:[
+      { label:'Manchester City', src:'dazn.com · Manchester City', d:'img/d-mci-01.jpg', m:'img/m-mci-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]] } },
+      { label:'Toronto Maple Leafs', src:'dazn.com · Toronto Maple Leafs', d:'img/d-tor-02.jpg', m:'img/m-tor-02.jpg', hl:{ d:[[4.5,10,91,27]] } } ],
+     after:[ { label:'Manchester City', q:'team=manchester-city', hl:['.tm-dds','.tm-gh'] } ] } ] },
+  { name:'Fixture component', topics:[
+   { id:'actions', t:'Actions on the right',
+     hyp:'All actions sit together on the right as one clear button.',
+     today:'The reminder is on the far left and Watch is a thumbnail on the far right. The thumbnail repeats both crests and club colours, and cuts team names on mobile.',
+     before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
+                hl:{ d:[[4.6,30,4.6,70],[86.4,30,9,70]], m:[[7.5,34.5,14,45],[36.5,39.5,22,28],[63.5,34.5,29.5,45]] } } ],
+     after:[ { label:'Premier League', q:'', hl:[['.sc-card .sc-col-r',6],['.mt .mt-watch',6]] } ] },
+   { id:'states', t:'The row follows the match',
+     hyp:'The row shows what you can do right now: Upcoming – time and reminder, Live – live status, score and Watch, FT – final score and Watch Replay, not on DAZN – where to watch it.',
+     today:'The row looks the same before, during and after the match. A row without rights has no action and no explanation.',
+     before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
+                hl:{ d:[[4.5,66.8,91,7]], m:[[4,82,92,10.8]] } } ],
+     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft','.sc-card.is-live','.sc-card.is-time:has(.sc-partner)','.mt.is-ft','.mt.is-live','.mt.is-time:has(.mt-watch.is-partner)'] } ] },
+   { id:'result', t:'The result at a glance',
+     hyp:'The result reads at a glance: the loser’s score is greyed.',
+     today:'Both scores look the same.',
+     before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[43.5,73,13,5.5]], m:[[83,80.5,9,9]] } } ],
+     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft .sc-score','.mt.is-ft .mt-teams'] } ] } ] } ] },
+
+ { id:'evt', name:'Event based', sections:[
+  { name:'Navigation', topics:[
+   { id:'prev', t:'Upcoming / Previous',
+     hyp:'Events are navigated by date, with an Upcoming / Previous switcher.',
+     today:'Past events are not in the schedule. You have to go to another tab: Previous Events in boxing, Archive in F1.',
+     before:[
+      { label:'Boxing', src:'dazn.com · Boxing', d:'img/d-box-01.jpg', m:'img/m-box-01.jpg', hl:{ d:[[12.3,48.3,12.7,4],[61.1,48.3,12.1,4]] } },
+      { label:'F1', src:'dazn.com (ES) · F1 · 26 Nov 2026', d:'img/d-f1-sched.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[12.2,24.6,17.6,5]] } } ],
+     after:[ { label:'F1', q:'comp=f1', hl:['.f1-tabs'] } ] },
+   { id:'gp', t:'A filter for each sport',
+     hyp:'Events need an extra filter for the sport: a fight card in boxing, a race weekend in F1.',
+     today:'Every session is a separate card in one long feed, two race weekends in a row.',
+     before:[ { label:'F1', src:'dazn.com (ES) · F1 · 26 Nov 2026', d:'img/d-f1-sched.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[4.5,32.8,75,28]] } } ],
+     after:[ { label:'F1', q:'comp=f1', hl:['.f1-gp-wrap','.sc-comp[data-comp="f1"] .sc-week'], prep:'.f1-gp, .sc-comp[data-comp="f1"] .sc-wtab' } ] } ] },
+  { name:'Event card', topics:[
+   { id:'session', t:'The card follows the session',
+     hyp:'The card follows the session: reminder before, Watch and a live highlight during, Watch Replay after.',
+     today:'Every card looks the same and has no Watch button.',
+     before:[
+      { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[6.2,22,13.5,5.5],[6.2,51.8,13.5,5.5],[6.2,81.6,13.5,5.5]] } },
+      { label:'Boxing', src:'dazn.com · Boxing', d:'img/d-box-02.jpg', m:'img/m-box-02.jpg', hl:{ d:[[6.4,34.8,20.4,4.5],[6.4,59.6,20.4,4.5],[6.4,84.4,20.4,4.5]] } } ],
+     after:[ { label:'Upcoming', q:'comp=f1', hl:['.f1-row.is-live',['.f1-row.is-time',1],'.mt-f1.is-live',['.mt-f1.is-time',1]] },
+             { label:'Previous', q:'comp=f1', hl:[['.f1-row',2],['.mt-f1',2]], prep:'.f1-tab:not(.on)' } ] },
+   { id:'weekend', t:'The whole event on one screen',
+     hyp:'All sessions of an event fit on one screen: compact cards with the session type as a label (Race, Qualifying, Show).',
+     today:'One large card fills the first screen, and the type is hidden in a long title.',
+     before:[
+      { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[11.6,7,30.5,7.5],[11.6,36.8,30.5,7.5],[11.6,66.6,30.5,7.5]] } },
+      { label:'Boxing', src:'dazn.com · Boxing', d:'img/d-box-02.jpg', m:'img/m-box-02.jpg', hl:{ d:[[4.5,17.8,75,23]] } } ],
+     after:[ { label:'F1', q:'comp=f1', hl:[['.f1-row .f1-t',8],['.mt-f1 .mt-f1-txt',8]] } ] } ] } ] },
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const store = (k,v) => { try{ localStorage.setItem(k,v) }catch(e){} };
+const load = k => { try{ return localStorage.getItem(k) }catch(e){ return null } };
+const STAND = location.pathname.includes('/sports-data/') ? '../index.html' : '../../stand/standings-scroll.html';
+const ALL = []; GROUPS.forEach((g,gi) => g.sections.forEach(s => s.topics.forEach(t => { t.g = gi; ALL.push(t); })));
+
+const stage = $('#stage');
+let cur = 0, side = 'before', dev = 'd', vb = 0, va = 0, scale = 1;
+
+/* ---------- left column ---------- */
+$('#groups').innerHTML = GROUPS.map((g,i) => `<button type="button" class="grp" data-g="${i}"><span>${esc(g.name)}</span></button>`).join('');
+function renderSide(){
+  const g = GROUPS[ALL[cur].g];
+  let n = 0;
+  $('#side').innerHTML = g.sections.map(s => `<div><div class="k">${esc(s.name)}</div><div class="topics">${
+    s.topics.map(t => { n++; const i = ALL.indexOf(t);
+      return `<button type="button" class="tp${i===cur?' on':''}" data-i="${i}"><div class="n">${pad(n)}</div><div class="t"><b>${esc(t.t)}</b><div class="x"><div><p>${esc(t.hyp)}</p>${t.today?`<p class="today">${esc(t.today)}</p>`:''}</div></div></div></button>`; }).join('')
+  }</div></div>`).join('');
+  document.querySelectorAll('.grp').forEach(b => b.classList.toggle('on', +b.dataset.g === ALL[cur].g));
+}
+
+/* ---------- before: screenshots ---------- */
+function shot(el, v, d){
+  el.scrollTop = 0;
+  if (!v || !v[d]) { el.innerHTML = `<div class="empty"><b>Production</b><span>${esc(ALL[cur].emptyBefore || 'No capture for this view.')}</span></div>`; return; }
+  const boxes = (v.hl && v.hl[d]) || [];
+  el.innerHTML = `<div class="shot"><img src="${v[d]}" alt="${esc(v.src)}" draggable="false">${boxes.map(b => `<i class="hl" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></i>`).join('')}</div>`;
+  const img = el.querySelector('img');
+  const go = () => { if (!boxes.length) return; const top = Math.min(...boxes.map(b => b[1])) / 100 * img.offsetHeight; el.scrollTop = Math.max(0, top - el.clientHeight * .28); };
+  img.complete ? go() : img.addEventListener('load', go, { once:true });
+}
+
+/* ---------- after: live prototype ---------- */
+const CSS = '.dev-bar,.tm-dev{display:none!important}.dk-hl{outline:3px solid #FFFA00!important;outline-offset:4px;box-shadow:0 0 0 10px rgba(255,250,0,.18)!important}';
+function frameUrl(v){ return STAND + '?embed' + (v.q ? '&' + v.q : ''); }
+function decorate(fr, v, d){
+  let doc; try { doc = fr.contentDocument; } catch(e) { return; }
+  if (!doc || !doc.body) return;
+  if (!doc.getElementById('dk-css')) { const s = doc.createElement('style'); s.id = 'dk-css'; s.textContent = CSS; doc.head.appendChild(s);
+    doc.addEventListener('pointerdown', () => { fr.dataset.dirty = '1'; doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl')); }, true); }
+  doc.querySelectorAll('.dk-hl').forEach(e => e.classList.remove('dk-hl'));
+  const win = fr.contentWindow, vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  if (v.prep) { const p = [...doc.querySelectorAll(v.prep)].find(vis); if (p) { p.click(); fr.dataset.dirty = '1'; } }
+  setTimeout(() => {
+    const hits = [];
+    (v.hl || []).forEach(h => { const [sel, n] = Array.isArray(h) ? h : [h, 1];
+      let list = []; try { list = [...doc.querySelectorAll(sel)].filter(vis); } catch(e) {}
+      list.slice(0, n).forEach(e => { e.classList.add('dk-hl'); hits.push(e); }); });
+    if (hits.length && !v.prep) { const y = Math.min(...hits.map(e => e.getBoundingClientRect().top)) + win.scrollY;
+      if (y > win.innerHeight * .6) win.scrollTo({ top: y - win.innerHeight * .3 }); }
+  }, v.prep ? 250 : 60);
+}
+function live(fr, wrap, v, d){
+  const empty = wrap.querySelector('.empty');
+  if (!v) { fr.hidden = true; empty.hidden = false; empty.innerHTML = `<b>Prototype</b><span>${esc(ALL[cur].emptyAfter || 'Not on the prototype yet.')}</span>`; return; }
+  fr.hidden = false; empty.hidden = true;
+  const url = frameUrl(v);
+  /* reload when the page differs, or when it was changed by a click or a prep step */
+  if (fr.dataset.url !== url || fr.dataset.dirty) {
+    fr.dataset.url = url; delete fr.dataset.dirty;
+    fr.onload = () => setTimeout(() => decorate(fr, v, d), 350);
+    fr.src = url;
+  } else { try { fr.contentWindow.scrollTo(0, 0); } catch(e) {} decorate(fr, v, d); }
+}
+function fitFrames(){
+  const fd = $('#fD'), w = $('#dAfter').clientWidth || 1248;
+  fd.style.transform = `scale(${w / 1440})`;
+  const fm = $('#fM'), wm = $('#mAfter').clientWidth || 350;
+  fm.style.transform = `scale(${wm / 375})`; fm.style.height = (758 / (wm / 375)) + 'px';
+}
+
+/* ---------- headers with chips ---------- */
+function header(kind, list, idx, where){
+  const v = list[idx];
+  const cap = kind === 'before'
+    ? `<div class="cap"><small>Before</small>${v ? `<em>${esc(v.src)}</em>` : '<em>Production</em>'}</div>`
+    : `<div class="cap after"><small>After</small><em>Prototype · try it</em></div>`;
+  const chips = list.length > 1 ? `<div class="chips">${list.map((x,i) => `<button type="button" class="chip${i===idx?' on':''}" data-kind="${kind}" data-v="${i}">${esc(x.label)}</button>`).join('')}</div>` : '';
+  return cap + chips;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const t = ALL[cur], b = t.before[vb], a = t.after[va];
+  stage.dataset.dev = dev;
+  document.querySelectorAll('#ba button').forEach(x => x.classList.toggle('on', x.dataset.s === side));
+  document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x.dataset.d === dev));
+  $('#ba').style.visibility = dev === 'd' ? 'visible' : 'hidden';
+  $('#open').href = a ? frameUrl(a).replace('?embed&', '?').replace('?embed', '') : STAND;
+  if (dev === 'd') {
+    document.querySelectorAll('.view.d .pane').forEach(p => p.classList.toggle('on', p.dataset.side === side));
+    $('#shD').innerHTML = side === 'before' ? header('before', t.before, vb) : header('after', t.after, va);
+    $('#url').textContent = side === 'before' ? (b ? 'dazn.com' : '') : 'prototype · Sports Data';
+    if (side === 'before') shot($('#dBefore'), b, 'd'); else live($('#fD'), $('#dAfter'), a, 'd');
+  } else {
+    $('#shD').innerHTML = '';
+    $('#shMB').innerHTML = header('before', t.before, vb);
+    $('#shMA').innerHTML = header('after', t.after, va);
+    shot($('#mBefore'), b, 'm'); live($('#fM'), $('#mAfter'), a, 'm');
+  }
+  fitFrames();
+}
+function setTopic(i){ cur = (i + ALL.length) % ALL.length; vb = 0; va = 0; renderSide(); render(); store('sdh-topic', ALL[cur].id); history.replaceState(null, '', '#' + ALL[cur].id); }
+function setSide(s){ side = s; store('sdh-side', s); render(); }
+function setDev(d){ dev = d; store('sdh-dev', d); render(); }
+
+document.addEventListener('click', e => {
+  const tp = e.target.closest('.tp'); if (tp) return setTopic(+tp.dataset.i);
+  const g = e.target.closest('.grp'); if (g) return setTopic(ALL.findIndex(t => t.g === +g.dataset.g));
+  const c = e.target.closest('.chip'); if (c) { if (c.dataset.kind === 'before') vb = +c.dataset.v; else va = +c.dataset.v; return render(); }
+  const s = e.target.closest('#ba button'); if (s) return setSide(s.dataset.s);
+  const d = e.target.closest('#dev button'); if (d) return setDev(d.dataset.d);
+});
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (['ArrowDown','ArrowRight','PageDown'].includes(e.key)) { setTopic(cur + 1); e.preventDefault(); }
+  else if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)) { setTopic(cur - 1); e.preventDefault(); }
+  else if (e.key === ' ') { if (dev === 'd') setSide(side === 'before' ? 'after' : 'before'); e.preventDefault(); }
+  else if (e.key === 'd' || e.key === 'D') setDev('d');
+  else if (e.key === 'm' || e.key === 'M') setDev('m');
+});
+
+/* drag to scroll a screenshot */
+document.addEventListener('pointerdown', e => {
+  const s = e.target.closest('.scr'); if (!s || e.button !== 0 || !s.querySelector('.shot')) return;
+  const y0 = e.clientY, t0 = s.scrollTop, k = 1 / scale;
+  const mv = ev => { s.scrollTop = t0 - (ev.clientY - y0) * k; };
+  const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', up);
+});
+
+function fit(){ scale = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${scale})`; }
+addEventListener('resize', fit); fit();
+
+side = load('sdh-side') === 'after' ? 'after' : 'before';
+dev = load('sdh-dev') === 'm' ? 'm' : 'd';
+const want = location.hash.slice(1) || load('sdh-topic');
+const start = ALL.findIndex(t => t.id === want);
+setTopic(start >= 0 ? start : 0);
+</script>
+</body>
+</html>
