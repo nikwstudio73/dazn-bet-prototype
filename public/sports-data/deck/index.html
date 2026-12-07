@@ -77,14 +77,26 @@ button{font:inherit}
 #noteB{display:none}
 #stage[data-side="bench"] #noteB{display:block}
 #stage[data-dev="m"] #noteB{text-align:center;max-width:none}
-.bench{display:none;flex-direction:column;gap:24px;align-items:center;height:672px}
-.bm-row{display:flex;gap:24px;justify-content:center}
-.bm-col{display:flex;flex-direction:column;gap:24px}
+.bench{display:none;position:relative;justify-content:center}
 #stage[data-side="bench"] .bench{display:flex}
-#stage[data-dev="m"] .bench{height:713px;margin-top:42px}
-.bm{margin:0;flex:none;display:flex;flex-direction:column;animation:in .45s var(--ease) both}
-.bm img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 24px 50px -24px rgba(0,0,0,.45),0 0 0 1px rgba(17,17,17,.08)}
-.bm figcaption{margin-top:10px;font-size:16px;line-height:22px;max-height:44px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--mute)}
+#stage[data-dev="m"] .bench{margin-top:42px}
+.bench .browser .scr,.bench .phone .scr{background:#0c0f12}
+.bench .bshot{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;animation:in .45s var(--ease) both}
+.bench .dots{margin-left:auto;display:flex;gap:6px;align-items:center}
+.bench .dots em{width:7px;height:7px;border-radius:50%;background:#c9c9ce}
+.bench .dots em.on{background:#111}
+.bench[data-kind="phone"] .dots em{background:rgba(17,17,17,.2)}
+.bench[data-kind="phone"] .dots em.on{background:#111}
+.bench[data-kind="phone"] .dots{position:absolute;left:0;right:0;top:-24px;justify-content:center;margin:0}
+/* arrows: round buttons over the left and right edge of the screen */
+.bnav{all:unset;position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 8px 24px -8px rgba(0,0,0,.35),0 0 0 1px rgba(17,17,17,.08);z-index:5}
+.bnav svg{width:22px;height:22px}
+.bnav:hover{background:var(--ink);color:#fff}
+.bnav.prev{left:-26px}.bnav.next{right:-26px}
+.bench[data-kind="phone"] .bnav.prev{left:calc(50% - 160px - 84px)}
+.bench[data-kind="phone"] .bnav.next{right:calc(50% - 160px - 84px)}
+.bnav[hidden]{display:none}
+#noteB b{font-weight:700;color:var(--ink)}
 #stage[data-dev="m"] .ba [data-s="after"] small{display:none}
 .bm figcaption b{color:var(--ink);font-weight:700}
 .ba button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px 0 20px;border-radius:999px;cursor:pointer;font-size:20px;font-weight:700;color:var(--mute);box-shadow:inset 0 0 0 1px var(--hair2);user-select:none;transition:background .3s,color .3s}
@@ -704,41 +716,35 @@ function renderCtrls(){
   el.innerHTML = V && V.length > 1 ? `<div class="ch">Controls</div><div class="chips">${V.map(([label], i) => `<button type="button" class="chip${i === vi ? ' on' : ''}" data-v="${i}">${esc(label)}</button>`).join('')}</div>` : '';
 }
 
-/* ---------- 03 Benchmarks: a justified gallery, one or two rows, each picture as large as the space allows ---------- */
-let benchTok = 0;
-async function benchLayout(items){
-  const tok = ++benchTok, box = $('#bench'), W = 1248, Hmax = dev === 'm' ? 680 : 640, gap = 24, cap = 56;
-  const ar = await Promise.all(items.map(x => new Promise(r => { const im = new Image(); im.onload = () => r(im.naturalWidth / im.naturalHeight); im.onerror = () => r(1.6); im.src = x.src; })));
-  if (tok !== benchTok) return;
-  const n = items.length, idx = [...Array(n).keys()];
-  const fig = (i, w) => { const [who, what] = items[i].cap.split(' — ');
-    return `<figure class="bm" style="width:${Math.floor(w)}px"><img src="${items[i].src}" alt="${esc(who)}" draggable="false"><figcaption><b>${esc(who)}</b>${what ? ' — ' + esc(what) : ''}</figcaption></figure>`; };
-  const parts = n === 1 ? [[idx]] : n === 2 ? [[idx], [[0], [1]]] : [[idx], [[0], [1, 2]], [[0, 1], [2]]];
-  let best = null;
-  for (const rows of parts) {
-    let hs = rows.map(r => (W - gap * (r.length - 1)) / r.reduce((s, i) => s + ar[i], 0));
-    const free = Hmax - cap * rows.length - gap * (rows.length - 1), f = Math.min(1, free / hs.reduce((a, b) => a + b, 0));
-    hs = hs.map(h => h * f);
-    const area = rows.reduce((s, r, k) => s + r.reduce((t, i) => t + hs[k] * hs[k] * ar[i], 0), 0);
-    if (!best || area > best.area) best = { rows, hs, area };
-  }
-  /* a tall (phone) capture: full height on the left, the others stacked on the right */
-  const tall = ar.findIndex(a => a < .9);
-  if (tall >= 0 && n > 1) {
-    const rest = idx.filter(i => i !== tall), H = Hmax - cap, lw = H * ar[tall], R = W - gap - lw;
-    let rh = rest.map(i => R / ar[i]); const fr = Math.min(1, (Hmax - cap * rest.length - gap * (rest.length - 1)) / rh.reduce((a, b) => a + b, 0)); rh = rh.map(h => h * fr);
-    const area = H * H * ar[tall] + rest.reduce((t, i, k) => t + rh[k] * rh[k] * ar[i], 0);
-    if (area > best.area) {
-      box.innerHTML = `<div class="bm-row">${fig(tall, lw)}<div class="bm-col">${rest.map((i, k) => fig(i, rh[k] * ar[i])).join('')}</div></div>`;
-      return;
-    }
-  }
-  box.innerHTML = best.rows.map((r, k) => `<div class="bm-row">${r.map(i => fig(i, best.hs[k] * ar[i])).join('')}</div>`).join('');
+/* ---------- 03 Benchmarks: one big capture in the same frame as 01 / 02, arrows and dots; Auto play turns the pages ---------- */
+let bi = 0, benchTimer = 0, benchList = [];
+const CHEV = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
+function benchShow(){
+  const L = benchList; if (!L.length) return;
+  bi = (bi + L.length) % L.length;
+  const x = L[bi], [who, what] = x.cap.split(' — '), phone = dev === 'm' && x.m;
+  const dots = L.length > 1 ? `<div class="dots">${L.map((_, i) => `<em class="${i === bi ? 'on' : ''}"></em>`).join('')}</div>` : '';
+  const img = `<img class="bshot" src="img/${phone ? x.m : x.d}" alt="${esc(who)}" draggable="false">`;
+  $('#bench').dataset.kind = phone ? 'phone' : 'browser';
+  $('#bench').innerHTML = (phone
+      ? `<div class="phone"><div class="scr">${img}</div></div>${dots}`
+      : `<div class="browser"><div class="bb"><i></i><i></i><i></i><span>${esc(who)}</span>${dots}</div><div class="scr">${img}</div></div>`)
+    + (L.length > 1 ? `<button type="button" class="bnav prev" data-b="-1" aria-label="Previous">${CHEV('l')}</button><button type="button" class="bnav next" data-b="1" aria-label="Next">${CHEV('r')}</button>` : '');
+  $('#noteB').className = 'note hyp'; $('#noteB').hidden = false;
+  $('#noteB').innerHTML = `<b>${esc(who)}</b>${what ? ' — ' + esc(what) : ''}`;
+}
+function benchStart(list){
+  clearInterval(benchTimer);
+  /* on mobile, phone captures go first; desktop-only captures still show, in the browser frame */
+  benchList = dev === 'm' ? [...list.filter(x => x.m), ...list.filter(x => !x.m)] : list;
+  benchShow();
+  if (AUTO && !RM.matches && benchList.length > 1) benchTimer = setInterval(() => { bi++; benchShow(); }, 5000);
 }
 
 /* ---------- render ---------- */
 function render(){
   const t = ALL[cur], [b, a] = pair(t);
+  clearInterval(benchTimer);
   const Vb = t.vars && (t.vars[vi] || t.vars[0]), bench = (Vb && Vb[3] && Vb[3].bench) || t.bench;
   $('#ba [data-s="bench"]').hidden = !bench;
   if (side === 'bench' && !bench) side = 'after';
@@ -749,13 +755,13 @@ function render(){
   document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x.dataset.d === dev));
   document.querySelectorAll('#ba button').forEach(x => x.classList.toggle('on', dev === 'm' && x.dataset.s === 'after' ? side !== 'bench' : x.dataset.s === side));
   if (side === 'bench') {                       /* 03: the proofs, with the hypothesis under them */
-    benchLayout(bench.map(x => ({ src:'img/' + (dev === 'm' && x.m ? x.m : x.d), cap:x.cap })));
+    benchStart(bench);
   }
   const V = t.vars && (t.vars[vi] || t.vars[0]), own = V && V[3] || {};     /* a variant can have its own texts */
   const note = (el, kind) => { const m = dev === 'm';    /* mobile can have its own wording where the phone layout differs */
     const txt = kind === 'hyp' ? ((m && (own.hypM || t.hypM)) || own.hyp || t.hyp) : ((m && (own.todayM || t.todayM)) || own.today || t.today); el.className = 'note ' + kind; el.hidden = !txt;
     el.textContent = txt || ''; };
-  if (side === 'bench') { note($('#noteB'), 'hyp'); fitFrames(); return; }   /* the prototype and captures wait off screen */
+  if (side === 'bench') { fitFrames(); return; }   /* the prototype and captures wait off screen; #noteB carries the caption */
   if (dev === 'd') {
     note($('#noteD'), side === 'before' ? 'today' : 'hyp');
     document.querySelectorAll('.view.d .pane').forEach(p => p.classList.toggle('on', p.dataset.side === side));
@@ -771,7 +777,7 @@ function render(){
   }
   fitFrames();
 }
-function setTopic(i){ cur = (i + ALL.length) % ALL.length; vi = 0; renderSide(); render(); store('sdh-topic', ALL[cur].id); history.replaceState(null, '', '#' + ALL[cur].id); }
+function setTopic(i){ cur = (i + ALL.length) % ALL.length; vi = 0; bi = 0; renderSide(); render(); store('sdh-topic', ALL[cur].id); history.replaceState(null, '', '#' + ALL[cur].id); }
 function setDev(d){ dev = d; store('sdh-dev', d); render(); }
 function setSide(sd){ side = sd; store('sdh-side', sd); render(); }
 /* ↻ on the active topic: play the proposed demo from the start */
@@ -784,6 +790,7 @@ function restart(){
 /* fromFrame: the viewer clicked inside the prototype; leave the screen as it is */
 function setAuto(on, fromFrame){
   AUTO = on; store('sdh-auto', on ? 'on' : 'off'); $('#auto').setAttribute('aria-pressed', String(on));
+  if (side === 'bench') { clearInterval(benchTimer); if (on && benchList.length > 1) benchTimer = setInterval(() => { bi++; benchShow(); }, 5000); }
   if (fromFrame) return;
   const frs = [$('#fD'), $('#fM')], cur = dev === 'd' ? frs[0] : frs[1];
   if (!on) {                                       /* pause: the ring freezes where it is */
@@ -800,7 +807,8 @@ document.addEventListener('click', e => {
   const tp = e.target.closest('.tp'); if (tp) return setTopic(+tp.dataset.i);
   const g = e.target.closest('.grp'); if (g) return setTopic(ALL.findIndex(t => t.g === +g.dataset.g));
   const d = e.target.closest('#dev button'); if (d) return setDev(d.dataset.d);
-  const c = e.target.closest('.chip[data-v]'); if (c) { vi = +c.dataset.v; return render(); }
+  const c = e.target.closest('.chip[data-v]'); if (c) { vi = +c.dataset.v; bi = 0; return render(); }
+  const bn = e.target.closest('.bnav'); if (bn) { bi += +bn.dataset.b; benchShow(); if (benchTimer) { clearInterval(benchTimer); benchTimer = setInterval(() => { bi++; benchShow(); }, 5000); } return; }
   const sb = e.target.closest('#ba button'); if (sb) return setSide(sb.dataset.s);
   if (e.target.closest('.rst')) return restart();
   if (e.target.closest('#auto')) return setAuto(!AUTO);
