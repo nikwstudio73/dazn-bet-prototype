@@ -66,7 +66,27 @@ button{font:inherit}
 .main{position:absolute;left:600px;right:72px;top:150px;bottom:40px}
 /* desktop: one window, Production / Proposed switch centred above it */
 .ba{display:flex;justify-content:center;gap:8px;height:48px;margin-bottom:24px}
-#stage[data-dev="m"] .ba{display:none}
+/* mobile: the switch moves next to Desktop / Mobile; Production and Proposed are one choice there (two phones) */
+#stage[data-dev="m"] .ba{position:absolute;top:-92px;right:268px;margin:0}
+#stage[data-dev="m"] .ba [data-s="before"]{display:none}
+.ba .lm,#stage[data-dev="m"] .ba .ld{display:none}
+#stage[data-dev="m"] .ba .lm{display:inline}
+.ba button[hidden]{display:none!important}
+/* benchmarks */
+#stage[data-side="bench"] .view{display:none!important}
+#noteB{display:none}
+#stage[data-side="bench"] #noteB{display:block}
+#stage[data-dev="m"] #noteB{text-align:center;max-width:none}
+.bench{display:none;flex-direction:column;gap:24px;align-items:center;height:672px}
+.bm-row{display:flex;gap:24px;justify-content:center}
+.bm-col{display:flex;flex-direction:column;gap:24px}
+#stage[data-side="bench"] .bench{display:flex}
+#stage[data-dev="m"] .bench{height:713px;margin-top:42px}
+.bm{margin:0;flex:none;display:flex;flex-direction:column;animation:in .45s var(--ease) both}
+.bm img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 24px 50px -24px rgba(0,0,0,.45),0 0 0 1px rgba(17,17,17,.08)}
+.bm figcaption{margin-top:10px;font-size:16px;line-height:22px;max-height:44px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--mute)}
+#stage[data-dev="m"] .ba [data-s="after"] small{display:none}
+.bm figcaption b{color:var(--ink);font-weight:700}
 .ba button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px 0 20px;border-radius:999px;cursor:pointer;font-size:20px;font-weight:700;color:var(--mute);box-shadow:inset 0 0 0 1px var(--hair2);user-select:none;transition:background .3s,color .3s}
 .ba button small{font-size:20px;font-weight:400;color:var(--soft)}
 .ba button:hover{color:var(--ink)}
@@ -153,7 +173,8 @@ button{font:inherit}
   <div class="main">
     <div class="ba" id="ba">
       <button type="button" data-s="before"><small>01</small>Production</button>
-      <button type="button" data-s="after"><small>02</small>Proposed</button>
+      <button type="button" data-s="after"><small>02</small><span class="ld">Proposed</span><span class="lm">Production · Proposed</span></button>
+      <button type="button" data-s="bench"><small>03</small>Benchmarks</button>
     </div>
 
     <!-- desktop: one 1440 × 864 window, production or proposed -->
@@ -164,6 +185,10 @@ button{font:inherit}
       </div>
       <p class="note" id="noteD"></p>
     </div></div>
+
+    <!-- 03 Benchmarks: how other sports products already do it -->
+    <div class="bench" id="bench"></div>
+    <p class="note hyp" id="noteB"></p>
 
     <div class="view m">
       <div class="pane" data-side="before"><div class="sh" id="shMB"></div><div class="phone"><div class="scr" id="mBefore"></div></div><p class="note today" id="noteMB"></p></div>
@@ -256,13 +281,23 @@ const GROUPS = [
           { tab:'Games', d:'img/d-nflg-01.jpg', m:'img/m-nflg-02.jpg', hl:{ d:[[12.3,48.3,17.4,4],[4.5,56,91,30]], m:[[0.5,8.3,64,4.8],[3,17,94,78]] } } ] },
       { label:'NHL', src:'dazn.com · NHL.TV', d:'img/d-nhl-01.jpg', m:'img/m-nhl-01.jpg', hl:{ d:[[4.4,56.5,91.2,30]], m:[[4,77,92,23]] } } ],
      /* one choice compares the same sport on both sides: [label, production #, proposed #]; NBA has no production page, so basketball (BCL) stands in */
-     vars:[['Premier League',0,0,{ today:'Matches are grouped by month: a bar of months, and each month mixes several matchweeks.',
+     vars:[['Premier League',0,0,{ bench:[{ d:'bm/pl-matchweek.jpg', cap:'premierleague.com — the matchweek with its dates and arrows' },
+                                           { d:'bm/of-matchday.jpg', cap:'OneFootball — the matchday as the unit' },
+                                           { d:'bm/nrl-round.jpg', m:'bm/nrl-round-m.jpg', cap:'NRL — a round picker, the same idea in rugby league' }],
+                                    today:'Matches are grouped by month: a bar of months, and each month mixes several matchweeks.',
                                     hyp:'Matchweek, the unit of football: the schedule moves one matchweek at a time, and the list of matchweeks is one tap away.' }],
-           ['NFL',2,1,{ today:'Two tabs: Schedule for upcoming games and Games for past ones. Games works like an archive of video rails by week.',
+           ['NFL',2,1,{ bench:[{ d:'bm/nfl-week.jpg', m:'bm/nfl-week-m.jpg', cap:'NFL.com — one schedule by week, upcoming and finals together' },
+                               { d:'bm/espn-nfl-week.jpg', cap:'ESPN — the NFL by week' }],
+                        today:'Two tabs: Schedule for upcoming games and Games for past ones. Games works like an archive of video rails by week.',
                         hyp:'Week, the unit of the NFL: upcoming games and results in one schedule, structured like any other team vs team competition.' }],
-           ['NBA',1,2,{ today:'Basketball (Champions League shown) uses yet another date picker: a strip of days plus a separate month switcher, two controls for one date.',
+           ['NBA',1,2,{ bench:[{ d:'bm/sky-today.jpg', cap:'Sky Sports — a strip of days that opens on Today' },
+                               { d:'bm/bbc-today.jpg', cap:'BBC Sport — the day as the unit' },
+                               { d:'bm/nhl-day.jpg', m:'bm/nhl-day-m.jpg', cap:'NHL.com — days with game counts' }],
+                        today:'Basketball (Champions League shown) uses yet another date picker: a strip of days plus a separate month switcher, two controls for one date.',
                         hyp:'Day, the unit of the NBA: the schedule moves one game day at a time, and the list of days is one tap away.' }],
-           ['NHL',3,3,{ today:'NHL.TV has no schedule at all: one rail of full replays and no upcoming games.',
+           ['NHL',3,3,{ bench:[{ d:'bm/nhl-day.jpg', m:'bm/nhl-day-m.jpg', cap:'NHL.com — the day as the unit, with game counts' },
+                               { d:'bm/sky-today.jpg', cap:'Sky Sports — a strip of days that opens on Today' }],
+                        today:'NHL.TV has no schedule at all: one rail of full replays and no upcoming games.',
                         hyp:'Day, the same as the NBA: every game of the day with its time, score and Watch.' }]],
      after:[
       { label:'Premier League', q:'', hl:['.sc-week'], demo:NAV_DEMO },
@@ -273,15 +308,22 @@ const GROUPS = [
      hyp:'No separate tabs for the regular season and the knockout phase. Knockouts become another view inside the Fixtures tab once they start.',
      before:[], after:[],
      emptyBefore:'No production capture for this one yet.',
-     emptyAfter:'The knockout view is not on the prototype yet.' },
+     emptyAfter:'The knockout view is not on the prototype yet.',
+     bench:[{ d:'bm/cup-stages.jpg', cap:'Champions Cup — Round 1 to 4, then Round of 16 to the Final, in one strip' },
+            { d:'bm/uefa-matchday.jpg', cap:'UEFA — Fixtures & results with a bracket view in the same tab' }] },
    { id:'filters', t:'Extra filters',
      hyp:'Some competitions need extra filters, like season or competition, to help users find fixtures and results faster.',
      today:'The only control is a bar of months.',
      before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]], m:[[4,62.5,92,8]] } },
               { label:'Manchester City', src:'dazn.com · Manchester City', d:'img/d-mci-01.jpg', m:'img/m-mci-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]] } } ],
-     vars:[['Season',0,0,{ today:'The only control is a bar of months, for the current season only.',
+     vars:[['Season',0,0,{ bench:[{ d:'bm/pl-badge.jpg', cap:'premierleague.com — season, matchweek and club filters' },
+                                   { d:'bm/afl-filters.jpg', cap:'AFL — competition, season, team, venue and city' },
+                                   { d:'bm/nrl-round.jpg', m:'bm/nrl-round-m.jpg', cap:'NRL — competition, season, team and round' }],
+                           today:'The only control is a bar of months, for the current season only.',
                            hyp:'A season filter next to the matchweek: past seasons are one tap away.' }],
-           ['Team',1,1,{ today:'The team page lists matches by month. Competitions are only labels above the rows, with no filter.',
+           ['Team',1,1,{ bench:[{ d:'bm/fotmob-fixtures.jpg', cap:'FotMob — by date, by round or by team, with a season filter' },
+                                 { d:'bm/afl-filters.jpg', cap:'AFL — a team filter over one schedule' }],
+                         today:'The team page lists matches by month. Competitions are only labels above the rows, with no filter.',
                          hyp:'The team’s whole season in one list, across all competitions, with a competition filter.' }]],
      after:[ { label:'Season', q:'', hl:['.sc-season-wrap'], demo:SEASON_DEMO },
              { label:'Team', q:'team=manchester-city', hl:['.tm-dds'], demo:COMP_DEMO } ] } ] },
@@ -289,12 +331,17 @@ const GROUPS = [
    { id:'actions', t:'One clear action',
      hyp:'All actions sit together on the right as one clear button.',
      hypM:'Watch sits on the right as one clear button; the reminder stays next to the time.',
+     bench:[{ d:'bm/nfl-state.jpg', cap:'NFL.com — one clear action on the right: Watch Replay, Tickets' },
+            { d:'bm/espn-where.jpg', cap:'ESPN — where to watch, on every match' }],
      today:'The reminder is on the far left and Watch is a thumbnail on the far right. The thumbnail repeats both crests and club colours, and cuts team names on mobile.',
      before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
                 hl:{ d:[[4.6,30,4.6,70],[86.4,30,9,70]], m:[[7.5,34.5,14,45],[36.5,39.5,22,28],[63.5,34.5,29.5,45]] } } ],
      after:[ { label:'Premier League', q:'', hl:[['.sc-card .sc-col-r',6],['.mt .mt-watch',6]], demo:ACTIONS_DEMO } ] },
    { id:'states', t:'The row follows the match',
      hyp:'The row shows what you can do right now: Upcoming – time and reminder, Live – live status, score and Watch, FT – final score and Watch Replay, not on DAZN – where to watch it.',
+     bench:[{ d:'bm/nfl-state.jpg', cap:'NFL.com — the row follows the game: FINAL with Watch Replay, LOCAL with Tickets' },
+            { d:'bm/uefa-state.jpg', cap:'UEFA — final scores and Watch in the row' },
+            { d:'bm/nhl-day.jpg', m:'bm/nhl-day-m.jpg', cap:'NHL.com — How to Watch on every game' }],
      hypM:'The row shows what you can do right now: Upcoming – time and reminder, Live – live status, score and Watch, FT – final score and replay, not on DAZN – where to watch it.',
      today:'The row looks the same before, during and after the match. A row without rights has no action and no explanation.',
      before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
@@ -311,12 +358,16 @@ const GROUPS = [
    { id:'prev', t:'Upcoming / Previous',
      hyp:'Events are navigated by date, with an Upcoming / Previous switcher.',
      today:'Past events are not in the schedule. You have to go to another tab: Archive in F1.',
+     bench:[{ d:'bm/ufc-past.jpg', cap:'UFC — Upcoming / Past on the same page' },
+            { d:'bm/f1-calendar.jpg', cap:'formula1.com — Previous, Next and Upcoming race weekends' }],
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 26 Nov 2026', d:'img/d-f1-sched.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[12.2,24.6,17.6,5]] } } ],
      after:[ { label:'F1', q:'comp=f1', hl:['.f1-tabs'], demo:PREV_DEMO } ] },
    { id:'gp', t:'A filter for each sport',
      hyp:'Events need an extra filter for the sport, like a race weekend in F1.',
      today:'Every session is a separate card in one long feed, two race weekends in a row.',
+     bench:[{ d:'bm/f1-cards.jpg', m:'bm/f1-cards-m.jpg', cap:'formula1.com — one card per Grand Prix: Round N and its dates' },
+            { d:'bm/f1-calendar.jpg', cap:'formula1.com — race weekends as the unit' }],
      before:[ { label:'F1', src:'dazn.com (ES) · F1 · 26 Nov 2026', d:'img/d-f1-sched.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[4.5,32.8,75,28]] } } ],
      after:[ { label:'F1', q:'comp=f1', hl:['.f1-gp-wrap','.sc-comp[data-comp="f1"] .sc-week'], demo:GP_DEMO } ] } ] },
   { name:'Event card', topics:[
@@ -332,6 +383,7 @@ const GROUPS = [
      hyp:'All sessions of an event fit on one screen: compact cards with the session type as a label (Race, Qualifying, Show).',
      hypM:'Compact cards with the session type as a label (Race, Qualifying, Show): a whole day of sessions on one screen.',
      today:'One large card fills the first screen, and the type is hidden in a long title.',
+     bench:[{ d:'bm/f1-cards.jpg', m:'bm/f1-cards-m.jpg', cap:'formula1.com — a whole race weekend as one card with its dates' }],
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[11.6,7,30.5,7.5],[11.6,36.8,30.5,7.5],[11.6,66.6,30.5,7.5]] } } ],
      after:[ { label:'F1', q:'comp=f1', hl:[['.f1-row .f1-t',8],['.mt-f1 .mt-f1-txt',8]], demo:WEEKEND_DEMO } ] } ] } ] },
@@ -652,18 +704,58 @@ function renderCtrls(){
   el.innerHTML = V && V.length > 1 ? `<div class="ch">Controls</div><div class="chips">${V.map(([label], i) => `<button type="button" class="chip${i === vi ? ' on' : ''}" data-v="${i}">${esc(label)}</button>`).join('')}</div>` : '';
 }
 
+/* ---------- 03 Benchmarks: a justified gallery, one or two rows, each picture as large as the space allows ---------- */
+let benchTok = 0;
+async function benchLayout(items){
+  const tok = ++benchTok, box = $('#bench'), W = 1248, Hmax = dev === 'm' ? 680 : 640, gap = 24, cap = 56;
+  const ar = await Promise.all(items.map(x => new Promise(r => { const im = new Image(); im.onload = () => r(im.naturalWidth / im.naturalHeight); im.onerror = () => r(1.6); im.src = x.src; })));
+  if (tok !== benchTok) return;
+  const n = items.length, idx = [...Array(n).keys()];
+  const fig = (i, w) => { const [who, what] = items[i].cap.split(' — ');
+    return `<figure class="bm" style="width:${Math.floor(w)}px"><img src="${items[i].src}" alt="${esc(who)}" draggable="false"><figcaption><b>${esc(who)}</b>${what ? ' — ' + esc(what) : ''}</figcaption></figure>`; };
+  const parts = n === 1 ? [[idx]] : n === 2 ? [[idx], [[0], [1]]] : [[idx], [[0], [1, 2]], [[0, 1], [2]]];
+  let best = null;
+  for (const rows of parts) {
+    let hs = rows.map(r => (W - gap * (r.length - 1)) / r.reduce((s, i) => s + ar[i], 0));
+    const free = Hmax - cap * rows.length - gap * (rows.length - 1), f = Math.min(1, free / hs.reduce((a, b) => a + b, 0));
+    hs = hs.map(h => h * f);
+    const area = rows.reduce((s, r, k) => s + r.reduce((t, i) => t + hs[k] * hs[k] * ar[i], 0), 0);
+    if (!best || area > best.area) best = { rows, hs, area };
+  }
+  /* a tall (phone) capture: full height on the left, the others stacked on the right */
+  const tall = ar.findIndex(a => a < .9);
+  if (tall >= 0 && n > 1) {
+    const rest = idx.filter(i => i !== tall), H = Hmax - cap, lw = H * ar[tall], R = W - gap - lw;
+    let rh = rest.map(i => R / ar[i]); const fr = Math.min(1, (Hmax - cap * rest.length - gap * (rest.length - 1)) / rh.reduce((a, b) => a + b, 0)); rh = rh.map(h => h * fr);
+    const area = H * H * ar[tall] + rest.reduce((t, i, k) => t + rh[k] * rh[k] * ar[i], 0);
+    if (area > best.area) {
+      box.innerHTML = `<div class="bm-row">${fig(tall, lw)}<div class="bm-col">${rest.map((i, k) => fig(i, rh[k] * ar[i])).join('')}</div></div>`;
+      return;
+    }
+  }
+  box.innerHTML = best.rows.map((r, k) => `<div class="bm-row">${r.map(i => fig(i, best.hs[k] * ar[i])).join('')}</div>`).join('');
+}
+
 /* ---------- render ---------- */
 function render(){
   const t = ALL[cur], [b, a] = pair(t);
+  const Vb = t.vars && (t.vars[vi] || t.vars[0]), bench = (Vb && Vb[3] && Vb[3].bench) || t.bench;
+  $('#ba [data-s="bench"]').hidden = !bench;
+  if (side === 'bench' && !bench) side = 'after';
+  stage.dataset.side = side === 'bench' ? 'bench' : '';
   [$('#dBefore'), $('#mBefore')].forEach(e => clearInterval(e._alt));
   stage.dataset.dev = dev;
   renderCtrls();
   document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x.dataset.d === dev));
-  document.querySelectorAll('#ba button').forEach(x => x.classList.toggle('on', x.dataset.s === side));
+  document.querySelectorAll('#ba button').forEach(x => x.classList.toggle('on', dev === 'm' && x.dataset.s === 'after' ? side !== 'bench' : x.dataset.s === side));
+  if (side === 'bench') {                       /* 03: the proofs, with the hypothesis under them */
+    benchLayout(bench.map(x => ({ src:'img/' + (dev === 'm' && x.m ? x.m : x.d), cap:x.cap })));
+  }
   const V = t.vars && (t.vars[vi] || t.vars[0]), own = V && V[3] || {};     /* a variant can have its own texts */
   const note = (el, kind) => { const m = dev === 'm';    /* mobile can have its own wording where the phone layout differs */
     const txt = kind === 'hyp' ? ((m && (own.hypM || t.hypM)) || own.hyp || t.hyp) : ((m && (own.todayM || t.todayM)) || own.today || t.today); el.className = 'note ' + kind; el.hidden = !txt;
     el.textContent = txt || ''; };
+  if (side === 'bench') { note($('#noteB'), 'hyp'); fitFrames(); return; }   /* the prototype and captures wait off screen */
   if (dev === 'd') {
     note($('#noteD'), side === 'before' ? 'today' : 'hyp');
     document.querySelectorAll('.view.d .pane').forEach(p => p.classList.toggle('on', p.dataset.side === side));
