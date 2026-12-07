@@ -969,6 +969,26 @@ html[data-comp="f1"] .lay-ab{display:none}
 .nb-f{--m:url("assets/pl/bell-filled.png");opacity:0}
 .sc-bell[aria-pressed="true"] .nb-o{opacity:0}
 .sc-bell[aria-pressed="true"] .nb-f{opacity:1}
+/* SD2 «Звонок» (07.12.2026, выбор Nik по референсам: Apple Wiggle, Iconify line-md, useAnimations).
+   Включение ~560 мс: кнопка проседает до .92 за 90 мс и пружинит обратно 220 мс; заливка проявляется
+   140 мс; с 60 мс колокольчик раз качается от верхней точки (0 → −14° → 10° → −6° → 3° → 0, 500 мс,
+   затухание). Выключение 260 мс: заливка гаснет 160 мс, кнопка проседает до .9 и возвращается.
+   Колокольчик белый. «Язычок» отдельно не качается — иконка одним слоем (маска PNG).
+   Касается всех колокольчиков: список, карточки, F1, страница команды, мобила. */
+@keyframes nbPress{0%{transform:scale(1);animation-timing-function:cubic-bezier(.4,0,1,1)}
+  29%{transform:scale(.92);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}100%{transform:scale(1)}}
+@keyframes nbSwing{0%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(10deg)}
+  60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+@keyframes nbDip{0%,100%{transform:scale(1)}45%{transform:scale(.9)}}
+.nb-ring{animation:nbPress 310ms both}
+.nb-ring i{transform-origin:50% 8%;animation:nbSwing 500ms cubic-bezier(.36,.07,.19,.97) 60ms both}
+.nb-ring .nb-f{transition:opacity .14s cubic-bezier(0,0,.2,1)}
+.nb-dip{animation:nbDip 260ms cubic-bezier(.4,0,.2,1) both}
+.nb-dip .nb-f{transition:opacity .16s linear}
+@media (prefers-reduced-motion:reduce){
+  .nb-ring,.nb-ring i,.nb-dip{animation:none}
+  .nb-ring .nb-f,.nb-dip .nb-f{transition:opacity .12s linear}
+}
 /* .Schedule/Watch action: Watch (surface/inverse) / Watch Replay (fill/overlay-2) — 40, p0 12, g6, pill */
 .sc-watch{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 12px;
   border:0;border-radius:var(--round-corners-radius-full);background:#F9FAFA;cursor:pointer;
@@ -11859,10 +11879,17 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     render(); stuck();
   });
 
-  // ---- колокольчик уведомлений: контур ↔ заливка ----
+  // ---- колокольчик уведомлений: контур ↔ заливка + «Звонок» (SD2): nb-ring при включении, nb-dip при выключении ----
+  window.ringBell = function(b){
+    var on = b.getAttribute('aria-pressed') === 'true';
+    b.classList.remove('nb-ring', 'nb-dip'); void b.offsetWidth;
+    b.classList.add(on ? 'nb-ring' : 'nb-dip');
+    clearTimeout(b._nbT); b._nbT = setTimeout(function(){ b.classList.remove('nb-ring', 'nb-dip'); }, on ? 620 : 300);
+  };
   function bindBell(b){
     b.addEventListener('click', function(){
       b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      window.ringBell(b);
     });
   }
   [].slice.call(document.querySelectorAll('.sc-bell, .mt-bell')).forEach(bindBell);
@@ -12157,7 +12184,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
         else list.innerHTML = empty('No ' + (up ? 'upcoming' : 'previous') + ' ' + (cname ? cname + ' ' : '') + 'fixtures', 'Season ' + st.season, st.comp ? 'All Competitions' : '', 'all');
       } else list.innerHTML = groups.map(function(g){ return groupHtml(g.c, g.ms); }).join('') + mList(ms);
       // кнопки строки: колокольчик — как в расписании
-      [].slice.call(list.querySelectorAll('.sc-bell, .mt-bell')).forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }); });
+      [].slice.call(list.querySelectorAll('.sc-bell, .mt-bell')).forEach(function(b){ b.addEventListener('click', function(e){ e.stopPropagation(); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); if (window.ringBell) window.ringBell(b); }); });
       tabs.forEach(function(t){ var on = t.dataset.f === st.f; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
       seasonLbl.textContent = 'Season ' + st.season;
       [].slice.call(sMenu.children).forEach(function(o){ o.setAttribute('aria-selected', o.dataset.v === st.season); });
