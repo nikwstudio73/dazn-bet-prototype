@@ -815,8 +815,6 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 /* колокольчик 36: выкл. — #F9FAFA 8%, вкл. — белый круг, тёмная иконка */
 .scb-head .scb-bell{margin-left:auto;width:36px;height:36px;flex:0 0 36px}
 .scb-head .scb-bell i{left:8px;top:8px}
-.scb-head .scb-bell[aria-pressed="true"]{background:#F9FAFA}
-.scb-head .scb-bell[aria-pressed="true"] i{background-color:#080E12}
 /* команды: строки 54, отступ 8 снаружи пары, без дивайдера */
 .scb-teams{display:flex;flex-direction:column;gap:8px}
 .scb-row{display:flex;align-items:center;gap:8px;height:40px}
@@ -982,21 +980,12 @@ html[data-comp="f1"] .lay-ab{display:none}
 @keyframes nbDip{0%,100%{transform:scale(1)}45%{transform:scale(.9)}}
 .nb-ring{animation:nbPress 310ms both}
 .nb-ring i{transform-origin:50% 8%;animation:nbSwing 500ms cubic-bezier(.36,.07,.19,.97) 60ms both}
-.nb-ring .nb-f,.nb-ring .nb-o{transition:opacity .14s cubic-bezier(0,0,.2,1),background-color .14s linear}
+.nb-ring .nb-f{transition:opacity .14s cubic-bezier(0,0,.2,1)}
 .nb-dip{animation:nbDip 260ms cubic-bezier(.4,0,.2,1) both}
-.nb-dip .nb-f,.nb-dip .nb-o{transition:opacity .16s linear,background-color .14s linear}
-/* 07.12.2026 (Nik): включённый колокольчик — белая кнопка и чёрная иконка везде, где у колокольчика есть
-   кнопка (список, карточки, F1, страница команды) — как в карточках. Ховер/нажатие белой кнопки — правило
-   «светлое темнеет» из раздела States в Figma (#E3E6E8 / #D3D7DA). `html` в селекторе — чтобы перебить
-   ховеры тёмной кнопки у F1 и команды. */
+.nb-dip .nb-f{transition:opacity .16s linear}
+/* 07.12.2026 (Nik): включённый колокольчик — кнопка остаётся тёмной (8%), белым заливается только иконка;
+   везде одинаково (список, карточки, F1, страница команды). Ховер — как у выключенной, 16% (Figma «Bell · hover 16%»). */
 .sc-bell{transition:background-color .14s linear}
-.sc-bell i{transition:opacity .15s linear,background-color .14s linear}
-html .sc-bell[aria-pressed="true"]{background:#F9FAFA}
-html .sc-bell[aria-pressed="true"] i{background-color:#080E12}
-@media (min-width:813px){
-  html .sc-bell[aria-pressed="true"]:hover{background:#E3E6E8}
-  html .sc-bell[aria-pressed="true"]:active{background:#D3D7DA}
-}
 @media (prefers-reduced-motion:reduce){
   .nb-ring,.nb-ring i,.nb-dip{animation:none}
   .nb-ring .nb-f,.nb-dip .nb-f{transition:opacity .12s linear}
@@ -1261,7 +1250,6 @@ html.embed::-webkit-scrollbar{display:none}
   .sc-opt:active{background:rgba(195,209,219,.18)}
   .sc-bell:hover{background:rgba(249,250,250,.16)}
   .sc-bell:active{transform:scale(.92)}
-  .sc-bell[aria-pressed="true"]:hover{background:#E3E6E8}
   .sc-watch:hover{background:#E3E6E8}
   .sc-watch:active{background:#D3D7DA;transform:scale(.97)}
   .sc-watch.is-replay:hover,.sc-partner:hover,.sc-empty-btn:hover{background:rgba(249,250,250,.14)}
