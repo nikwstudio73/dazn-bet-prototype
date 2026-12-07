@@ -732,13 +732,10 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .sc-wtab .sc-wt,.sc-wtab .sc-mw-dates{transition:opacity .15s linear}
 .sc-wtab:hover .sc-wt,.sc-wtab:hover .sc-mw-dates{opacity:.72}
 .sc-wtab:active .sc-wt,.sc-wtab:active .sc-mw-dates{opacity:.56}
-/* меню туров: по центру под заголовком, пункт = название + даты справа */
-.sc-rmenu{left:50%;right:auto;width:280px;transform:translateX(-50%);animation:scRMenuIn .12s ease-out}
-@keyframes scRMenuIn{from{opacity:0;transform:translate(-50%,-4px)}to{opacity:1;transform:translate(-50%,0)}}
-.sc-opt.sc-ropt{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px}
-.sc-ropt::before{content:"";flex:0 0 16px;width:16px;height:16px}
-.sc-ropt[aria-selected="true"]::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.4l3.3 3.1L13 4.6' fill='none' stroke='%23F9FAFA' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat}
-.sc-opt.sc-ropt[aria-selected="true"]::after{content:none}
+/* меню туров: по центру под заголовком; 07.12.2026 (Марко) — тот же пункт, что у меню сезона:
+   галочка справа, без колонки слева; даты — мелким серым перед галочкой */
+.sc-rmenu{left:50%;right:auto;width:280px;transform:translateX(-50%)}
+.sc-opt.sc-ropt{display:flex;align-items:center;gap:8px;padding:8px 36px 8px 8px}
 .sc-ropt span{flex:1 1 auto}
 .sc-ropt small{text-align:right}
 .sc-ropt small{font-weight:400;font-size:12px;line-height:1.3;color:#8D9295;white-space:nowrap}
@@ -1073,6 +1070,25 @@ html[data-comp="f1"] .lay-ab{display:none}
 .f1-opt[aria-selected="true"]::after{content:"";position:absolute;right:14px;top:50%;width:10px;height:5px;
   border:solid #F9FAFA;border-width:0 0 2px 2px;transform:translateY(-70%) rotate(-45deg)}
 @media (prefers-reduced-motion:reduce){.f1-menu{animation:none}.f1-gp svg{transition:none}}
+/* 07.12.2026 (коммент Марко к меню тура и сезона): все выпадающие меню десктопа (сезон, тур/день, Гран-при,
+   турниры и сезон команды) — одного вида и поведения:
+   — плавно появляются и уходят: прозрачность + сдвиг 6 px, открытие 180 мс, закрытие 120 мс
+     (было: резкий keyframe 120 мс на открытии и мгновенное закрытие);
+   — длинный список прокручивается (видно ~9½ пунктов), выбранный пункт при открытии — по центру;
+   — невыбранные пункты text/secondary #C5C7CA, выбранный и наведённый — #F9FAFA. */
+.sc-menu,.f1-menu{animation:none;max-height:434px;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#3D4549 transparent;
+  transition:opacity .18s cubic-bezier(.2,0,0,1),transform .18s cubic-bezier(.2,0,0,1),display .18s allow-discrete}
+.sc-menu[hidden],.f1-menu[hidden]{opacity:0;transform:translateY(-6px);
+  transition-duration:.12s;transition-timing-function:cubic-bezier(.4,0,1,1)}
+@starting-style{.sc-menu:not([hidden]),.f1-menu:not([hidden]){opacity:0;transform:translateY(-6px)}}
+.sc-rmenu[hidden]{transform:translate(-50%,-6px)}
+@starting-style{.sc-rmenu:not([hidden]){transform:translate(-50%,-6px)}}
+.sc-menu .sc-opt{flex:0 0 auto}
+.sc-opt,.f1-opt{color:#C5C7CA}
+.sc-opt[aria-selected="true"],.sc-opt:hover,.sc-opt:focus-visible,
+.f1-opt[aria-selected="true"],.f1-opt:hover,.f1-opt:focus-visible{color:#F9FAFA}
+@media (prefers-reduced-motion:reduce){.sc-menu,.f1-menu{transition:none}}
 .f1-tab:focus-visible,.f1-gp:focus-visible,.f1-th:focus-visible,.f1-row .sc-bell:focus-visible{outline:2px solid #F9FAFA;outline-offset:2px}
 /* 01.12.2026: не уже 1010 и не меньше половины экрана */
 .f1{max-width:max(1010px,50vw)}
@@ -11594,7 +11610,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     var rOpen = function(o){
       if (!rMenu) return;
       rMenu.hidden = !o; rBtn.setAttribute('aria-expanded', o);
-      if (o) { var sel = rMenu.querySelector('[aria-selected="true"]') || ropts[0]; sel.focus({preventScroll:true}); }
+      if (o) { var sel = rMenu.querySelector('[aria-selected="true"]') || ropts[0]; menuCenter(rMenu, sel); sel.focus({preventScroll:true}); }
     };
     root._round = { close: function(){ if (rMenu && !rMenu.hidden) rOpen(false); } };
     rBtn.addEventListener('click', function(e){
@@ -11659,7 +11675,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     var wrap = root.querySelector('.sc-season-wrap'), opener = sBtn;
     var open = function(o){
       menu.hidden = !o; opener.setAttribute('aria-expanded', o);
-      if (o) { var sel = menu.querySelector('[aria-selected="true"]') || opts[0]; sel.focus({preventScroll:true}); }
+      if (o) { var sel = menu.querySelector('[aria-selected="true"]') || opts[0]; menuCenter(menu, sel); sel.focus({preventScroll:true}); }
     };
     var toggleFrom = function(btn, host){
       if (!menu.hidden && opener === btn) { open(false); return; }
@@ -11880,6 +11896,8 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
   });
 
   // ---- колокольчик уведомлений: контур ↔ заливка + «Звонок» (SD2): nb-ring при включении, nb-dip при выключении ----
+  // выпадающее меню с прокруткой: выбранный пункт — по центру видимой части
+  window.menuCenter = function(m, sel){ if (m && sel) m.scrollTop = Math.max(0, sel.offsetTop - (m.clientHeight - sel.offsetHeight) / 2); };
   window.ringBell = function(b){
     var on = b.getAttribute('aria-pressed') === 'true';
     b.classList.remove('nb-ring', 'nb-dip'); void b.offsetWidth;
@@ -12209,7 +12227,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     function openDD(dd, o){
       var b = dd.querySelector('.tm-dd-btn'), m = dd.querySelector('.tm-menu');
       m.hidden = !o; b.setAttribute('aria-expanded', o);
-      if (o) { var s = m.querySelector('[aria-selected="true"]') || m.firstChild; if (s) s.focus({ preventScroll: true }); }
+      if (o) { var s = m.querySelector('[aria-selected="true"]') || m.firstChild; if (s) { if (window.menuCenter) menuCenter(m, s); s.focus({ preventScroll: true }); } }
     }
     dds.forEach(function(dd){
       var b = dd.querySelector('.tm-dd-btn'), m = dd.querySelector('.tm-menu');
