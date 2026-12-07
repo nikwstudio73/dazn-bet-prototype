@@ -296,8 +296,11 @@ const GROUPS = [
           { tab:'Games', d:'img/d-nflg-01.jpg', m:'img/m-nflg-02.jpg', hl:{ d:[[12.3,48.3,17.4,4],[4.5,56,91,30]], m:[[0.5,8.3,64,4.8],[3,17,94,78]] } } ] },
       { label:'NHL', src:'dazn.com · NHL.TV', d:'img/d-nhl-01.jpg', m:'img/m-nhl-01.jpg', hl:{ d:[[4.4,56.5,91.2,30]], m:[[4,77,92,23]] } } ],
      /* one choice compares the same sport on both sides: [label, production #, proposed #]; NBA has no production page, so basketball (BCL) stands in */
-     vars:[['Premier League',0,0,{ bench:[{ d:'bm/pl-matchweek.jpg', cap:'premierleague.com — the matchweek with its dates and arrows' },
-                                           { d:'bm/of-matchday.jpg', cap:'OneFootball — the matchday as the unit' },
+     vars:[['Premier League',0,0,{ bench:[{ d:'bm/pl-matchweek.jpg', m:'bm/pl-matchweek-m.jpg', cap:'premierleague.com — the matchweek with its dates and arrows' },
+                                           { d:'bm/of-matchday.jpg', m:'bm/of-matchday-m.jpg', cap:'OneFootball — the matchday as the unit' },
+                                           { d:'bm/seriea.jpg', m:'bm/seriea-m.jpg', cap:'Serie A — Matchday 13 with arrows, and DAZN on every match' },
+                                           { d:'bm/fotmob-round.jpg', m:'bm/fotmob-round-m.jpg', cap:'FotMob — Round 12 with arrows: by date, by round or by team' },
+                                           { m:'bm/sofa-round-m.jpg', cap:'Sofascore — by round, with the round picker above the list' },
                                            { d:'bm/nrl-round.jpg', m:'bm/nrl-round-m.jpg', cap:'NRL — a round picker, the same idea in rugby league' }],
                                     today:'Matches are grouped by month: a bar of months, and each month mixes several matchweeks.',
                                     hyp:'Matchweek, the unit of football: the schedule moves one matchweek at a time, and the list of matchweeks is one tap away.' }],
@@ -325,19 +328,22 @@ const GROUPS = [
      emptyBefore:'No production capture for this one yet.',
      emptyAfter:'The knockout view is not on the prototype yet.',
      bench:[{ d:'bm/cup-stages.jpg', cap:'Champions Cup — Round 1 to 4, then Round of 16 to the Final, in one strip' },
-            { d:'bm/uefa-matchday.jpg', cap:'UEFA — Fixtures & results with a bracket view in the same tab' }] },
+            { d:'bm/uefa-matchday.jpg', m:'bm/uefa-m.jpg', cap:'UEFA — Fixtures & results with a bracket view in the same tab' }] },
    { id:'filters', t:'Extra filters',
      hyp:'Some competitions need extra filters, like season or competition, to help users find fixtures and results faster.',
      today:'The only control is a bar of months.',
      before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]], m:[[4,62.5,92,8]] } },
               { label:'Manchester City', src:'dazn.com · Manchester City', d:'img/d-mci-01.jpg', m:'img/m-mci-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]] } } ],
-     vars:[['Season',0,0,{ bench:[{ d:'bm/pl-badge.jpg', cap:'premierleague.com — season, matchweek and club filters' },
+     vars:[['Season',0,0,{ bench:[{ d:'bm/pl-badge.jpg', m:'bm/pl-matchweek-m.jpg', cap:'premierleague.com — season, matchweek and club filters' },
+                                   { d:'bm/acb.jpg', m:'bm/acb-m.jpg', cap:'Liga Endesa — competition, season, round and team in one row' },
                                    { d:'bm/afl-filters.jpg', cap:'AFL — competition, season, team, venue and city' },
                                    { d:'bm/nrl-round.jpg', m:'bm/nrl-round-m.jpg', cap:'NRL — competition, season, team and round' }],
                            today:'The only control is a bar of months, for the current season only.',
                            hyp:'A season filter next to the matchweek: past seasons are one tap away.' }],
            ['Team',1,1,{ bench:[{ d:'bm/fotmob-fixtures.jpg', cap:'FotMob — by date, by round or by team, with a season filter' },
-                                 { d:'bm/afl-filters.jpg', cap:'AFL — a team filter over one schedule' }],
+                                 { d:'bm/afl-filters.jpg', cap:'AFL — a team filter over one schedule' },
+                                 { d:'bm/euro.jpg', m:'bm/euro-m.jpg', cap:'EuroLeague — season, phase and a team filter' },
+                                 { d:'bm/mls.jpg', m:'bm/mls-m.jpg', cap:'MLS — all competitions and all clubs, one schedule' }],
                          today:'The team page lists matches by month. Competitions are only labels above the rows, with no filter.',
                          hyp:'The team’s whole season in one list, across all competitions, with a competition filter.' }]],
      after:[ { label:'Season', q:'', hl:['.sc-season-wrap'], demo:SEASON_DEMO },
@@ -347,7 +353,9 @@ const GROUPS = [
      hyp:'All actions sit together on the right as one clear button.',
      hypM:'Watch sits on the right as one clear button; the reminder stays next to the time.',
      bench:[{ d:'bm/nfl-state.jpg', cap:'NFL.com — one clear action on the right: Watch Replay, Tickets' },
-            { d:'bm/espn-where.jpg', cap:'ESPN — where to watch, on every match' }],
+            { d:'bm/espn-where.jpg', cap:'ESPN — where to watch, on every match' },
+            { d:'bm/euro.jpg', m:'bm/euro-m.jpg', cap:'EuroLeague — one action per game: Overview' },
+            { d:'bm/seriea.jpg', m:'bm/seriea-m.jpg', cap:'Serie A — the broadcaster on every match: DAZN, Sky' }],
      today:'The reminder is on the far left and Watch is a thumbnail on the far right. The thumbnail repeats both crests and club colours, and cuts team names on mobile.',
      before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
                 hl:{ d:[[4.6,30,4.6,70],[86.4,30,9,70]], m:[[7.5,34.5,14,45],[36.5,39.5,22,28],[63.5,34.5,29.5,45]] } } ],
@@ -355,7 +363,8 @@ const GROUPS = [
    { id:'states', t:'The row follows the match',
      hyp:'The row shows what you can do right now: Upcoming – time and reminder, Live – live status, score and Watch, FT – final score and Watch Replay, not on DAZN – where to watch it.',
      bench:[{ d:'bm/nfl-state.jpg', cap:'NFL.com — the row follows the game: FINAL with Watch Replay, LOCAL with Tickets' },
-            { d:'bm/uefa-state.jpg', cap:'UEFA — final scores and Watch in the row' },
+            { d:'bm/uefa-state.jpg', m:'bm/uefa-m.jpg', cap:'UEFA — final scores and Watch in the row' },
+            { d:'bm/mls.jpg', m:'bm/mls-m.jpg', cap:'MLS — Final with the score and Highlights, upcoming games with Tickets' },
             { d:'bm/nhl-day.jpg', m:'bm/nhl-day-m.jpg', cap:'NHL.com — How to Watch on every game' }],
      hypM:'The row shows what you can do right now: Upcoming – time and reminder, Live – live status, score and Watch, FT – final score and replay, not on DAZN – where to watch it.',
      today:'The row looks the same before, during and after the match. A row without rights has no action and no explanation.',
@@ -364,6 +373,9 @@ const GROUPS = [
      after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft','.sc-card.is-live:has(.sc-partner)','.sc-card.is-live:not(:has(.sc-partner))','.mt.is-ft','.mt.is-live:has(.is-partner)','.mt.is-live:not(:has(.is-partner))'], demo:STATES_DEMO } ] },
    { id:'result', t:'The result at a glance',
      hyp:'The result reads at a glance: the loser’s score is greyed.',
+     bench:[{ d:'bm/euro.jpg', m:'bm/euro-m.jpg', cap:'EuroLeague — the winner’s score is highlighted' },
+            { d:'bm/acb.jpg', m:'bm/acb-m.jpg', cap:'Liga Endesa — the winner’s score is bold, the loser’s is light' },
+            { d:'bm/nba-final.jpg', m:'bm/nba-final-m.jpg', cap:'NBA.com — FINAL, with an arrow at the winner’s score' }],
      today:'Both scores look the same.',
      before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[43.5,73,13,5.5]], m:[[83,80.5,9,9]] } } ],
      after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft .sc-score','.mt.is-ft .mt-teams'], demo:RESULT_DEMO } ] } ] } ] },
@@ -374,7 +386,8 @@ const GROUPS = [
      hyp:'Events are navigated by date, with an Upcoming / Previous switcher.',
      today:'Past events are not in the schedule. You have to go to another tab: Archive in F1.',
      bench:[{ d:'bm/ufc-past.jpg', cap:'UFC — Upcoming / Past on the same page' },
-            { d:'bm/f1-calendar.jpg', cap:'formula1.com — Previous, Next and Upcoming race weekends' }],
+            { d:'bm/f1-calendar.jpg', cap:'formula1.com — Previous, Next and Upcoming race weekends' },
+            { d:'bm/f1-podium.jpg', m:'bm/f1-podium-m.jpg', cap:'formula1.com — a past round keeps its podium on the card' }],
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 26 Nov 2026', d:'img/d-f1-sched.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[12.2,24.6,17.6,5]] } } ],
      after:[ { label:'F1', q:'comp=f1', hl:['.f1-tabs'], demo:PREV_DEMO } ] },
@@ -388,6 +401,7 @@ const GROUPS = [
   { name:'Event card', topics:[
    { id:'session', t:'The card follows the session',
      hyp:'The card follows the session: reminder before, Watch and a live highlight during, Watch Replay after.',
+     bench:[{ d:'bm/f1-podium.jpg', m:'bm/f1-podium-m.jpg', cap:'formula1.com — once the race is over, the card shows the podium' }],
      today:'Every card looks the same and has no Watch button.',
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[6.2,22,13.5,5.5],[6.2,51.8,13.5,5.5],[6.2,81.6,13.5,5.5]] } } ],
@@ -663,7 +677,7 @@ function hints(fr, v, d){ const demo = v && v.demo && v.demo[d]; if (demo) presc
 
 /* bump when the deck needs a newer stand (e.g. the sdDemo hook): a cached old stand can't be reused */
 const STAND_V = '20261207f';
-const BM_V = '20261207';   /* benchmark screenshots: bump when img/bm changes */
+const BM_V = '20261207b';   /* benchmark screenshots: bump when img/bm changes */
 function frameUrl(v){ return STAND + '?embed&v=' + STAND_V + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
 function decorate(fr, v, d){
@@ -740,7 +754,7 @@ function benchShow(){
 function benchStart(list){
   clearInterval(benchTimer);
   /* on mobile, phone captures go first; desktop-only captures still show, in the browser frame */
-  benchList = dev === 'm' ? [...list.filter(x => x.m), ...list.filter(x => !x.m)] : list;
+  benchList = dev === 'm' ? [...list.filter(x => x.m), ...list.filter(x => !x.m)] : list.filter(x => x.d);   /* a phone-only capture skips the desktop */
   benchShow();
   if (AUTO && !RM.matches && benchList.length > 1) benchTimer = setInterval(() => { bi++; benchShow(); }, 5000);
 }
