@@ -739,6 +739,17 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .sc-ropt span{flex:1 1 auto;white-space:nowrap}
 .sc-ropt small{text-align:right}
 .sc-ropt small{font-weight:400;font-size:12px;line-height:1.3;color:#8D9295;white-space:nowrap}
+/* 07.12.2026 — вариант A (stand/lab/matchweek-menu.html, «ок» Nik): туры в две строки.
+   280; пункт 52, p8 36 8 12, между пунктами 2; название 14/20 Bold, под ним даты 12/16 #8D9295,
+   цифры одной ширины; галочка справа (как у сезона). Жёлтая точка #F7FF1A — текущий тур,
+   только когда выбран другой. */
+.sc-rmenu.is-2l{width:280px}
+.sc-rmenu.is-2l .sc-opt.sc-ropt{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;
+  height:52px;padding:8px 36px 8px 12px}
+.sc-rmenu.is-2l .sc-ropt span{flex:0 0 auto;display:flex;align-items:center;font-size:14px;line-height:20px}
+.sc-rmenu.is-2l .sc-ropt small{text-align:left;font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
+.sc-rcur{display:none;width:6px;height:6px;margin-left:8px;border-radius:50%;background:#F7FF1A}
+.sc-ropt[data-cur]:not([aria-selected="true"]) .sc-rcur{display:block}
 .sc-arrow{width:32px;height:32px;flex:0 0 32px;display:flex;align-items:center;justify-content:center;
   border:1px solid rgba(249,250,250,.1);border-radius:50%;background:rgba(8,14,18,.64);cursor:pointer;
   transition:background-color .15s linear,border-color .15s linear,transform .1s ease-out}
@@ -1085,6 +1096,20 @@ html[data-comp="f1"] .lay-ab{display:none}
 .sc-rmenu[hidden]{transform:translate(-50%,-6px)}
 @starting-style{.sc-rmenu:not([hidden]){transform:translate(-50%,-6px)}}
 .sc-menu .sc-opt{flex:0 0 auto}
+/* меню туров (07.12.2026): панель не скроллится сама — прокручивается .sc-rlist внутри.
+   Системная полоса скрыта; вместо неё тонкий ползунок 4px в своей дорожке справа
+   (виден при наведении и прокрутке) и фейды 24px у обрезанного края. */
+.sc-menu.sc-rmenu{padding:0;gap:0;max-height:none;overflow:hidden}
+.sc-rlist{position:relative;display:flex;flex-direction:column;gap:2px;max-height:428px;overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-width:none;padding:6px 14px 6px 6px;--ft:0px;--fb:24px;
+  -webkit-mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent);
+          mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent)}
+.sc-rlist::-webkit-scrollbar{display:none}
+.sc-rlist .sc-opt{flex:0 0 auto}
+.sc-rthumb{position:absolute;right:4px;top:0;width:4px;border-radius:2px;background:#3D4549;opacity:0;
+  pointer-events:none;transition:opacity .2s linear}
+.sc-rmenu:hover .sc-rthumb,.sc-rmenu.is-scrolling .sc-rthumb{opacity:1}
+@media (prefers-reduced-motion:reduce){.sc-rthumb{transition:none}}
 .sc-opt,.f1-opt{color:#C5C7CA}
 .sc-opt[aria-selected="true"],.sc-opt:hover,.sc-opt:focus-visible,
 .f1-opt[aria-selected="true"],.f1-opt:hover,.f1-opt:focus-visible{color:#F9FAFA}
@@ -2934,45 +2959,46 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <button class="sc-arrow sc-prev" type="button" aria-label="Previous matchweek"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
             <div class="sc-wtab-wrap">
               <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Matchweek 12</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Nov 27 - Nov 29</span><span class="sc-mw-dates-m">Nov 27 – Nov 29</span></button>
-              <div class="sc-menu sc-rmenu" role="listbox" aria-label="Matchweek" hidden>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="0"><span>Matchweek 1</span><small>Aug 21 - Aug 24</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="1"><span>Matchweek 2</span><small>Aug 29 - Aug 30</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="2"><span>Matchweek 3</span><small>Sep 12 - Sep 14</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="3"><span>Matchweek 4</span><small>Sep 19 - Sep 20</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="4"><span>Matchweek 5</span><small>Sep 26 - Sep 28</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="5"><span>Matchweek 6</span><small>Oct 3 - Oct 4</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="6"><span>Matchweek 7</span><small>Oct 17 - Oct 19</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="7"><span>Matchweek 8</span><small>Oct 24 - Oct 25</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="8"><span>Matchweek 9</span><small>Oct 30 - Nov 1</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="9"><span>Matchweek 10</span><small>Nov 6 - Nov 8</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="10"><span>Matchweek 11</span><small>Nov 21 - Nov 23</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="true" data-page="11"><span>Matchweek 12</span><small>Nov 27 - Nov 29</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="12"><span>Matchweek 13</span><small>Dec 1 - Dec 3</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="13"><span>Matchweek 14</span><small>Dec 5 - Dec 7</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="14"><span>Matchweek 15</span><small>Dec 12 - Dec 14</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="15"><span>Matchweek 16</span><small>Dec 19 - Dec 20</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="16"><span>Matchweek 17</span><small>Dec 26 - Dec 27</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="17"><span>Matchweek 18</span><small>Dec 29 - Dec 30</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="18"><span>Matchweek 19</span><small>Jan 2 - Jan 4</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="19"><span>Matchweek 20</span><small>Jan 16 - Jan 17</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="20"><span>Matchweek 21</span><small>Jan 23 - Jan 25</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="21"><span>Matchweek 22</span><small>Jan 30 - Jan 31</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="22"><span>Matchweek 23</span><small>Feb 6 - Feb 8</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="23"><span>Matchweek 24</span><small>Feb 13 - Feb 14</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="24"><span>Matchweek 25</span><small>Feb 20 - Feb 22</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="25"><span>Matchweek 26</span><small>Feb 27 - Feb 28</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="26"><span>Matchweek 27</span><small>Mar 6 - Mar 8</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="27"><span>Matchweek 28</span><small>Mar 13 - Mar 14</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="28"><span>Matchweek 29</span><small>Mar 20 - Mar 21</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="29"><span>Matchweek 30</span><small>Apr 3 - Apr 5</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="30"><span>Matchweek 31</span><small>Apr 10 - Apr 11</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="31"><span>Matchweek 32</span><small>Apr 17 - Apr 19</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="32"><span>Matchweek 33</span><small>Apr 24 - Apr 25</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="33"><span>Matchweek 34</span><small>May 1 - May 3</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="34"><span>Matchweek 35</span><small>May 8 - May 9</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="35"><span>Matchweek 36</span><small>May 15 - May 16</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="36"><span>Matchweek 37</span><small>May 18 - May 19</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="37"><span>Matchweek 38</span><small>May 23</small></button>
+              <div class="sc-menu sc-rmenu is-2l" role="listbox" aria-label="Matchweek" hidden><div class="sc-rlist">
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="0"><span>Matchweek 1<i class="sc-rcur" aria-hidden="true"></i></span><small>Aug 21 – 24</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="1"><span>Matchweek 2<i class="sc-rcur" aria-hidden="true"></i></span><small>Aug 29 – 30</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="2"><span>Matchweek 3<i class="sc-rcur" aria-hidden="true"></i></span><small>Sep 12 – 14</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="3"><span>Matchweek 4<i class="sc-rcur" aria-hidden="true"></i></span><small>Sep 19 – 20</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="4"><span>Matchweek 5<i class="sc-rcur" aria-hidden="true"></i></span><small>Sep 26 – 28</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="5"><span>Matchweek 6<i class="sc-rcur" aria-hidden="true"></i></span><small>Oct 3 – 4</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="6"><span>Matchweek 7<i class="sc-rcur" aria-hidden="true"></i></span><small>Oct 17 – 19</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="7"><span>Matchweek 8<i class="sc-rcur" aria-hidden="true"></i></span><small>Oct 24 – 25</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="8"><span>Matchweek 9<i class="sc-rcur" aria-hidden="true"></i></span><small>Oct 30 – Nov 1</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="9"><span>Matchweek 10<i class="sc-rcur" aria-hidden="true"></i></span><small>Nov 6 – 8</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="10"><span>Matchweek 11<i class="sc-rcur" aria-hidden="true"></i></span><small>Nov 21 – 23</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="true" data-page="11" data-cur><span>Matchweek 12<i class="sc-rcur" aria-hidden="true"></i></span><small>Nov 27 – 29</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="12"><span>Matchweek 13<i class="sc-rcur" aria-hidden="true"></i></span><small>Dec 1 – 3</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="13"><span>Matchweek 14<i class="sc-rcur" aria-hidden="true"></i></span><small>Dec 5 – 7</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="14"><span>Matchweek 15<i class="sc-rcur" aria-hidden="true"></i></span><small>Dec 12 – 14</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="15"><span>Matchweek 16<i class="sc-rcur" aria-hidden="true"></i></span><small>Dec 19 – 20</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="16"><span>Matchweek 17<i class="sc-rcur" aria-hidden="true"></i></span><small>Dec 26 – 27</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="17"><span>Matchweek 18<i class="sc-rcur" aria-hidden="true"></i></span><small>Dec 29 – 30</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="18"><span>Matchweek 19<i class="sc-rcur" aria-hidden="true"></i></span><small>Jan 2 – 4</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="19"><span>Matchweek 20<i class="sc-rcur" aria-hidden="true"></i></span><small>Jan 16 – 17</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="20"><span>Matchweek 21<i class="sc-rcur" aria-hidden="true"></i></span><small>Jan 23 – 25</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="21"><span>Matchweek 22<i class="sc-rcur" aria-hidden="true"></i></span><small>Jan 30 – 31</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="22"><span>Matchweek 23<i class="sc-rcur" aria-hidden="true"></i></span><small>Feb 6 – 8</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="23"><span>Matchweek 24<i class="sc-rcur" aria-hidden="true"></i></span><small>Feb 13 – 14</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="24"><span>Matchweek 25<i class="sc-rcur" aria-hidden="true"></i></span><small>Feb 20 – 22</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="25"><span>Matchweek 26<i class="sc-rcur" aria-hidden="true"></i></span><small>Feb 27 – 28</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="26"><span>Matchweek 27<i class="sc-rcur" aria-hidden="true"></i></span><small>Mar 6 – 8</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="27"><span>Matchweek 28<i class="sc-rcur" aria-hidden="true"></i></span><small>Mar 13 – 14</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="28"><span>Matchweek 29<i class="sc-rcur" aria-hidden="true"></i></span><small>Mar 20 – 21</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="29"><span>Matchweek 30<i class="sc-rcur" aria-hidden="true"></i></span><small>Apr 3 – 5</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="30"><span>Matchweek 31<i class="sc-rcur" aria-hidden="true"></i></span><small>Apr 10 – 11</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="31"><span>Matchweek 32<i class="sc-rcur" aria-hidden="true"></i></span><small>Apr 17 – 19</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="32"><span>Matchweek 33<i class="sc-rcur" aria-hidden="true"></i></span><small>Apr 24 – 25</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="33"><span>Matchweek 34<i class="sc-rcur" aria-hidden="true"></i></span><small>May 1 – 3</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="34"><span>Matchweek 35<i class="sc-rcur" aria-hidden="true"></i></span><small>May 8 – 9</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="35"><span>Matchweek 36<i class="sc-rcur" aria-hidden="true"></i></span><small>May 15 – 16</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="36"><span>Matchweek 37<i class="sc-rcur" aria-hidden="true"></i></span><small>May 18 – 19</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="37"><span>Matchweek 38<i class="sc-rcur" aria-hidden="true"></i></span><small>May 23</small></button>
+              </div><i class="sc-rthumb" aria-hidden="true"></i>
               </div>
             </div>
             <button class="sc-arrow sc-next" type="button" aria-label="Next matchweek"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
@@ -11951,12 +11977,13 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <button class="sc-arrow sc-prev" type="button" aria-label="Previous week"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
             <div class="sc-wtab-wrap">
               <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Week 13</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Nov 26 - Dec 1</span><span class="sc-mw-dates-m">Nov 26 – Dec 1</span></button>
-              <div class="sc-menu sc-rmenu" role="listbox" aria-label="Week" hidden>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="0"><span>Week 11</span><small>Nov 13 - Nov 17</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="1"><span>Week 12</span><small>Nov 20 - Nov 24</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="true" data-page="2"><span>Week 13</span><small>Nov 26 - Dec 1</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="3"><span>Week 14</span><small>Dec 4 - Dec 8</small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="4"><span>Week 15</span><small>Dec 11 - Dec 15</small></button>
+              <div class="sc-menu sc-rmenu is-2l" role="listbox" aria-label="Week" hidden><div class="sc-rlist">
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="0"><span>Week 11<i class="sc-rcur" aria-hidden="true"></i></span><small>Nov 13 – 17</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="1"><span>Week 12<i class="sc-rcur" aria-hidden="true"></i></span><small>Nov 20 – 24</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="true" data-page="2" data-cur><span>Week 13<i class="sc-rcur" aria-hidden="true"></i></span><small>Nov 26 – Dec 1</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="3"><span>Week 14<i class="sc-rcur" aria-hidden="true"></i></span><small>Dec 4 – 8</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="4"><span>Week 15<i class="sc-rcur" aria-hidden="true"></i></span><small>Dec 11 – 15</small></button>
+              </div><i class="sc-rthumb" aria-hidden="true"></i>
               </div>
             </div>
             <button class="sc-arrow sc-next" type="button" aria-label="Next week"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
@@ -13861,12 +13888,13 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <button class="sc-arrow sc-prev" type="button" aria-label="Previous day"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
             <div class="sc-wtab-wrap">
               <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Today</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Sun, Nov 29</span><span class="sc-mw-dates-m">Sun, Nov 29</span></button>
-              <div class="sc-menu sc-rmenu" role="listbox" aria-label="Day" hidden>
+              <div class="sc-menu sc-rmenu" role="listbox" aria-label="Day" hidden><div class="sc-rlist">
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="0"><span>Fri, Nov 27</span><small></small></button>
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="1"><span>Sat, Nov 28</span><small></small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="true" data-page="2"><span>Sun, Nov 29</span><small>Today</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="true" data-page="2" data-cur><span>Sun, Nov 29</span><small>Today</small></button>
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="3"><span>Mon, Nov 30</span><small></small></button>
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="4"><span>Tue, Dec 1</span><small></small></button>
+              </div><i class="sc-rthumb" aria-hidden="true"></i>
               </div>
             </div>
             <button class="sc-arrow sc-next" type="button" aria-label="Next day"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
@@ -14766,12 +14794,13 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <button class="sc-arrow sc-prev" type="button" aria-label="Previous day"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
             <div class="sc-wtab-wrap">
               <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Today</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Sun, Nov 29</span><span class="sc-mw-dates-m">Sun, Nov 29</span></button>
-              <div class="sc-menu sc-rmenu" role="listbox" aria-label="Day" hidden>
+              <div class="sc-menu sc-rmenu" role="listbox" aria-label="Day" hidden><div class="sc-rlist">
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="0"><span>Fri, Nov 27</span><small></small></button>
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="1"><span>Sat, Nov 28</span><small></small></button>
-              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="true" data-page="2"><span>Sun, Nov 29</span><small>Today</small></button>
+              <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="true" data-page="2" data-cur><span>Sun, Nov 29</span><small>Today</small></button>
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="3"><span>Mon, Nov 30</span><small></small></button>
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="4"><span>Tue, Dec 1</span><small></small></button>
+              </div><i class="sc-rthumb" aria-hidden="true"></i>
               </div>
             </div>
             <button class="sc-arrow sc-next" type="button" aria-label="Next day"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
@@ -19378,7 +19407,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     var rOpen = function(o){
       if (!rMenu) return;
       rMenu.hidden = !o; rBtn.setAttribute('aria-expanded', o);
-      if (o) { var sel = rMenu.querySelector('[aria-selected="true"]') || ropts[0]; menuCenter(rMenu, sel); sel.focus({preventScroll:true}); }
+      if (o) { var sel = rMenu.querySelector('[aria-selected="true"]') || ropts[0], rl = rMenu.querySelector('.sc-rlist'); menuCenter(rl, sel); menuThumb(rMenu); sel.focus({preventScroll:true}); }
     };
     root._round = { close: function(){ if (rMenu && !rMenu.hidden) rOpen(false); } };
     rBtn.addEventListener('click', function(e){
@@ -19666,6 +19695,24 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
   // ---- колокольчик уведомлений: контур ↔ заливка + «Звонок» (SD2): nb-ring при включении, nb-dip при выключении ----
   // выпадающее меню с прокруткой: выбранный пункт — по центру видимой части
   window.menuCenter = function(m, sel){ if (m && sel) m.scrollTop = Math.max(0, sel.offsetTop - (m.clientHeight - sel.offsetHeight) / 2); };
+  // меню туров: свой тонкий ползунок и фейды у обрезанных краёв списка
+  window.menuThumb = function(m){
+    var l = m && m.querySelector('.sc-rlist'), th = m && m.querySelector('.sc-rthumb');
+    if (!l || !th) return;
+    var upd = function(){
+      var h = l.clientHeight, H = l.scrollHeight, t = l.scrollTop, can = H > h + 1;
+      th.style.display = can ? '' : 'none'; if (!can) { l.style.setProperty('--fb', '0px'); return; }
+      var th_h = Math.max(32, h * h / H);
+      th.style.height = th_h + 'px'; th.style.top = (6 + (h - 12 - th_h) * (t / (H - h))) + 'px';
+      l.style.setProperty('--ft', t > 2 ? '24px' : '0px'); l.style.setProperty('--fb', t < H - h - 2 ? '24px' : '0px');
+    };
+    if (!l._thumb) {
+      var tm = 0; l._thumb = upd;
+      l.addEventListener('scroll', function(){ upd(); m.classList.add('is-scrolling'); clearTimeout(tm);
+        tm = setTimeout(function(){ m.classList.remove('is-scrolling'); }, 700); }, {passive:true});
+    }
+    upd();
+  };
   window.ringBell = function(b){
     var on = b.getAttribute('aria-pressed') === 'true';
     b.classList.remove('nb-ring', 'nb-dip'); void b.offsetWidth;
