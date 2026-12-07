@@ -619,7 +619,7 @@ async function runDemo(fr, steps, d){
       /* what the viewer switched on (the reminder) stays on after the redraw */
       const on = new Set(rows().flatMap(r => [...r.querySelectorAll('[aria-pressed="true"]')].map(b => b.className)));
       try { win.sdDemo.setRowState(arg, n); fr.dataset.dirty = '1'; } catch(e) { break; }
-      rows().forEach(r => on.forEach(cls => { const b = [...r.querySelectorAll('[aria-pressed]')].find(x => x.className === cls); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }));
+      rows().forEach(r => on.forEach(cls => { const b = [...r.querySelectorAll('[aria-pressed]')].find(x => x.className === cls); if (b && b.getAttribute('aria-pressed') !== 'true') b.setAttribute('aria-pressed', 'true'); }));   /* silent restore: no second bell swing */
     }   /* the demo put the screen back as it was: no reload needed */
   }
   return !run.stop;
@@ -659,7 +659,7 @@ async function loopDemo(fr, v, d){
 function hints(fr, v, d){ const demo = v && v.demo && v.demo[d]; if (demo) prescroll(fr, demo); }
 
 /* bump when the deck needs a newer stand (e.g. the sdDemo hook): a cached old stand can't be reused */
-const STAND_V = '20261207a';
+const STAND_V = '20261207b';
 function frameUrl(v){ return STAND + '?embed&v=' + STAND_V + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
 function decorate(fr, v, d){
