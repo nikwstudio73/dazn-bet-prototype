@@ -660,6 +660,7 @@ function hints(fr, v, d){ const demo = v && v.demo && v.demo[d]; if (demo) presc
 
 /* bump when the deck needs a newer stand (e.g. the sdDemo hook): a cached old stand can't be reused */
 const STAND_V = '20261207b';
+const BM_V = '20261207';   /* benchmark screenshots: bump when img/bm changes */
 function frameUrl(v){ return STAND + '?embed&v=' + STAND_V + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
 function decorate(fr, v, d){
@@ -724,7 +725,7 @@ function benchShow(){
   bi = (bi + L.length) % L.length;
   const x = L[bi], [who, what] = x.cap.split(' — '), phone = dev === 'm' && x.m;
   const dots = L.length > 1 ? `<div class="dots">${L.map((_, i) => `<em class="${i === bi ? 'on' : ''}"></em>`).join('')}</div>` : '';
-  const img = `<img class="bshot" src="img/${phone ? x.m : x.d}" alt="${esc(who)}" draggable="false">`;
+  const img = `<img class="bshot" src="img/${phone ? x.m : x.d}?v=${BM_V}" alt="${esc(who)}" draggable="false">`;
   $('#bench').dataset.kind = phone ? 'phone' : 'browser';
   $('#bench').innerHTML = (phone
       ? `<div class="phone"><div class="scr">${img}</div></div>${dots}`
