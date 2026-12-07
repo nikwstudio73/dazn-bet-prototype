@@ -460,7 +460,7 @@ const CSS = '.dev-bar,.tm-dev{display:none!important}'
   /* the exact point of the tap: a small dot that appears at the squeeze */
   + '.dk-dot{width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35)}'
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
-let AUTO = true;                                   /* Auto play is on every time the slide opens */
+let AUTO = false;                                  /* opens in Prototype mode (Nik, 7 Dec 2026); Demo — by the switch or ↻ */
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* a demo run can be paused (Auto play off) and resumed where it stopped */
 const hold = run => new Promise(r => { const f = () => (run.stop || !run.paused) ? r() : setTimeout(f, 80); f(); });
