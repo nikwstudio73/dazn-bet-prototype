@@ -229,8 +229,11 @@ button{font:inherit}
    ['swipe', px] drags the page · ['top'] scrolls back · ['wait', ms] · ['clean'] no reload needed */
 const NEXT_M = '.msheet-o[aria-selected="true"] + .msheet-o';            /* next option in the mobile sheet */
 const PREV_M = '.msheet-o:has(+ .msheet-o[aria-selected="true"])';     /* previous option in the mobile sheet */
-const NAV_DEMO = {   /* next unit with the arrow, then the list of units */
-  d:[ ['tap','.sc-next'], ['wait',1100], ['tap','.sc-wtab'], ['wait',900], ['tap','.sc-rmenu .sc-ropt[aria-selected="true"] + .sc-ropt'], ['wait',1600] ],
+/* desktop jump list: matchweeks / weeks in a menu (PL, NFL), days in a calendar (NBA, NHL).
+   The prototype holds 5 weeks / days around today, so the demo steps forward once and then back: it never runs off the data */
+const JUMP_PREV = '.sc-rmenu .sc-ropt:has(+ .sc-ropt[aria-selected="true"]), .sc-cal .sc-cday[data-i]:has(+ .sc-cday.is-sel)';
+const NAV_DEMO = {   /* next unit with the arrow, back with a chip on the strip, then the full list behind the calendar button */
+  d:[ ['tap','.sc-next'], ['wait',1100], ['tap','.sc-ptab:has(+ .sc-ptab.is-sel)'], ['wait',1100], ['tap','.sc-jump'], ['wait',900], ['tap',JUMP_PREV], ['wait',1600] ],
   m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',NEXT_M], ['wait',1600] ] };
 /* the prototype has data for 2026/27 only: open the list, point at last season, keep the current one */
 const SEASON_DEMO = {
@@ -267,20 +270,20 @@ const RESULT_DEMO = {   /* last matchweek is all results; the light rests on fin
   d:[ ['tap','.sc-prev'], ['wait',1100], ['spot','.sc-card.is-ft',0], ['wait',1800], ['spot','.sc-card.is-ft',1], ['wait',1800], ['unspot'], ['wait',300] ],
   m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',1100], ['spot','.mt.is-ft',0], ['wait',1800], ['spot','.mt.is-ft',1], ['wait',1800], ['unspot'], ['wait',300] ] };
 const PREV_DEMO = {   /* switch both ways, show a finished session in between */
-  d:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1-row.is-ft .f1-s'], ['tap','.f1-tab:not(.on)'], ['wait',1200] ],
-  m:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.mt-f1.is-ft .mt-f1-ty'], ['tap','.f1-tab:not(.on)'], ['wait',1200] ] };
+  d:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1c-s.is-ft .sc-watch'], ['tap','.f1-tab:not(.on)'], ['wait',1200] ],
+  m:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1t-s.is-ft .sc-watch'], ['tap','.f1-tab:not(.on)'], ['wait',1200] ] };
 const GP_DEMO = {
-  d:[ ['tap','.f1-gp'], ['wait',1000], ['tap','.f1-opt:has(+ .f1-opt[aria-selected="true"])'], ['wait',900], ['point','.f1-date',0] ],
+  d:[ ['tap','.f1-gp'], ['wait',1000], ['tap','.f1-opt:has(+ .f1-opt[aria-selected="true"])'], ['wait',900], ['point','.f1-dh',0] ],
   m:[ ['tap','.sc-comp[data-comp="f1"] .sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',900], ['point','.mt-dayh',0] ] };
 const SESSION_UP_DEMO = {   /* live status, then Watch, then the reminder on an upcoming session */
-  d:[ ['point','.f1-row.is-live .f1-s'], ['point','.f1-row.is-live .f1-th'], ['tap','.f1-row.is-time .sc-bell'], ['wait',1200] ],
-  m:[ ['point','.mt-f1.is-live .mt-f1-ty'], ['point','.mt-f1.is-live .mt-f1-th'], ['tap','.mt-f1.is-time .mt-bell'], ['wait',1200] ] };
+  d:[ ['point','.f1c.is-live .f1-live'], ['point','.f1c.is-live .sc-watch'], ['tap','.f1c.is-time .sc-bell'], ['wait',1200] ],
+  m:[ ['point','.f1t.is-live .f1-live'], ['point','.f1t.is-live .sc-watch'], ['tap','.f1t.is-time .mt-bell, .f1t.is-time .sc-bell'], ['wait',1200] ] };
 const SESSION_PREV_DEMO = {
-  d:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1-row.is-ft .f1-s',0], ['point','.f1-row.is-ft .f1-th',0] ],
-  m:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.mt-f1.is-ft .mt-f1-ty',0], ['point','.mt-f1.is-ft .mt-f1-th',0] ] };
+  d:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1c.is-ft .f1c-t',0], ['point','.f1c.is-ft .sc-watch',0] ],
+  m:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1t.is-ft .f1t-t',0], ['point','.f1t.is-ft .sc-watch, .f1t.is-ft .mt-watch',0] ] };
 const WEEKEND_DEMO = {   /* the session type leads each title: FP3, Qualifying, Race ('|' = aim at the text before it) */
-  d:[ ['point','.f1-row .f1-t',0,'|'], ['swipe',650], ['point','.f1-row .f1-t',3,'|'], ['swipe',890], ['point','.f1-row .f1-t',7,'|'], ['wait',600], ['back'] ],
-  m:[ ['point','.mt-f1 .mt-f1-t',0], ['point','.mt-f1 .mt-f1-t',3], ['swipe',420], ['point','.mt-f1 .mt-f1-t',7], ['wait',600], ['back'] ] };
+  d:[ ['point','.f1c .f1c-t',0,'|'], ['swipe',650], ['point','.f1c .f1c-t',3,'|'], ['swipe',890], ['point','.f1c .f1c-t',7,'|'], ['wait',600], ['back'] ],
+  m:[ ['point','.f1t .f1t-t',0], ['point','.f1t .f1t-t',3], ['swipe',420], ['point','.f1t .f1t-t',7], ['wait',600], ['back'] ] };
 
 const GROUPS = [
  { id:'tvt', name:'Team vs team', sections:[
@@ -405,8 +408,8 @@ const GROUPS = [
      today:'Every card looks the same and has no Watch button.',
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[6.2,22,13.5,5.5],[6.2,51.8,13.5,5.5],[6.2,81.6,13.5,5.5]] } } ],
-     after:[ { label:'Upcoming', q:'comp=f1', hl:['.f1-row.is-live',['.f1-row.is-time',1],'.mt-f1.is-live',['.mt-f1.is-time',1]], demo:SESSION_UP_DEMO },
-             { label:'Previous', q:'comp=f1', hl:[['.f1-row',2],['.mt-f1',2]], demo:SESSION_PREV_DEMO } ],
+     after:[ { label:'Upcoming', q:'comp=f1', hl:['.f1c.is-live',['.f1c.is-time',1],'.f1t.is-live',['.f1t.is-time',1]], demo:SESSION_UP_DEMO },
+             { label:'Previous', q:'comp=f1', hl:[['.f1c',2],['.f1t',2]], demo:SESSION_PREV_DEMO } ],
      vars:[['Upcoming',0,0],['Previous',0,1]] },
    { id:'weekend', t:'The whole event on one screen',
      hyp:'All sessions of an event fit on one screen: compact cards with the session type as a label (Race, Qualifying, Show).',
@@ -415,7 +418,7 @@ const GROUPS = [
      bench:[{ d:'bm/f1-cards.jpg', m:'bm/f1-cards-m.jpg', cap:'formula1.com — a whole race weekend as one card with its dates' }],
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[11.6,7,30.5,7.5],[11.6,36.8,30.5,7.5],[11.6,66.6,30.5,7.5]] } } ],
-     after:[ { label:'F1', q:'comp=f1', hl:[['.f1-row .f1-t',8],['.mt-f1 .mt-f1-txt',8]], demo:WEEKEND_DEMO } ] } ] } ] },
+     after:[ { label:'F1', q:'comp=f1', hl:[['.f1c .f1c-t',8],['.f1t .f1t-t',8]], demo:WEEKEND_DEMO } ] } ] } ] },
 ];
 
 /* ---------- helpers ---------- */
@@ -676,7 +679,7 @@ async function loopDemo(fr, v, d){
 function hints(fr, v, d){ const demo = v && v.demo && v.demo[d]; if (demo) prescroll(fr, demo); }
 
 /* bump when the deck needs a newer stand (e.g. the sdDemo hook): a cached old stand can't be reused */
-const STAND_V = '20261207g';
+const STAND_V = '20261208a';
 const BM_V = '20261207b';   /* benchmark screenshots: bump when img/bm changes */
 function frameUrl(v){ return STAND + '?embed&v=' + STAND_V + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
