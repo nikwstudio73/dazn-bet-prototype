@@ -805,7 +805,7 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 /* 08.12.2026 (Nik обновил .Nav/Period tab): r12, тур 18 Bold, выбранный — 18/1.38 + даты 14, p12 40, gap 8;
    день 24 Bold + 12 Regular, gap 8; у выбранного тура и у дней текст обрезан по высоте заглавных (text-box trim, как в Figma; номера туров — без обрезки) */
 .sc-ptab.is-sel{gap:8px;background:rgba(249,250,250,.16);cursor:default}
-.sc-ptab.is-cur::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(247,255,26,.1);pointer-events:none}
+/* текущий период, когда не выбран (Nik 08.12): фон как у остальных, жёлтым — только текст (подложку убрали) */
 .sc-ptab.is-empty{visibility:hidden;cursor:default}
 .sc-cal{position:absolute;top:calc(100% + 22px);left:0;z-index:60;width:338px;padding:16px;
   display:flex;flex-direction:column;gap:12px;background:#0C161C;border:1px solid #242D33;border-radius:16px;
