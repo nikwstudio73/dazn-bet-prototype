@@ -273,7 +273,7 @@ const PREV_DEMO = {   /* switch both ways, show a finished session in between */
   d:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1c-s.is-ft .sc-watch'], ['tap','.f1-tab:not(.on)'], ['wait',1200] ],
   m:[ ['tap','.f1-tab:not(.on)'], ['wait',900], ['point','.f1t-s.is-ft .sc-watch'], ['tap','.f1-tab:not(.on)'], ['wait',1200] ] };
 const GP_DEMO = {
-  d:[ ['tap','.f1-gp'], ['wait',1000], ['tap','.f1-opt:has(+ .f1-opt[aria-selected="true"])'], ['wait',900], ['point','.f1-dh',0] ],
+  d:[ ['tap','.f1-gp'], ['wait',1000], ['tap','.f1-opt:has(+ .f1-opt[aria-selected="true"])'], ['wait',900], ['point','.f1-date, .f1-dh',0] ],   /* the day header: sticky date on the left (.f1-date) or a heading row (.f1-dh) */
   m:[ ['tap','.sc-comp[data-comp="f1"] .sc-wtab'], ['wait',1100], ['tap',PREV_M], ['wait',900], ['point','.mt-dayh',0] ] };
 const SESSION_UP_DEMO = {   /* live status, then Watch, then the reminder on an upcoming session */
   d:[ ['point','.f1c.is-live .f1-live'], ['point','.f1c.is-live .sc-watch'], ['tap','.f1c.is-time .sc-bell'], ['wait',1200] ],
