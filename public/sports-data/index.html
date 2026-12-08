@@ -782,7 +782,8 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   border-radius:8px;background:rgba(249,250,250,.04);cursor:pointer;transition:background-color .15s linear}
 .sc-jump img{display:block;width:24px;height:24px}
 .sc-jump[aria-expanded="true"]{background:rgba(249,250,250,.12)}
-.sc-tabs{position:relative;display:flex;align-items:center;gap:8px}
+.sc-tabs{position:relative;display:flex;align-items:center;justify-content:center;gap:8px}
+.sc-lens{position:absolute;top:0;height:100%;border-radius:12px;background:rgba(249,250,250,.12);pointer-events:none}
 .sc-ptab.is-ghost{position:absolute;top:0;pointer-events:none}
 .sc-tabs[hidden]{display:none}
 .sc-ptab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
@@ -804,7 +805,7 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .sc-ptab.is-today > b{color:var(--brand-primary)}
 /* 08.12.2026 (Nik обновил .Nav/Period tab): r12, тур 18 Bold, выбранный — 18/1.38 + даты 14, p12 40, gap 8;
    день 24 Bold + 12 Regular, gap 8; у выбранного тура и у дней текст обрезан по высоте заглавных (text-box trim, как в Figma; номера туров — без обрезки) */
-.sc-ptab.is-sel{gap:8px;background:rgba(249,250,250,.16);cursor:default}
+.sc-ptab.is-sel{gap:8px;background:rgba(249,250,250,.04);cursor:default} /* + линза 12% под ней ≈ 16% из Figma */
 /* текущий период, когда не выбран (Nik 08.12): фон как у остальных, жёлтым — только текст (подложку убрали) */
 .sc-ptab.is-empty{visibility:hidden;cursor:default}
 .sc-cal{position:absolute;top:calc(100% + 22px);left:0;z-index:60;width:338px;padding:16px;
@@ -20581,33 +20582,47 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
         var lbl = isDay ? (pg.dataset.dates || '') + (t === 'Today' ? ', today' : '') : t + ', ' + rng(pg.dataset.dates || '');
         h += '<button class="' + cls + '" type="button" data-i="' + j + '" aria-label="' + lbl + (j === CUR_I && !sel ? ', current' : '') + '"' + (sel ? ' aria-current="true"' : '') + '>' + inner + '</button>';
       }
+      var oldSel = null;
+      Object.keys(before).forEach(function(k){ if (before[k].el.classList.contains('is-sel')) oldSel = before[k].r; });
       tabsEl.innerHTML = h; tabsEl.hidden = false;
-      // выбранная — ровно по центру полосы (Nik 08.12): у плашек дня разная ширина, поэтому
-      // недостающее с одной стороны добираем полем полосы (стрелки отъезжают на эти пиксели)
-      tabsEl.style.paddingLeft = tabsEl.style.paddingRight = '0px';
-      var sb = tabsEl.querySelector('.sc-ptab.is-sel'), tbr = tabsEl.getBoundingClientRect();
-      if (sb && tbr.width) { var sr = sb.getBoundingClientRect(), dc = (tbr.left + tbr.width / 2) - (sr.left + sr.width / 2);
-        if (dc > 0.5) tabsEl.style.paddingLeft = (2 * dc) + 'px'; else if (dc < -0.5) tabsEl.style.paddingRight = (-2 * dc) + 'px'; }
+      // SD6 08.12 (Nik: «прыгают»): подсветка выбранного — отдельная «линза» по центру полосы, она стоит
+      // на месте, а плашки проезжают под ней. Ширина полосы не уменьшается (стрелки не дёргаются),
+      // выбранная плашка ставится ровно в центр сдвигом всей ленты (position:relative; left)
+      tabsEl.style.left = '0px'; tabsEl.style.minWidth = '';
+      tabsEl._minW = Math.max(tabsEl._minW || 0, tabsEl.scrollWidth);
+      tabsEl.style.minWidth = tabsEl._minW + 'px';
+      var sb = tabsEl.querySelector('.sc-ptab.is-sel'), tbr = tabsEl.getBoundingClientRect(), lens = null;
+      tabsEl._measured = tbr.width > 0;
+      if (sb && tbr.width) {
+        var sr = sb.getBoundingClientRect(), dc = (tbr.left + tbr.width / 2) - (sr.left + sr.width / 2);
+        tabsEl.style.left = dc + 'px';
+        lens = document.createElement('i'); lens.className = 'sc-lens'; lens.setAttribute('aria-hidden', 'true');
+        lens.style.left = sb.offsetLeft + 'px'; lens.style.width = sb.offsetWidth + 'px';
+        tabsEl.insertBefore(lens, tabsEl.firstChild);
+      }
       if (!anim || !tabsEl.animate) return;
-      var EZ = 'cubic-bezier(.2,0,0,1)';
+      var EZ = 'cubic-bezier(.2,0,0,1)', D = 280;
       nb = tabsEl.getBoundingClientRect();
+      if (lens && oldSel && oldSel.width > 0) lens.animate([{ width: oldSel.width + 'px', transform: 'translateX(' + ((sb.offsetWidth - oldSel.width) / 2) + 'px)' }, { width: sb.offsetWidth + 'px', transform: 'none' }], { duration: D, easing: EZ });
       [].slice.call(tabsEl.querySelectorAll('.sc-ptab[data-i]')).forEach(function(e){
         var o = before[e.dataset.i], r = e.getBoundingClientRect();
-        if (o && o.r.width > 0 && r.width > 0) {
-          e.animate([{ transform: 'translateX(' + (o.r.left - r.left) + 'px)', width: o.r.width + 'px' }, { transform: 'none', width: r.width + 'px' }], { duration: 260, easing: EZ });
-          if (o.el.classList.contains('is-sel') !== e.classList.contains('is-sel'))
-            [].slice.call(e.children).forEach(function(c){ c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 60, easing: 'linear', fill: 'backwards' }); });
-        } else if (r.width > 0) e.animate([{ opacity: 0, transform: 'translateX(' + (dir * 40) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EZ });
+        if (o && o.r.width > 0 && r.width > 0)
+          e.animate([{ transform: 'translateX(' + (o.r.left - r.left) + 'px)' }, { transform: 'none' }], { duration: D, easing: EZ });
+        else if (r.width > 0)
+          e.animate([{ opacity: 0, transform: 'translateX(' + (dir * (r.width + 8)) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: D, easing: EZ });
       });
       Object.keys(before).forEach(function(k){
         if (tabsEl.querySelector('.sc-ptab[data-i="' + k + '"]')) return;
         var o = before[k], g = o.el;
         if (!(o.r.width > 0)) return;
-        g.classList.add('is-ghost'); g.removeAttribute('data-i'); g.setAttribute('aria-hidden', 'true'); g.inert = true; g.disabled = true; g.classList.remove('is-edge');
+        g.classList.add('is-ghost'); g.classList.remove('is-sel', 'is-edge'); g.removeAttribute('data-i'); g.setAttribute('aria-hidden', 'true'); g.inert = true; g.disabled = true;
         g.style.left = (o.r.left - nb.left) + 'px'; g.style.width = o.r.width + 'px'; tabsEl.appendChild(g);
-        g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-dir * 40) + 'px)' }], { duration: 200, easing: EZ }).onfinish = function(){ g.remove(); };
+        g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-dir * (o.r.width + 8)) + 'px)' }], { duration: D, easing: EZ }).onfinish = function(){ g.remove(); };
       });
     };
+    if (tabsEl) window.addEventListener('resize', function(){ tabsEl._minW = 0; if (!tabsEl.hidden && tabsEl.offsetParent) renderTabs(false); });
+    // полоса нарисована, пока лига скрыта (нулевые размеры) — перемерить, когда её покажут
+    if (tabsEl && window.ResizeObserver) new ResizeObserver(function(){ if (!tabsEl._measured && !tabsEl.hidden && tabsEl.offsetParent) renderTabs(false); }).observe(tabsEl);
     if (tabsEl) tabsEl.addEventListener('click', function(e){
       var b = e.target.closest('.sc-ptab[data-i]'); if (b && +b.dataset.i !== idx) show(+b.dataset.i);
     });
