@@ -766,6 +766,65 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .sc-today:hover{background:rgba(195,209,219,.18)}
 .sc-today:active{background:rgba(195,209,219,.24);transform:scale(.96)}
 @keyframes scTodayIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+/* SD6 (08.12.2026, Figma «Schedule navigation · Desktop» 11386:64086) — строка навигации:
+   слева .Nav/Jump button 44 (r8, белый 4% / ховер 8% / открыто 12%) и Today, по центру полоса
+   .Nav/Period strip (стрелки 32 — плашки через 16, плашки через 8), справа сезон.
+   Плашка .Nav/Period tab: 72, min 100, r16, p12 16; белый 4% / ховер 8% / выбрана 16%.
+   Тур: номер 24 Bold text/secondary; выбранный — название 24 Bold + даты 14 text/secondary, p12 24.
+   День: число 28 Bold + день недели 14 (Today у сегодняшнего). Текущий период, когда выбран
+   другой, — подложка brand/primary 10%. Выбранная плашка всегда в середине; на краях сезона —
+   пустые места. Меню туров и календарь — под строкой на 8, от левого края. */
+.sc-left{grid-column:1;justify-self:start;display:flex;align-items:center;gap:12px}
+.sc-left .sc-today{grid-column:auto}
+.sc-jump-wrap{position:relative}
+.sc-jump{width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;
+  border-radius:8px;background:rgba(249,250,250,.04);cursor:pointer;transition:background-color .15s linear}
+.sc-jump img{display:block;width:24px;height:24px}
+.sc-jump[aria-expanded="true"]{background:rgba(249,250,250,.12)}
+.sc-tabs{display:flex;align-items:center;gap:8px}
+.sc-tabs[hidden]{display:none}
+.sc-ptab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-width:100px;height:72px;padding:12px 16px;border:0;border-radius:16px;background:rgba(249,250,250,.04);
+  cursor:pointer;font-family:inherit;white-space:nowrap;transition:background-color .15s linear}
+.sc-ptab b{font-weight:var(--weight-bold);font-size:24px;line-height:1.32;color:#C5C7CA;font-variant-numeric:tabular-nums}
+.sc-ptab span{font-weight:400;font-size:14px;line-height:1.5;color:#C5C7CA}
+.sc-ptab.is-day{gap:2px}
+.sc-ptab.is-day b{font-size:28px;color:#F9FAFA}
+.sc-ptab.is-sel{gap:2px;background:rgba(249,250,250,.16);cursor:default}
+.sc-ptab.is-sel:not(.is-day){padding:12px 24px}
+.sc-ptab.is-sel b,.sc-ptab.is-day.is-sel span{color:#F9FAFA}
+.sc-ptab.is-cur::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(247,255,26,.1);pointer-events:none}
+.sc-ptab.is-empty{visibility:hidden;cursor:default}
+.sc-cal{position:absolute;top:calc(100% + 22px);left:0;z-index:60;width:338px;padding:16px;
+  display:flex;flex-direction:column;gap:12px;background:#0C161C;border:1px solid #242D33;border-radius:16px;
+  box-shadow:0 4px 8px rgba(8,14,18,.16)}
+.sc-cal[hidden]{display:none}
+.sc-chead{display:flex;align-items:center;justify-content:space-between;height:32px}
+.sc-cmonth{font-weight:var(--weight-bold);font-size:14px;line-height:18px;color:#F9FAFA}
+.sc-cwd,.sc-cgrid{display:grid;grid-template-columns:repeat(7,40px);gap:4px}
+.sc-cwd span{font-weight:400;font-size:12px;line-height:1.52;color:#8D9295;text-align:center}
+.sc-cday{position:relative;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;
+  font-family:inherit;font-weight:var(--weight-bold);font-size:18px;line-height:1;color:#F9FAFA;
+  transition:background-color .15s linear}
+.sc-cday:disabled{color:#4D5457;cursor:default}
+.sc-cday.is-sel{background:#F9FAFA;color:#080E12;cursor:default}
+.sc-cday.is-cur::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;
+  border-radius:50%;background:#F7FF1A}
+@media (min-width:813px){
+  .sc-wtab-wrap{display:none}
+  .sc-comp .sc-wnav{gap:16px}
+  .sc-jump:hover{background:rgba(249,250,250,.08)}
+  .sc-jump[aria-expanded="true"]:hover{background:rgba(249,250,250,.12)}
+  .sc-ptab:not(.is-sel):not(.is-empty):hover{background:rgba(249,250,250,.08)}
+  .sc-ptab:not(.is-sel):not(.is-day):hover b{color:#F9FAFA}
+  .sc-cday:not(:disabled):not(.is-sel):hover{background:rgba(249,250,250,.12)}
+  .sc-jump-wrap .sc-rmenu{left:0;right:auto;top:calc(100% + 22px);transform:none}
+  .sc-jump-wrap .sc-rmenu[hidden]{transform:translateY(-6px)}
+}
+@starting-style{.sc-jump-wrap .sc-rmenu:not([hidden]){transform:translateY(-6px)}}
+/* узкий десктоп 813–1099: пять плашек с Today и сезоном не помещаются — оставляем три, выбранная в середине */
+@media (min-width:813px) and (max-width:1099px){.sc-tabs>:first-child,.sc-tabs>:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){.sc-jump,.sc-ptab,.sc-cday{transition:none}}
 /* перелистывание тура: старая страница гаснет и уходит, новая въезжает с той стороны */
 .sc-mw.is-out{animation:scMwOut .12s ease-out forwards;pointer-events:none}
 .sc-mw.is-in{animation:scMwIn .24s cubic-bezier(.16,1,.3,1)}
@@ -1464,6 +1523,7 @@ html.embed::-webkit-scrollbar{display:none}
   .sc-comp .sc-season-wrap .sc-menu{left:0;right:auto}
   .sc-wnav{flex:1 1 auto;min-width:0;gap:0;justify-content:space-between}
   .sc-today{display:none !important}
+  .sc-left,.sc-tabs{display:none !important}
   .sc-comp[data-comp="f1"] .sc-rmenu{display:none !important}
   .sc-wtab{cursor:default;background:none !important;border-radius:0}
   .sc-wtab{flex:1 1 auto;min-width:0;padding:0;gap:2px}
@@ -2980,14 +3040,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <button class="lay-b" type="button" data-lay="b" aria-pressed="false">B · Cards</button>
           </div>
         </div>
-      <div class="sc-comp" data-comp="pl" data-season="2026/27">
+      <div class="sc-comp" data-comp="pl" data-nav="round" data-season="2026/27">
         <!-- хедер: Today слева, туры по центру (заголовок — дропдаун), сезон справа -->
         <div class="sc-week">
-          <button class="sc-today" type="button" data-page="11" hidden>Today</button>
-          <div class="sc-wnav">
-            <button class="sc-arrow sc-prev" type="button" aria-label="Previous matchweek"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
-            <div class="sc-wtab-wrap">
-              <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Matchweek 12</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Nov 27 - Nov 29</span><span class="sc-mw-dates-m">Nov 27 – Nov 29</span></button>
+          <div class="sc-left">
+            <div class="sc-jump-wrap">
+              <button class="sc-jump" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="All matchweeks"><img src="assets/pl/ic-calendar.png" alt="" width="24" height="24"></button>
               <div class="sc-menu sc-rmenu is-2l" role="listbox" aria-label="Matchweek" hidden><div class="sc-rlist">
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="0"><span>Matchweek 1<i class="sc-rcur" aria-hidden="true"></i></span><small>Aug 21 – 24</small></button>
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="1"><span>Matchweek 2<i class="sc-rcur" aria-hidden="true"></i></span><small>Aug 29 – 30</small></button>
@@ -3030,6 +3088,15 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
               </div><i class="sc-rthumb" aria-hidden="true"></i>
               </div>
             </div>
+          <button class="sc-today" type="button" data-page="11" hidden>Today</button>
+          </div>
+          <div class="sc-wnav">
+            <button class="sc-arrow sc-prev" type="button" aria-label="Previous matchweek"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
+            <div class="sc-wtab-wrap">
+              <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Matchweek 12</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Nov 27 - Nov 29</span><span class="sc-mw-dates-m">Nov 27 – Nov 29</span></button>
+
+            </div>
+            <div class="sc-tabs" role="group" aria-label="Matchweeks" data-cur="11"></div>
             <button class="sc-arrow sc-next" type="button" aria-label="Next matchweek"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
           </div>
           <div class="sc-season-wrap">
@@ -11998,14 +12065,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
           <button class="sc-empty-btn" type="button">Back to 2026/27</button>
         </div>
       </div>
-      <div class="sc-comp" data-comp="nfl" data-season="2026" hidden>
+      <div class="sc-comp" data-comp="nfl" data-nav="round" data-season="2026" hidden>
         <!-- хедер: Today слева, туры по центру (заголовок — дропдаун), сезон справа -->
         <div class="sc-week">
-          <button class="sc-today" type="button" data-page="2" hidden>Today</button>
-          <div class="sc-wnav">
-            <button class="sc-arrow sc-prev" type="button" aria-label="Previous week"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
-            <div class="sc-wtab-wrap">
-              <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Week 13</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Nov 26 - Dec 1</span><span class="sc-mw-dates-m">Nov 26 – Dec 1</span></button>
+          <div class="sc-left">
+            <div class="sc-jump-wrap">
+              <button class="sc-jump" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="All weeks"><img src="assets/pl/ic-calendar.png" alt="" width="24" height="24"></button>
               <div class="sc-menu sc-rmenu is-2l" role="listbox" aria-label="Week" hidden><div class="sc-rlist">
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="0"><span>Week 11<i class="sc-rcur" aria-hidden="true"></i></span><small>Nov 13 – 17</small></button>
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="1"><span>Week 12<i class="sc-rcur" aria-hidden="true"></i></span><small>Nov 20 – 24</small></button>
@@ -12015,6 +12080,15 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
               </div><i class="sc-rthumb" aria-hidden="true"></i>
               </div>
             </div>
+          <button class="sc-today" type="button" data-page="2" hidden>Today</button>
+          </div>
+          <div class="sc-wnav">
+            <button class="sc-arrow sc-prev" type="button" aria-label="Previous week"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
+            <div class="sc-wtab-wrap">
+              <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Week 13</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Nov 26 - Dec 1</span><span class="sc-mw-dates-m">Nov 26 – Dec 1</span></button>
+
+            </div>
+            <div class="sc-tabs" role="group" aria-label="Weeks" data-cur="2"></div>
             <button class="sc-arrow sc-next" type="button" aria-label="Next week"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
           </div>
           <div class="sc-season-wrap">
@@ -13909,14 +13983,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
           <button class="sc-empty-btn" type="button">Back to 2026</button>
         </div>
       </div>
-      <div class="sc-comp" data-comp="nba" data-season="2026-27" hidden>
+      <div class="sc-comp" data-comp="nba" data-nav="date" data-season="2026-27" hidden>
         <!-- хедер: Today слева, дни по центру (заголовок — дропдаун), сезон справа -->
         <div class="sc-week">
-          <button class="sc-today" type="button" data-page="2" hidden>Today</button>
-          <div class="sc-wnav">
-            <button class="sc-arrow sc-prev" type="button" aria-label="Previous day"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
-            <div class="sc-wtab-wrap">
-              <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Today</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Sun, Nov 29</span><span class="sc-mw-dates-m">Sun, Nov 29</span></button>
+          <div class="sc-left">
+            <div class="sc-jump-wrap">
+              <button class="sc-jump" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Pick a date"><img src="assets/pl/ic-calendar.png" alt="" width="24" height="24"></button>
               <div class="sc-menu sc-rmenu" role="listbox" aria-label="Day" hidden><div class="sc-rlist">
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="0"><span>Fri, Nov 27</span><small></small></button>
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="1"><span>Sat, Nov 28</span><small></small></button>
@@ -13925,7 +13997,17 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="4"><span>Tue, Dec 1</span><small></small></button>
               </div><i class="sc-rthumb" aria-hidden="true"></i>
               </div>
+              <div class="sc-cal" role="dialog" aria-label="Pick a date" hidden><div class="sc-chead"><button class="sc-arrow sc-cprev" type="button" aria-label="Previous month"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button><b class="sc-cmonth"></b><button class="sc-arrow sc-cnext" type="button" aria-label="Next month"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button></div><div class="sc-cwd" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="sc-cgrid"></div></div>
             </div>
+          <button class="sc-today" type="button" data-page="2" hidden>Today</button>
+          </div>
+          <div class="sc-wnav">
+            <button class="sc-arrow sc-prev" type="button" aria-label="Previous day"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
+            <div class="sc-wtab-wrap">
+              <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Today</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Sun, Nov 29</span><span class="sc-mw-dates-m">Sun, Nov 29</span></button>
+
+            </div>
+            <div class="sc-tabs" role="group" aria-label="Days" data-cur="2"></div>
             <button class="sc-arrow sc-next" type="button" aria-label="Next day"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
           </div>
           <div class="sc-season-wrap">
@@ -14815,14 +14897,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
           <button class="sc-empty-btn" type="button">Back to 2026-27</button>
         </div>
       </div>
-      <div class="sc-comp" data-comp="nhl" data-season="2026-27" hidden>
+      <div class="sc-comp" data-comp="nhl" data-nav="date" data-season="2026-27" hidden>
         <!-- хедер: Today слева, дни по центру (заголовок — дропдаун), сезон справа -->
         <div class="sc-week">
-          <button class="sc-today" type="button" data-page="2" hidden>Today</button>
-          <div class="sc-wnav">
-            <button class="sc-arrow sc-prev" type="button" aria-label="Previous day"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
-            <div class="sc-wtab-wrap">
-              <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Today</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Sun, Nov 29</span><span class="sc-mw-dates-m">Sun, Nov 29</span></button>
+          <div class="sc-left">
+            <div class="sc-jump-wrap">
+              <button class="sc-jump" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Pick a date"><img src="assets/pl/ic-calendar.png" alt="" width="24" height="24"></button>
               <div class="sc-menu sc-rmenu" role="listbox" aria-label="Day" hidden><div class="sc-rlist">
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="0"><span>Fri, Nov 27</span><small></small></button>
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="1"><span>Sat, Nov 28</span><small></small></button>
@@ -14831,7 +14911,17 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
               <button class="sc-opt sc-ropt" type="button" role="option" aria-selected="false" data-page="4"><span>Tue, Dec 1</span><small></small></button>
               </div><i class="sc-rthumb" aria-hidden="true"></i>
               </div>
+              <div class="sc-cal" role="dialog" aria-label="Pick a date" hidden><div class="sc-chead"><button class="sc-arrow sc-cprev" type="button" aria-label="Previous month"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button><b class="sc-cmonth"></b><button class="sc-arrow sc-cnext" type="button" aria-label="Next month"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button></div><div class="sc-cwd" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="sc-cgrid"></div></div>
             </div>
+          <button class="sc-today" type="button" data-page="2" hidden>Today</button>
+          </div>
+          <div class="sc-wnav">
+            <button class="sc-arrow sc-prev" type="button" aria-label="Previous day"><img src="assets/pl/ic-chev-l.png" alt="" width="16" height="16"></button>
+            <div class="sc-wtab-wrap">
+              <button class="sc-wtab" type="button" aria-haspopup="listbox" aria-expanded="false" aria-live="polite"><span class="sc-wt"><b class="sc-mw-title">Today</b><svg class="sc-wchev" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 7.6 10 13l5.4-5.4" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sc-mw-dates">Sun, Nov 29</span><span class="sc-mw-dates-m">Sun, Nov 29</span></button>
+
+            </div>
+            <div class="sc-tabs" role="group" aria-label="Days" data-cur="2"></div>
             <button class="sc-arrow sc-next" type="button" aria-label="Next day"><img src="assets/pl/ic-chev-r.png" alt="" width="16" height="16"></button>
           </div>
           <div class="sc-season-wrap">
@@ -15816,7 +15906,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
           <button class="sc-empty-btn" type="button">Back to 2026-27</button>
         </div>
       </div>
-      <div class="sc-comp" data-comp="f1" data-season="2026" hidden>
+      <div class="sc-comp" data-comp="f1" data-nav="round" data-season="2026" hidden>
         <!-- хедер: Today слева, туры по центру (заголовок — дропдаун), сезон справа -->
         <div class="sc-week">
           <div class="sc-wnav">
@@ -19849,6 +19939,36 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     var wk = root.querySelector('.sc-week');
     var tBtn = root.querySelector('.sc-today');
     var rBtn = root.querySelector('.sc-wtab'), rMenu = root.querySelector('.sc-rmenu');
+    // SD6: десктопная полоса плашек, кнопка перехода и календарь (Figma 11386:64086)
+    var jBtn = root.querySelector('.sc-jump'), cal = root.querySelector('.sc-cal'), tabsEl = root.querySelector('.sc-tabs');
+    var isDay = root.dataset.nav === 'date', CUR_I = tabsEl ? +tabsEl.dataset.cur : -1, rOpener = rBtn;
+    var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var MONL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    // «Nov 27 - Nov 29» → «Nov 27 – 29», «Oct 30 - Nov 1» → «Oct 30 – Nov 1»
+    var rng = function(d){ var p = d.split(' - '); if (p.length < 2) return d; var a = p[0].split(' '), b = p[1].split(' ');
+      return a[0] === b[0] ? p[0] + ' – ' + b[1] : p[0] + ' – ' + p[1]; };
+    // дата страницы дня: «Sun, Nov 29» + сезон «2026-27» (авг–дек — первый год, янв–июл — второй)
+    var pDate = function(pg){ var m = /(\w{3}) (\d+)$/.exec(pg.dataset.dates || ''); if (!m) return null;
+      var mi = MON.indexOf(m[1]), y0 = parseInt(root.dataset.season, 10); return { y: mi >= 7 ? y0 : y0 + 1, m: mi, d: +m[2] }; };
+    var renderTabs = function(){
+      if (!tabsEl) return;
+      var h = '';
+      for (var k = -2; k <= 2; k++) {
+        var j = idx + k, pg = pages[j];
+        if (!pg) { h += '<span class="sc-ptab' + (isDay ? ' is-day' : '') + ' is-empty" aria-hidden="true"></span>'; continue; }
+        var sel = j === idx, cls = 'sc-ptab' + (isDay ? ' is-day' : '') + (sel ? ' is-sel' : '') + (j === CUR_I && !sel ? ' is-cur' : '');
+        var t = pg.dataset.title, inner;
+        if (isDay) { var dd = pDate(pg); inner = '<b>' + (dd ? dd.d : '') + '</b><span>' + (t === 'Today' ? 'Today' : (pg.dataset.dates || '').slice(0, 3)) + '</span>'; }
+        else if (sel) inner = '<b>' + t + '</b><span>' + rng(pg.dataset.dates || '') + '</span>';
+        else { var num = /(\d+)$/.exec(t); inner = '<b>' + (num ? num[1] : t) + '</b>'; }
+        var lbl = isDay ? (pg.dataset.dates || '') + (t === 'Today' ? ', today' : '') : t + ', ' + rng(pg.dataset.dates || '');
+        h += '<button class="' + cls + '" type="button" data-i="' + j + '" aria-label="' + lbl + (j === CUR_I && !sel ? ', current' : '') + '"' + (sel ? ' aria-current="true"' : '') + '>' + inner + '</button>';
+      }
+      tabsEl.innerHTML = h; tabsEl.hidden = false;
+    };
+    if (tabsEl) tabsEl.addEventListener('click', function(e){
+      var b = e.target.closest('.sc-ptab[data-i]'); if (b && +b.dataset.i !== idx) show(+b.dataset.i);
+    });
     var ropts = rMenu ? [].slice.call(rMenu.querySelectorAll('.sc-ropt')) : [];
     var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var animT = 0;
@@ -19867,6 +19987,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       prev.disabled = idx === 0; next.disabled = idx === pages.length - 1;
       ropts.forEach(function(x){ x.setAttribute('aria-selected', +x.dataset.page === idx); });
       updToday(false);
+      renderTabs();
       // вернуть к началу списка — мгновенно и в момент, когда старая страница уже погасла:
       // плавный скролл одновременно со сменой контента дёргал страницу
       var back = o.scroll !== false && wk.getBoundingClientRect().top <= TB() + strip.offsetHeight + 0.5;
@@ -19891,10 +20012,51 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     // дропдаун туров / дней — тот же компонент, что меню сезона
     var rOpen = function(o){
       if (!rMenu) return;
-      rMenu.hidden = !o; rBtn.setAttribute('aria-expanded', o);
+      rMenu.hidden = !o; rOpener.setAttribute('aria-expanded', o);
       if (o) { var sel = rMenu.querySelector('[aria-selected="true"]') || ropts[0], rl = rMenu.querySelector('.sc-rlist'); menuCenter(rl, sel); menuThumb(rMenu); sel.focus({preventScroll:true}); }
     };
-    root._round = { close: function(){ if (rMenu && !rMenu.hidden) rOpen(false); } };
+    // календарь месяца (единица «день»): дни без данных выключены, выбранный — белый круг,
+    // сегодня (когда выбран другой) — жёлтая точка; неделя с понедельника
+    var cm = null, calKeys = {}, calMin = null, calMax = null;
+    pages.forEach(function(pg, i){ var d = pDate(pg); if (!d) return; calKeys[d.y + '-' + d.m + '-' + d.d] = i;
+      var v = d.y * 12 + d.m; if (calMin === null || v < calMin) calMin = v; if (calMax === null || v > calMax) calMax = v; });
+    var calRender = function(){
+      if (!cal || !cm) return;
+      cal.querySelector('.sc-cmonth').textContent = MONL[cm.m] + ' ' + cm.y;
+      var v = cm.y * 12 + cm.m;
+      cal.querySelector('.sc-cprev').disabled = v <= calMin; cal.querySelector('.sc-cnext').disabled = v >= calMax;
+      var lead = (new Date(cm.y, cm.m, 1).getDay() + 6) % 7, n = new Date(cm.y, cm.m + 1, 0).getDate(), h = '';
+      for (var i = 0; i < lead; i++) h += '<span></span>';
+      for (var d = 1; d <= n; d++) {
+        var p = calKeys[cm.y + '-' + cm.m + '-' + d], has = p !== undefined;
+        h += '<button class="sc-cday' + (has && p === idx ? ' is-sel' : '') + (has && p === CUR_I && p !== idx ? ' is-cur' : '')
+          + '" type="button"' + (has ? ' data-i="' + p + '"' : ' disabled') + '>' + d + '</button>';
+      }
+      cal.querySelector('.sc-cgrid').innerHTML = h;
+    };
+    var calOpen = function(o){
+      if (!cal) return;
+      if (o) { var d = pDate(pages[idx]) || pDate(pages[CUR_I]); cm = d ? { y: d.y, m: d.m } : cm; calRender(); }
+      cal.hidden = !o; jBtn.setAttribute('aria-expanded', o);
+    };
+    if (cal) {
+      cal.querySelector('.sc-cprev').addEventListener('click', function(e){ e.stopPropagation(); cm = cm.m ? { y: cm.y, m: cm.m - 1 } : { y: cm.y - 1, m: 11 }; calRender(); });
+      cal.querySelector('.sc-cnext').addEventListener('click', function(e){ e.stopPropagation(); cm = cm.m < 11 ? { y: cm.y, m: cm.m + 1 } : { y: cm.y + 1, m: 0 }; calRender(); });
+      cal.querySelector('.sc-cgrid').addEventListener('click', function(e){
+        var b = e.target.closest('.sc-cday[data-i]'); if (!b) return;
+        calOpen(false); show(+b.dataset.i); jBtn.focus({preventScroll:true});
+      });
+      document.addEventListener('click', function(e){ if (!cal.hidden && !cal.contains(e.target)) calOpen(false); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !cal.hidden) { calOpen(false); jBtn.focus({preventScroll:true}); } });
+    }
+    if (jBtn) jBtn.addEventListener('click', function(e){
+      e.stopPropagation(); if (root._season) root._season.close();
+      if (pages.every(function(p){ return p.hidden; })) return;
+      if (cal) { calOpen(cal.hidden); return; }
+      if (rMenu && rMenu.hidden) rOpener = jBtn;
+      rOpen(rMenu.hidden);
+    });
+    root._round = { close: function(){ if (rMenu && !rMenu.hidden) rOpen(false); if (cal && !cal.hidden) calOpen(false); } };
     rBtn.addEventListener('click', function(e){
       // F1 на мобиле: пилюля Гран-при → боттом-шит этапов; выбор — через меню F1 (.f1-opt → selectGP)
       if (MQ.matches && root.dataset.comp === 'f1') {
@@ -19911,17 +20073,17 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
           rMenu.getAttribute('aria-label'));
         return;
       }
-      e.stopPropagation(); if (root._season) root._season.close(); rOpen(rMenu.hidden);
+      e.stopPropagation(); if (root._season) root._season.close(); if (rMenu.hidden) rOpener = rBtn; rOpen(rMenu.hidden);
     });
     ropts.forEach(function(o, i){
-      o.addEventListener('click', function(){ rOpen(false); show(+o.dataset.page); rBtn.focus({preventScroll:true}); });
+      o.addEventListener('click', function(){ rOpen(false); show(+o.dataset.page); rOpener.focus({preventScroll:true}); });
       o.addEventListener('keydown', function(e){
         if (e.key === 'ArrowDown') { e.preventDefault(); ropts[Math.min(ropts.length - 1, i + 1)].focus(); }
         if (e.key === 'ArrowUp') { e.preventDefault(); ropts[Math.max(0, i - 1)].focus(); }
       });
     });
     document.addEventListener('click', function(e){ if (rMenu && !rMenu.hidden && !rMenu.contains(e.target)) rOpen(false); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && rMenu && !rMenu.hidden) { rOpen(false); rBtn.focus({preventScroll:true}); } });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && rMenu && !rMenu.hidden) { rOpen(false); rOpener.focus({preventScroll:true}); } });
     // Today → текущий тур; если сегодняшний день не первый в туре — доскроллить к нему
     if (tBtn) tBtn.addEventListener('click', function(){
       show(+tBtn.dataset.page, {after: function(){
@@ -19949,6 +20111,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
         prev.disabled = next.disabled = true;
         tEl.textContent = 'Season ' + v; setDates('No data');
         updToday(true);
+        if (tabsEl) tabsEl.hidden = true;
       } else show(idx, {anim:false, scroll:false});
     };
     root.querySelector('.sc-empty-btn').addEventListener('click', function(){ select(CUR); });
