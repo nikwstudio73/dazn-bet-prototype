@@ -790,12 +790,20 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   cursor:pointer;font-family:inherit;white-space:nowrap;transition:background-color .15s linear,transform .1s ease-out}
 .sc-ptab b{font-weight:var(--weight-bold);font-size:18px;line-height:1.32;color:#C5C7CA}
 .sc-ptab span{font-weight:400;font-size:14px;line-height:1.5;color:#C5C7CA}
-.sc-ptab.is-day{gap:8px}
-.sc-ptab.is-day b{font-size:24px;color:#F9FAFA}
-.sc-ptab.is-day span{font-size:12px}
+/* 08.12.2026 (Nik, .Nav/Period tab Type=Day.3, Figma 11462:127737): день — одна строка «Sun, 29 Nov»,
+   16 Bold, день недели text/primary, дата text/tertiary (у выбранного — text/secondary); 44, p12 24, r10;
+   выбранный — surface/container-3 #242D33; сегодня — день недели brand/primary */
+.sc-ptab.is-day{flex-direction:row;min-width:0;height:44px;padding:12px 24px;border-radius:10px}
+.sc-ptab.is-day.is-empty{width:120px}
+.sc-ptab.is-day.is-sel{background:#242D33}
+.sc-ptab .sc-pdl{font-weight:var(--weight-bold);font-size:16px;line-height:1.32;color:#F9FAFA;text-box:trim-both cap alphabetic}
+.sc-pdl b{font-weight:inherit;font-size:inherit;line-height:inherit;color:inherit}
+.sc-pdl i{font-style:normal;color:#8D9295}
+.sc-ptab.is-sel .sc-pdl i{color:#C5C7CA}
+.sc-ptab.is-today .sc-pdl b{color:var(--brand-primary)}
 /* 08.12.2026 (Nik обновил .Nav/Period tab): r12, тур 18 Bold, выбранный — 18/1.38 + даты 14, p12 40, gap 8;
    день 24 Bold + 12 Regular, gap 8; у выбранного тура и у дней текст обрезан по высоте заглавных (text-box trim, как в Figma; номера туров — без обрезки) */
-.sc-ptab.is-sel b,.sc-ptab.is-sel span,.sc-ptab.is-day b,.sc-ptab.is-day span{text-box:trim-both cap alphabetic}
+.sc-ptab.is-sel:not(.is-day) b,.sc-ptab.is-sel:not(.is-day) span{text-box:trim-both cap alphabetic}
 .sc-ptab.is-sel{gap:8px;background:rgba(249,250,250,.16);cursor:default}
 .sc-ptab.is-sel:not(.is-day){padding:12px 40px}
 .sc-ptab.is-sel:not(.is-day) b{line-height:1.38}
@@ -842,7 +850,6 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .sc-season{height:var(--sc-ctl-h)}
 .sc-jump{width:var(--sc-ctl-h);height:var(--sc-ctl-h)}
 .sc-today{height:var(--sc-ctl-h)}
-.sc-ptab.is-today span,.sc-ptab.is-day.is-sel.is-today span{color:var(--brand-primary)}
 /* текущий тур (Nik 08.12): номер, а у выбранного — название, цветом brand/primary во всех состояниях */
 .sc-ptab.is-now:not(.is-day) b{color:var(--brand-primary)}
 .sc-cday.is-today:not(.is-sel){color:var(--brand-primary)}
@@ -20005,13 +20012,19 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
         if (!pg) { h += '<span class="sc-ptab' + (isDay ? ' is-day' : '') + ' is-empty' + (Math.abs(k) === 2 ? ' is-edge' : '') + '" aria-hidden="true"></span>'; continue; }
         var sel = j === idx, cls = 'sc-ptab' + (isDay ? ' is-day' : '') + (sel ? ' is-sel' : '') + (j === CUR_I && !sel ? ' is-cur' : '') + (isDay && j === CUR_I ? ' is-today' : '') + (!isDay && j === CUR_I ? ' is-now' : '') + (Math.abs(k) === 2 ? ' is-edge' : '');
         var t = pg.dataset.title, inner;
-        if (isDay) { var dd = pDate(pg); inner = '<b>' + (dd ? dd.d : '') + '</b><span>' + (t === 'Today' ? 'Today' : (pg.dataset.dates || '').slice(0, 3)) + '</span>'; }
+        if (isDay) { var dd = pDate(pg); inner = '<span class="sc-pdl"><b>' + (pg.dataset.dates || '').slice(0, 3) + ',</b> <i>' + (dd ? dd.d + ' ' + MON[dd.m] : '') + '</i></span>'; }
         else if (sel) inner = '<b>' + t + '</b><span>' + rng(pg.dataset.dates || '') + '</span>';
         else { var num = /(\d+)$/.exec(t); inner = '<b>' + (num ? num[1] : t) + '</b>'; }
         var lbl = isDay ? (pg.dataset.dates || '') + (t === 'Today' ? ', today' : '') : t + ', ' + rng(pg.dataset.dates || '');
         h += '<button class="' + cls + '" type="button" data-i="' + j + '" aria-label="' + lbl + (j === CUR_I && !sel ? ', current' : '') + '"' + (sel ? ' aria-current="true"' : '') + '>' + inner + '</button>';
       }
       tabsEl.innerHTML = h; tabsEl.hidden = false;
+      // выбранная — ровно по центру полосы (Nik 08.12): у плашек дня разная ширина, поэтому
+      // недостающее с одной стороны добираем полем полосы (стрелки отъезжают на эти пиксели)
+      tabsEl.style.paddingLeft = tabsEl.style.paddingRight = '0px';
+      var sb = tabsEl.querySelector('.sc-ptab.is-sel'), tbr = tabsEl.getBoundingClientRect();
+      if (sb && tbr.width) { var sr = sb.getBoundingClientRect(), dc = (tbr.left + tbr.width / 2) - (sr.left + sr.width / 2);
+        if (dc > 0.5) tabsEl.style.paddingLeft = (2 * dc) + 'px'; else if (dc < -0.5) tabsEl.style.paddingRight = (-2 * dc) + 'px'; }
       if (!anim || !tabsEl.animate) return;
       var EZ = 'cubic-bezier(.2,0,0,1)';
       nb = tabsEl.getBoundingClientRect();
@@ -20075,6 +20088,8 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     prev.addEventListener('click', function(){ show(idx - 1); });
     next.addEventListener('click', function(){ show(idx + 1); });
     show(idx, {anim:false, scroll:false});
+    // шрифт Oscine догружается позже — пересчитать центровку полосы по настоящей ширине плашек
+    if (tabsEl && document.fonts) document.fonts.ready.then(function(){ if (!tabsEl.hidden) renderTabs(false); });
     // дропдаун туров / дней — тот же компонент, что меню сезона
     var rOpen = function(o){
       if (!rMenu) return;
