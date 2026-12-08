@@ -795,7 +795,7 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
    выбранный — surface/container-3 #242D33; сегодня — день недели brand/primary */
 /* 08.12.2026 — .Nav/Period tab Type=Day.2 (Figma 11460:103167), для дней и туров: 56, min 100 (день — ровно 100),
    p12 16, r12, gap 8; верх — 18 Bold text/primary, низ — 14 Bold text/secondary, обе строки обрезаны по
-   высоте заглавных; фон белый 4% / ховер 8% / выбран 16%. Тур: «MW 12» (NFL «Wk 13») + даты */
+   высоте заглавных; фон белый 4% / ховер 8% / выбран 16%. Тур: «Matchweek 12» (NFL «Week 13») + даты, слово целиком (Nik 08.12) */
 .sc-ptab{flex-direction:column;height:56px;padding:12px 16px;border-radius:12px;gap:8px;min-width:100px}
 .sc-ptab.is-day{width:100px}
 .sc-ptab > b{font-size:18px;line-height:1.32;color:#F9FAFA;text-box:trim-both cap alphabetic}
@@ -20576,7 +20576,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
         var sel = j === idx, cls = 'sc-ptab' + (isDay ? ' is-day' : '') + (sel ? ' is-sel' : '') + (j === CUR_I && !sel ? ' is-cur' : '') + (isDay && j === CUR_I ? ' is-today' : '') + (!isDay && j === CUR_I ? ' is-now' : '') + (Math.abs(k) >= 2 ? ' is-edge' : '');
         var t = pg.dataset.title, inner;
         if (isDay) { var dd = pDate(pg); inner = '<b>' + (pg.dataset.dates || '').slice(0, 3) + '</b><span>' + (dd ? dd.d : '') + '</span>'; }
-        else inner = '<b>' + t.replace(/^Matchweek /, 'MW ').replace(/^Week /, 'Wk ') + '</b><span>' + rng(pg.dataset.dates || '') + '</span>';
+        else inner = '<b>' + t + '</b><span>' + rng(pg.dataset.dates || '') + '</span>';
         var lbl = isDay ? (pg.dataset.dates || '') + (t === 'Today' ? ', today' : '') : t + ', ' + rng(pg.dataset.dates || '');
         h += '<button class="' + cls + '" type="button" data-i="' + j + '" aria-label="' + lbl + (j === CUR_I && !sel ? ', current' : '') + '"' + (sel ? ' aria-current="true"' : '') + '>' + inner + '</button>';
       }
