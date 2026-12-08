@@ -1241,6 +1241,7 @@ html[data-comp="f1"] .nav-sw,html[data-comp="team"] .nav-sw,html[data-comp="nba"
 .f1-day.is-today .f1-wd{color:#FBED7D}
 .f1-list{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:24px}  /* 08.12 Nik: между карточками 24 */
 .f1c{position:relative;isolation:isolate;display:flex;gap:24px;border-radius:12px;background:#0C161C;overflow:hidden}
+.f1c::after{content:"";position:absolute;inset:0;z-index:3;border:1px solid rgba(249,250,250,.1);border-radius:inherit;pointer-events:none}  /* 08.12 Nik: лёгкая обводка, DS border/transparent/subtle, 1px внутри */
 .f1c-s{height:180px;padding:24px;align-items:flex-start}  /* 08.12 Nik: карточка 180 (Figma 11420:104018) */
 .f1c-ph{position:absolute;top:0;right:0;bottom:0;width:880px;max-width:67%;z-index:-2;background-repeat:no-repeat}
 .f1c-ph::after{content:"";position:absolute;inset:0 0 0 -2px;background:linear-gradient(90deg,rgba(12,22,28,1.000) 0.0%,rgba(12,22,28,0.976) 4.5%,rgba(12,22,28,0.905) 9.0%,rgba(12,22,28,0.794) 13.5%,rgba(12,22,28,0.655) 18.0%,rgba(12,22,28,0.500) 22.5%,rgba(12,22,28,0.345) 27.0%,rgba(12,22,28,0.206) 31.5%,rgba(12,22,28,0.095) 36.0%,rgba(12,22,28,0.024) 40.5%,rgba(12,22,28,0.000) 45.0%)}
