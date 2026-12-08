@@ -1183,8 +1183,8 @@ html[data-comp="f1"] .lay-ab{display:none}
 .f1-empty span{font-weight:400;font-size:14px;line-height:1.4;color:#8D9295}
 /* SD7 (08.12.2026, Figma «SD7 · F1 session card» 11410:103483, направление B).
    День: заголовок «Today · Sat, Nov 28» (20 Bold + 14 #C5C7CA), до карточек 16, карточки через 8, дни через 48.
-   Заезд (Session): карточка 264 (min), p24, r12, surface/container-1; фото справа 720 с кадром под снимок,
-   мягкое затухание в заливку (косинус) на левую половину фото; время 18 колонкой 80 (на линии заголовка 28),
+   Заезд (Session): карточка 232 (min), p24, r12, surface/container-1; фото справа 880 (≤67%) с кадром под снимок,
+   мягкое затухание в заливку (косинус) на левые 45% фото; время 18 колонкой 80 (на линии заголовка 28),
    Watch + колокольчик под заголовком. Шоу: строка 82, p16 24, время 18 | название 18 + meta | колокольчик + Watch.
    Live: LIVE (DS Label/Timestamp) на месте времени, свечение слева, полоса прогресса 4 по низу. */
 .f1{max-width:1312px}
@@ -1195,14 +1195,14 @@ html[data-comp="f1"] .lay-ab{display:none}
 .f1-dh span{font-weight:400;font-size:14px;line-height:1.5;color:#C5C7CA}
 .f1-list{display:flex;flex-direction:column;gap:8px}
 .f1c{position:relative;isolation:isolate;display:flex;gap:24px;border-radius:12px;background:#0C161C;overflow:hidden}
-.f1c-s{min-height:264px;padding:24px;align-items:flex-start}
+.f1c-s{min-height:232px;padding:24px;align-items:flex-start}
 .f1c-r{padding:16px 24px;align-items:center}
-.f1c-ph{position:absolute;top:0;right:0;bottom:0;width:720px;max-width:62%;z-index:-2;background-repeat:no-repeat}
-.f1c-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,22,28,1.000) 0.0%,rgba(12,22,28,0.976) 5.0%,rgba(12,22,28,0.905) 10.0%,rgba(12,22,28,0.794) 15.0%,rgba(12,22,28,0.655) 20.0%,rgba(12,22,28,0.500) 25.0%,rgba(12,22,28,0.345) 30.0%,rgba(12,22,28,0.206) 35.0%,rgba(12,22,28,0.095) 40.0%,rgba(12,22,28,0.024) 45.0%,rgba(12,22,28,0.000) 50.0%)}
+.f1c-ph{position:absolute;top:0;right:0;bottom:0;width:880px;max-width:67%;z-index:-2;background-repeat:no-repeat}
+.f1c-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,22,28,1.000) 0.0%,rgba(12,22,28,0.976) 4.5%,rgba(12,22,28,0.905) 9.0%,rgba(12,22,28,0.794) 13.5%,rgba(12,22,28,0.655) 18.0%,rgba(12,22,28,0.500) 22.5%,rgba(12,22,28,0.345) 27.0%,rgba(12,22,28,0.206) 31.5%,rgba(12,22,28,0.095) 36.0%,rgba(12,22,28,0.024) 40.5%,rgba(12,22,28,0.000) 45.0%)}
 /* кадр (CROP в Figma) под каждый снимок: машина в правой части, бейдж F1 вне кадра */
-.p-haas{background-image:url(assets/f1/photo-haas.jpg);background-size:131.58% 202.02%;background-position:0 79.21%}
-.p-williams{background-image:url(assets/f1/photo-williams.jpg);background-size:125% 192.31%;background-position:15% 35.42%}
-.p-mclaren{background-image:url(assets/f1/photo-mclaren.jpg);background-size:125% 192.31%;background-position:10% 77.08%}
+.p-haas{background-image:url(assets/f1/photo-haas.jpg);background-size:131.58% 280.9%;background-position:0 65.22%}
+.p-williams{background-image:url(assets/f1/photo-williams.jpg);background-size:100% 213.22%;background-position:0 58.38%}
+.p-mclaren{background-image:url(assets/f1/photo-mclaren.jpg);background-size:100% 213.22%;background-position:0 75.33%}
 .f1c-glow{position:absolute;left:0;top:0;bottom:0;width:320px;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,rgba(209,36,36,.24),rgba(209,36,36,0))}
 .f1c-r .f1c-glow{width:240px}
