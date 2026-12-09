@@ -685,7 +685,7 @@ async function loopDemo(fr, v, d){
 function hints(fr, v, d){ const demo = v && v.demo && v.demo[d]; if (demo) prescroll(fr, demo); }
 
 /* bump when the deck needs a newer stand (e.g. the sdDemo hook): a cached old stand can't be reused */
-const STAND_V = '20261208a';
+const STAND_V = '20261209a';
 const BM_V = '20261209b';   /* benchmark screenshots: bump when img/bm changes */
 function frameUrl(v){ return STAND + '?embed&v=' + STAND_V + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
