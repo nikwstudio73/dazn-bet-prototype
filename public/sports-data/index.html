@@ -233,8 +233,6 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .tag[hidden]{display:none}
 .tag-ic{position:relative;width:24px;height:24px;flex:0 0 auto;overflow:hidden}
 .tag-ic img{position:absolute;max-width:none}
-.tag-sheets{background:var(--semantic-base-surface-full-color-sheets)}
-.tag-subtle{background:var(--semantic-base-surface-full-color-subtle)}
 .tag-active{background:#F9FAFA}
 .tag-active span{color:var(--semantic-base-text-strong)}
 /* иконки табов экспортированы светлыми; у выбранного таба — тёмные */
@@ -383,8 +381,6 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
    справа (216) — высоты сбалансированы;
    ≥630 — три группы в ряд (натуральные ширины 207+126+67 + гэпы 160
    + пад 64 = 624). Пороги от ширин групп. */
-/* display:grid перебивает UA-стиль атрибута hidden — возвращаем явно */
-.lg-card[hidden]{display:none}
 .lg-card{display:grid;grid-template-columns:1fr;
   grid-template-areas:"zones" "d1" "gloss" "d2" "form";
   gap:24px 80px;justify-content:start;align-items:start;
@@ -415,124 +411,14 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .lg-abbr{font-weight:var(--weight-bold);color:var(--semantic-base-text-default);
   width:25px;flex:0 0 auto;font-size:var(--size-caption-sm)}
 
-/* ---------------- переключаемые табы Standings/Squad ---------------- */
+/* ---------------- переключаемые табы Fixtures / Table ---------------- */
 .tag-sw{cursor:pointer}
 .tag-sw:not(.tag-active){background:var(--semantic-base-surface-full-color-subtle)}
 .tag-sw:not(.tag-active) span{color:var(--semantic-base-text-default)}
-/* иконка трофея экспортирована тёмной под активный чип — на тёмном чипе инвертируем */
-
-.tag-sw .tag-ic svg{color:var(--semantic-base-text-default)}
-.tag-sw.tag-active .tag-ic svg{color:var(--semantic-base-text-strong)}
 
 /* ---------------- вью ---------------- */
 .view-standings{display:flex;flex-direction:column;gap:24px}
 .view-standings[hidden]{display:none}
-.squad-outer{display:flex;flex-direction:column;gap:var(--spacer-lg);
-  padding:0 var(--gutter);margin-top:var(--spacer-md)}
-.squad-outer[hidden]{display:none}
-.sq-cards{display:flex;flex-direction:column;gap:48px}
-.sq-cards[hidden]{display:none}
-
-/* переключатель вида (в макете отсутствует — собран в стиле тегов) */
-.sq-toolbar{display:flex;justify-content:flex-end}
-.vsw{display:flex;gap:var(--spacer-xs)}
-.vsw-btn{display:flex;align-items:center;justify-content:center;
-  width:44px;height:36px;padding:0;border:0;border-radius:8px;cursor:pointer;
-  background:var(--semantic-base-surface-full-color-subtle);
-  color:var(--semantic-base-text-default)}
-.vsw-btn.vsw-active{background:#FFFFFF;color:var(--semantic-base-text-strong)}
-
-/* ---------------- squad: карточка tile 310×403 (72:47002) ---------------- */
-.sq-h{font-weight:var(--weight-bold);font-size:24px;line-height:1.32;
-  color:var(--semantic-base-text-default);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic;
-  margin-bottom:var(--spacer-lg)}
-.sq-grid{display:flex;flex-wrap:wrap;gap:var(--spacer-md) 20px}
-.card{position:relative;width:310px;height:403px;flex:0 0 auto;
-  background:radial-gradient(ellipse 94.97% 37.22% at 50% 36.23%,
-    rgba(8,14,18,0) 0%, rgba(248,28,28,.16) 100%),
-    var(--semantic-base-surface-full-color-default);
-  border:1px solid var(--semantic-base-border-full-color-soft);
-  border-radius:18px;overflow:clip}
-.card-img{position:absolute;left:0;bottom:0;width:100%;height:371px;
-  object-fit:cover;object-position:center top}
-.card-grad{position:absolute;inset:0;opacity:.85;
-  background:linear-gradient(180deg, rgba(8,14,18,0) 0%, #080E12 100%)}
-.card-right{position:absolute;top:24px;right:24px;width:50px;
-  display:flex;flex-direction:column;gap:24px;align-items:flex-end}
-.card-num{width:100%;text-align:right;font-weight:var(--weight-bold);font-size:48px;
-  line-height:1.32;color:var(--semantic-base-text-default);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-.card-flag{width:50px;height:32px;object-fit:cover;display:block}
-/* нижняя glass-панель: в hover растёт вверх, раскрывая стату */
-/* панель: покой — только имя (107, pad 32/32); hover — раскрываются
-   плашки-боксы Variant2 82:6621 (167, pad 24) — старая анимация роста */
-.card-panel{position:absolute;left:0;right:0;bottom:0;
-  padding:32px 24px;display:flex;flex-direction:column;gap:20px;
-  background:rgba(8,14,18,.6);border-top:1px solid rgba(255,255,255,.1);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  transition:padding .25s ease}
-.card:hover .card-panel,.card.hovered .card-panel{padding:24px}
-.card-name{display:flex;flex-direction:column;gap:var(--spacer-sm)}
-.card-first{font-weight:400;font-size:var(--size-trimmed-md);line-height:1.32;
-  color:var(--semantic-base-text-subtle);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-.card-last{font-weight:var(--weight-bold);font-size:28px;line-height:1.32;
-  color:var(--semantic-base-text-default);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-/* плашки-боксы (Variant2): value 16 Bold сверху, label 12 Regular снизу,
-   бокс 56 с pad 12, фон 5% белого, рамка 10%, радиус 8, между боксами 6.
-   В покое схлопнуты (-20px компенсирует gap панели), в hover раскрываются */
-.card-boxes{display:flex;gap:6px;
-  max-height:0;opacity:0;overflow:hidden;margin-top:-20px;
-  transition:max-height .25s ease,opacity .2s ease,margin-top .25s ease}
-.card:hover .card-boxes,.card.hovered .card-boxes{max-height:56px;opacity:1;margin-top:0}
-.card-box{flex:1 1 0;height:56px;display:flex;flex-direction:column;gap:var(--spacer-sm);
-  align-items:flex-start;padding:var(--spacer-sm);
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px}
-.card-bval{font-family:var(--font-primary-font),sans-serif;font-weight:var(--weight-bold);
-  font-size:var(--size-trimmed-md);line-height:1;color:var(--semantic-base-text-default);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-.card-blabel{font-family:var(--font-primary-font),sans-serif;font-weight:400;
-  font-size:var(--size-trimmed-xs);line-height:1;color:var(--semantic-base-text-subtle);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-
-/* ---------------- squad: табличный вид (101:15225) ---------------- */
-/* компонентная ширина 942; переопределяем стандинговые 960/min-820 */
-.sq-table{padding-bottom:0;
-  background:radial-gradient(ellipse 84.5% 408.1% at 0% 50%,
-    rgba(255,24,24,.12) 0%, rgba(8,14,18,0) 100%),
-    var(--semantic-base-surface-full-color-default)}
-.sq-table[hidden]{display:none}
-/* минимум строки: 68 + 180(min имени) + 320(правый блок) + 8(pr) = 576 */
-.sq-table .row,.sq-table .row-head{min-width:576px}
-/* имя в компоненте 07.08.2026 без капа — забирает всю ширину */
-.sq-table .sec-team{max-width:none}
-.sq-head{padding:0 var(--spacer-xs) 0 0}
-.sqh-num{width:68px;flex:0 0 auto;align-items:center;justify-content:center;
-  padding:var(--spacer-lg) var(--spacer-md)}
-.sq-tbody{display:flex;flex-direction:column;gap:0;padding-top:0}
-.sqg{display:flex;flex-direction:column;gap:var(--spacer-xs);padding-top:var(--spacer-lg)}
-.sqg-h{padding:0 20px;font-weight:var(--weight-bold);font-size:var(--size-trimmed-md);
-  line-height:1;color:var(--semantic-base-text-subtle);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-.sqg-rows{display:flex;flex-direction:column;gap:0}
-.sq-row{padding:0 var(--spacer-xs) 0 0}
-.sqc-num{width:68px;flex:0 0 auto;height:100%;align-items:center;justify-content:center;
-  padding:var(--spacer-lg) var(--spacer-md)}
-.sq-right{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-end;align-self:stretch}
-.sqc-nat{width:116px}
-.sqc-w68{width:68px}
-.sqc-nat,.sqc-w68{flex:0 0 auto;height:100%;align-items:center;justify-content:center;
-  padding:var(--spacer-lg) var(--spacer-md);gap:var(--spacer-sm)}
-.sq-right .hs{height:auto;padding:var(--spacer-lg)}
-.sq-ava{width:32px;height:32px;flex:0 0 auto;border-radius:50%;overflow:hidden;
-  background:rgba(8,14,18,.6);display:flex}
-.sq-ava img{width:32px;height:32px;object-fit:cover;object-position:center top}
-.sq-natc{font-family:var(--font-primary-font),sans-serif;font-weight:400;
-  font-size:var(--size-trimmed-md);line-height:1;color:var(--semantic-base-text-subtle);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-.sq-natf{width:25px;height:16px;object-fit:cover;display:block}
 
 /* ------- мобильные standings (компонент-сет 180:68688) ------- */
 .m-standings{display:none;flex-direction:column;gap:var(--spacer-md);min-width:0}
@@ -588,106 +474,6 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 
 
 
-/* ------- мобильный squad: список tile4 (секция 180:95465) ------- */
-.mq{display:none;flex-direction:column;gap:24px;min-width:0}
-.mq-group{display:flex;flex-direction:column;gap:var(--spacer-sm)}
-.mq-card{display:flex;flex-direction:column;gap:var(--spacer-lg);
-  padding:var(--spacer-md);border-radius:14px;
-  border:1px solid rgba(255,255,255,.1);
-  background:radial-gradient(ellipse 84.5% 408.1% at 0% 50%,
-    rgba(255,24,24,.12) 0%, rgba(8,14,18,0) 100%),
-    var(--semantic-base-surface-full-color-default)}
-.mq-div{height:1px;background:rgba(255,255,255,.1)}
-.mq-tile{display:flex;flex-direction:column;gap:var(--spacer-md)}
-.mq-thead{display:flex;align-items:center;gap:var(--spacer-sm)}
-.mq-ava{width:56px;height:56px;flex:0 0 auto;border-radius:50%;overflow:hidden;
-  border:1px solid rgba(255,255,255,.1);
-  background:var(--semantic-base-surface-full-color-default);display:flex}
-.mq-ava img{width:56px;height:56px;object-fit:cover;object-position:center top}
-.mq-meta{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--spacer-sm)}
-.mq-numrow{display:flex;align-items:center;gap:var(--spacer-sm)}
-.mq-num{font-family:var(--font-primary-font),sans-serif;
-  font-weight:var(--weight-bold);font-size:18px;line-height:1;
-  color:var(--semantic-base-text-default);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-.mq-flag{width:25px;height:16px;object-fit:cover;display:block;
-  border-radius:1px;outline:1px solid var(--semantic-base-border-full-color-soft)}
-.mq-pname{font-family:var(--font-primary-font),sans-serif;
-  font-weight:var(--weight-bold);font-size:18px;line-height:1;
-  color:var(--semantic-base-text-default);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-.mq-boxes{display:flex;gap:6px}
-.mq-box{flex:1 1 0;height:52px;display:flex;flex-direction:column;gap:var(--spacer-xs);
-  align-items:flex-start;padding:var(--spacer-sm);
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px}
-.mq-bval{font-family:var(--font-primary-font),sans-serif;font-weight:var(--weight-bold);
-  font-size:var(--size-trimmed-md);line-height:1;color:var(--semantic-base-text-default);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-.mq-blabel{font-family:var(--font-primary-font),sans-serif;font-weight:400;
-  font-size:var(--size-trimmed-xs);line-height:1;color:var(--semantic-base-text-subtle);
-  text-box-trim:trim-both;text-box-edge:cap alphabetic;text-box:trim-both cap alphabetic}
-
-
-/* ---------------- Fixtures (кадр 338:51838) ---------------- */
-.fx-outer{display:flex;flex-direction:column;gap:26px;
-  padding:0 var(--gutter);margin-top:var(--spacer-md)}
-.fx-outer[hidden]{display:none}
-/* селектор месяцев: табы 88×64, активный жёлтый с бордером 2px */
-.fx-months{display:flex;overflow-x:auto;scrollbar-width:none}
-.fx-months::-webkit-scrollbar{display:none}
-.fx-month{width:88px;height:64px;flex:0 0 auto;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;padding:8px 12px;gap:0;
-  background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;
-  font-family:var(--font-primary-font),sans-serif;color:var(--semantic-base-text-subtle)}
-.fx-month b{font-weight:var(--weight-bold);font-size:18px;line-height:28px}
-.fx-month span{font-weight:400;font-size:14px;line-height:21px}
-.fx-month-on{color:var(--color-yellow-50);border-bottom-color:var(--color-yellow-50)}
-/* контейнер: 4% + свечение #FF4A44 20% от верхней кромки, радиус 22 */
-.fx-card{display:flex;flex-direction:column;gap:var(--spacer-lg);
-  padding-bottom:var(--spacer-lg);border-radius:22px;overflow:clip;
-  background:radial-gradient(ellipse 124.72% 63.25% at 50% 0%,
-    rgba(255,74,68,.2) 0%, rgba(8,14,18,0) 100%), rgba(255,255,255,.04)}
-.fx-head{display:flex;align-items:center;justify-content:center;height:66px;padding:0 20px;
-  background:rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);
-  border-radius:18px 18px 0 0}
-.fx-head p{font-size:var(--size-trimmed-md);line-height:25px}
-.fx-head b{font-weight:var(--weight-bold);color:var(--semantic-base-text-default)}
-.fx-head span{font-weight:400;color:var(--semantic-base-text-subtle)}
-.fx-body{display:flex;flex-direction:column;gap:var(--spacer-lg);padding:0 20px}
-.fx-day{display:flex;flex-direction:column;gap:20px}
-.fx-dayh{text-align:center;font-weight:var(--weight-bold);font-size:20px;line-height:26px;
-  color:var(--semantic-base-text-default)}
-.fx-dayh span{color:var(--semantic-base-text-subtle)}
-.fx-matches{display:flex;flex-direction:column;gap:var(--spacer-xs)}
-/* карточка матча */
-.fx-match{display:flex;align-items:center;gap:var(--spacer-xs);height:103px;
-  padding:12px;background:rgba(8,14,18,.6);
-  border:1px solid rgba(255,255,255,.1);border-radius:12px}
-.fx-team{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:var(--spacer-xs)}
-.fx-home{justify-content:flex-end}
-.fx-home .fx-tname{text-align:right}
-.fx-tname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  font-family:var(--font-primary-font),sans-serif;
-  font-weight:var(--weight-bold);font-size:18px;line-height:28px;
-  color:var(--semantic-base-text-default);flex:1 1 0}
-.fx-logo{width:42px;height:42px;flex:0 0 auto;display:flex;align-items:center;
-  justify-content:center}
-.fx-logo img{width:42px;height:42px;object-fit:contain}
-.fx-status{width:120px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
-.fx-live{display:flex;align-items:center;justify-content:center;gap:4px}
-.fx-score{font-family:var(--font-primary-font),sans-serif;
-  font-weight:var(--weight-bold);font-size:28px;line-height:40px;
-  color:var(--semantic-base-text-default);min-width:36px;text-align:center}
-.fx-min{display:flex;align-items:center;justify-content:center;
-  min-width:36px;height:16px;padding:0 6px;border-radius:32px;background:#D12424;
-  font-family:var(--font-primary-font),sans-serif;
-  font-weight:var(--weight-bold);font-size:12px;line-height:1;
-  color:var(--semantic-base-text-default)}
-.fx-time{font-family:var(--font-primary-font),sans-serif;
-  font-weight:var(--weight-bold);font-size:18px;line-height:28px;
-  color:var(--semantic-base-text-default)}
-
 /* ---------------- Schedule (Schedule 3.0, экран 11024:19307) ----------------
    Карточка тянется на любую ширину: колонки статуса 140, команды делят
    остаток поровну, центр счёта min 152 — общая ось для всех стейтов. */
@@ -699,22 +485,11 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
    снизу разделитель 1px border/full-color/subtle #242D33 — шапка стоит на
    линии и читается как заголовок списка. Навигация по центру (gap 32), сезон
    справа. До первого дня 24 (между днями 32). 07.12.2026: не прилипает —
-   уезжает со скроллом (коммент Марко, «ок» Nik); .is-stuck больше не ставится. */
+   уезжает со скроллом (коммент Марко, «ок» Nik). */
 .sc-week{position:relative;z-index:40;
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 24px;
   border-bottom:1px solid #242D33;background:transparent;
   margin-bottom:calc(var(--spacer-lg) - var(--spacer-xl))}
-.sc-week.is-stuck{background:var(--semantic-base-surface-full-color-default)}
-/* 01.12.2026: в припине линия под шапкой тура гаснет — вместо неё очень лёгкий
-   фейд цвета страницы (32, 35% → 0 по кривой), список уходит под шапку мягко. Только десктоп */
-@media (min-width:813px){
-  .sc-week{transition:border-color .2s linear,background-color .2s linear}
-  .sc-week::after{content:"";position:absolute;left:0;right:0;top:100%;height:32px;pointer-events:none;
-    background:linear-gradient(rgba(8,14,18,.35),rgba(8,14,18,.16) 40%,rgba(8,14,18,.05) 75%,rgba(8,14,18,0));
-    opacity:0;transition:opacity .2s linear}
-  .sc-week.is-stuck{border-bottom-color:transparent}
-  .sc-week.is-stuck::after{opacity:1}
-}
 .sc-week{padding-left:0}
 #viewSchedule.is-b .sc-week{padding-left:96px;padding-right:0}
 .sc-wnav{grid-column:2;display:flex;align-items:center;gap:32px}
@@ -758,8 +533,8 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .sc-arrow:not(:disabled):hover{background:rgba(195,209,219,.14);border-color:rgba(249,250,250,.24)}
 .sc-arrow:not(:disabled):active{transform:scale(.92);background:rgba(195,209,219,.2)}
 .sc-arrow:disabled{opacity:.32;cursor:default}
-/* Today — Button/CTA 11227:23921: 40, p8 12, r8, #C3D1DB 10%, 16 Bold */
-.sc-today{grid-column:1;justify-self:start;height:40px;padding:8px 12px;border:0;border-radius:8px;
+/* Today — Button/CTA 11227:23921: p8 12, r8, #C3D1DB 10%, 16 Bold; высота — --sc-ctl-h (SD6 v2, ниже) */
+.sc-today{grid-column:1;justify-self:start;padding:8px 12px;border:0;border-radius:8px;
   background:rgba(195,209,219,.1);cursor:pointer;font-family:inherit;font-weight:var(--weight-bold);
   font-size:16px;line-height:1.38;color:#F8F8F8;white-space:nowrap;animation:scTodayIn .2s ease-out;
   transition:background-color .15s linear,transform .1s ease-out}
@@ -786,20 +561,14 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .sc-lens{position:absolute;top:0;height:100%;border-radius:12px;background:rgba(249,250,250,.12);pointer-events:none}
 .sc-ptab.is-ghost{position:absolute;top:0;pointer-events:none}
 .sc-tabs[hidden]{display:none}
-.sc-ptab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  min-width:100px;height:72px;padding:12px 16px;border:0;border-radius:12px;background:rgba(249,250,250,.04);
+.sc-ptab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-width:100px;height:56px;padding:12px 16px;border:0;border-radius:12px;background:rgba(249,250,250,.04);
   cursor:pointer;font-family:inherit;white-space:nowrap;transition:background-color .15s linear,transform .1s ease-out}
-.sc-ptab b{font-weight:var(--weight-bold);font-size:18px;line-height:1.32;color:#C5C7CA}
-.sc-ptab span{font-weight:400;font-size:14px;line-height:1.5;color:#C5C7CA}
-/* 08.12.2026 (Nik, .Nav/Period tab Type=Day.3, Figma 11462:127737): день — одна строка «Sun, 29 Nov»,
-   16 Bold, день недели text/primary, дата text/tertiary (у выбранного — text/secondary); 44, p12 24, r10;
-   выбранный — surface/container-3 #242D33; сегодня — день недели brand/primary */
 /* 08.12.2026 — .Nav/Period tab Type=Day.2 (Figma 11460:103167), для дней и туров: 56, min 100 (день — ровно 100),
    p12 16, r12, gap 8; верх — 18 Bold text/primary, низ — 14 Bold text/secondary, обе строки обрезаны по
    высоте заглавных; фон белый 4% / ховер 8% / выбран 16%. Тур: «Matchweek 12» (NFL «Week 13») + даты, слово целиком (Nik 08.12) */
-.sc-ptab{flex-direction:column;height:56px;padding:12px 16px;border-radius:12px;gap:8px;min-width:100px}
 .sc-ptab.is-day{width:100px}
-.sc-ptab > b{font-size:18px;line-height:1.32;color:#F9FAFA;text-box:trim-both cap alphabetic}
+.sc-ptab > b{font-weight:var(--weight-bold);font-size:18px;line-height:1.32;color:#F9FAFA;text-box:trim-both cap alphabetic}
 .sc-ptab > span{font-weight:var(--weight-bold);font-size:14px;line-height:1.5;color:#C5C7CA;text-box:trim-both cap alphabetic}
 .sc-ptab.is-empty{width:100px}
 .sc-ptab.is-today > b{color:var(--brand-primary)}
@@ -821,8 +590,6 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   transition:background-color .15s linear}
 .sc-cday:disabled{color:#4D5457;cursor:default}
 .sc-cday.is-sel{background:#F9FAFA;color:#080E12;cursor:default}
-.sc-cday.is-cur::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;
-  border-radius:50%;background:#F7FF1A}
 @media (min-width:813px){
   .sc-wtab-wrap{display:none}
   .sc-comp .sc-wnav{gap:16px}
@@ -849,7 +616,6 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 /* текущий тур (Nik 08.12): номер, а у выбранного — название, цветом brand/primary во всех состояниях */
 .sc-ptab.is-now:not(.is-day) b{color:var(--brand-primary)}
 .sc-cday.is-today:not(.is-sel){color:var(--brand-primary)}
-.sc-cday.is-cur::after{display:none}
 .sc-ropt.is-today small{color:var(--brand-primary)}
 .sc-dayh.is-today b,.scb-label.is-today b,.mt-dayh.is-today b{color:var(--brand-primary)}
 .nav-b{height:30px;padding:0 14px;border:0;border-radius:7px;background:none;cursor:pointer;
@@ -911,8 +677,6 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   font-weight:var(--weight-bold);font-size:14px;line-height:1;text-transform:uppercase;white-space:nowrap}
 .dl-live{background:#D12424;color:#F8F8F8}
 .dl-live i{width:4px;height:4px;border-radius:50%;background:currentColor}
-.dl-yellow{background:#F7FF1A;color:#131415}
-.dl-white{background:#F8FAFB;color:#131415}
 /* мета: «15:00, 27 Nov · Old Trafford» — 14 Regular #8D9295, точка #3D4549, gap 6 */
 .scb-meta{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;
   font-weight:400;font-size:14px;line-height:1.3;color:#8D9295}
@@ -965,7 +729,7 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .lay-b.on{background:#F9FAFA;color:#080E12}
 /* F1 — только своя лента: выбор List / Cards не показываем (01.12.2026) */
 html[data-comp="f1"] .lay-ab{display:none}
-html[data-comp="f1"] .nav-sw,html[data-comp="team"] .nav-sw,html[data-comp="nba"] .nav-sw,html[data-comp="nhl"] .nav-sw{display:none}
+html[data-comp="f1"] .nav-sw,html[data-comp="nba"] .nav-sw,html[data-comp="nhl"] .nav-sw{display:none}
 .sc-mw[hidden]{display:none}
 .sc-season-wrap{grid-column:3;justify-self:end;position:relative}
 .sc-season{display:flex;align-items:center;gap:6px;
@@ -979,13 +743,11 @@ html[data-comp="f1"] .nav-sw,html[data-comp="team"] .nav-sw,html[data-comp="nba"
    md — 40, p8, r8, 14 Bold; hover — #C3D1DB 10%. Под кнопкой на 8, по правому краю. */
 .sc-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:235px;padding:6px;
   display:flex;flex-direction:column;gap:4px;background:#0C161C;border:1px solid #202327;
-  border-radius:10px;box-shadow:0 4px 8px rgba(8,14,18,.16);
-  animation:scMenuIn .12s ease-out}
+  border-radius:10px;box-shadow:0 4px 8px rgba(8,14,18,.16)}
 /* display:flex перебивает [hidden] — закрытое меню прячем явно */
 .sc-menu[hidden]{display:none}
-@keyframes scMenuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .sc-opt{height:40px;padding:8px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;
-  font-family:inherit;font-weight:var(--weight-bold);font-size:14px;line-height:1.3;color:#F8F8F8}
+  font-family:inherit;font-weight:var(--weight-bold);font-size:14px;line-height:1.3}
 .sc-opt:hover,.sc-opt:focus-visible{background:rgba(195,209,219,.1);outline:none}
 /* выбранный сезон — галочка справа */
 .sc-opt{position:relative}
@@ -1146,7 +908,6 @@ html[data-comp="f1"] .nav-sw,html[data-comp="team"] .nav-sw,html[data-comp="nba"
 .f1-nav{position:relative;z-index:39;
   display:flex;align-items:center;justify-content:space-between;height:64px;margin-top:-8px;margin-bottom:8px;
   background:transparent}
-.f1-nav.is-stuck{background:var(--semantic-base-surface-full-color-default)}
 .f1-tabs{display:flex;border-bottom:1px solid rgba(249,250,250,.2)}
 .f1-tab{width:120px;height:63px;padding:8px 12px;border:0;background:none;cursor:pointer;
   font-family:inherit;font-weight:var(--weight-bold);font-size:16px;line-height:normal;color:#C5C7CA;
@@ -1166,26 +927,24 @@ html[data-comp="f1"] .nav-sw,html[data-comp="team"] .nav-sw,html[data-comp="nba"
 /* меню — как .sc-menu (.Dropdown 11055:14908), но по ширине самого длинного этапа
    (min 235) и с прокруткой: 24 этапа, видно ~9½ — край пункта подсказывает скролл */
 .f1-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:60;min-width:235px;width:max-content;
-  max-height:434px;overflow-y:auto;overscroll-behavior:contain;
   padding:6px;display:flex;flex-direction:column;gap:4px;background:#0C161C;border:1px solid #202327;
-  border-radius:10px;box-shadow:0 4px 8px rgba(8,14,18,.16);animation:scMenuIn .12s ease-out;
-  scrollbar-width:thin;scrollbar-color:#3D4549 transparent}
+  border-radius:10px;box-shadow:0 4px 8px rgba(8,14,18,.16)}
 .f1-menu[hidden]{display:none}
 .f1-opt{position:relative;flex:0 0 40px;height:40px;padding:8px 40px 8px 8px;border:0;border-radius:8px;background:none;
   text-align:left;cursor:pointer;white-space:nowrap;font-family:inherit;font-weight:var(--weight-bold);font-size:14px;
-  line-height:1.3;color:#F8F8F8}
+  line-height:1.3}
 .f1-opt:hover,.f1-opt:focus-visible{background:rgba(195,209,219,.1);outline:none}
 .f1-opt:active{background:rgba(195,209,219,.16)}
 .f1-opt[aria-selected="true"]::after{content:"";position:absolute;right:14px;top:50%;width:10px;height:5px;
   border:solid #F9FAFA;border-width:0 0 2px 2px;transform:translateY(-70%) rotate(-45deg)}
-@media (prefers-reduced-motion:reduce){.f1-menu{animation:none}.f1-gp svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.f1-gp svg{transition:none}}
 /* 07.12.2026 (коммент Марко к меню тура и сезона): все выпадающие меню десктопа (сезон, тур/день, Гран-при,
    турниры и сезон команды) — одного вида и поведения:
    — плавно появляются и уходят: прозрачность + сдвиг 6 px, открытие 180 мс, закрытие 120 мс
      (было: резкий keyframe 120 мс на открытии и мгновенное закрытие);
    — длинный список прокручивается (видно ~9½ пунктов), выбранный пункт при открытии — по центру;
    — невыбранные пункты text/secondary #C5C7CA, выбранный и наведённый — #F9FAFA. */
-.sc-menu,.f1-menu{animation:none;max-height:434px;overflow-y:auto;overscroll-behavior:contain;
+.sc-menu,.f1-menu{max-height:434px;overflow-y:auto;overscroll-behavior:contain;
   scrollbar-width:thin;scrollbar-color:#3D4549 transparent;
   transition:opacity .18s cubic-bezier(.2,0,0,1),transform .18s cubic-bezier(.2,0,0,1),display .18s allow-discrete}
 .sc-menu[hidden],.f1-menu[hidden]{opacity:0;transform:translateY(-6px);
@@ -1226,7 +985,6 @@ html[data-comp="f1"] .nav-sw,html[data-comp="team"] .nav-sw,html[data-comp="nba"
    мягкое затухание в заливку (косинус) на левые 45% фото; время 18 колонкой 80 (на линии заголовка 28),
    Watch + колокольчик под заголовком. Шоу: строка 82, p16 24, время 18 | название 18 + meta | колокольчик + Watch.
    Live: LIVE (DS Label/Timestamp) на месте времени, свечение слева, полоса прогресса 4 по низу. */
-.f1{max-width:1424px}
 /* 08.12 Nik: на десктопе вернули старую липкую дату слева (колонка 64, до карточек 48, дни через 32 + линия) */
 .f1-day{display:flex;gap:48px;align-items:flex-start;padding:32px 0}
 .f1-day:first-child{padding-top:0}
@@ -1383,7 +1141,7 @@ html.embed::-webkit-scrollbar{display:none}
    тёмные/прозрачные — подсветка #C3D1DB 10→18%; нажатие — scale .97 ---- */
 @media (min-width:813px){
   .tb-link,.tb-search,.tb-sub,.tb-follow,.tb-avatar,.tb-logo,.tag,.btn-follow,.sc-season,.sc-bell,
-  .sc-watch,.sc-partner,.sc-empty-btn,.sc-opt,.comp-b,.lay-b,.view-b,.lg-head,.sc-card,.scb-card{
+  .sc-watch,.sc-partner,.sc-empty-btn,.sc-opt,.comp-b,.lay-b,.view-b,.sc-card,.scb-card{
     transition:background-color .15s linear,color .15s linear,opacity .15s linear,border-color .15s linear,transform .1s ease-out}
   .tb-link:not(.on):hover{opacity:.72}
   .tb-link:not(.on):active{opacity:.56}
@@ -1413,22 +1171,12 @@ html.embed::-webkit-scrollbar{display:none}
   .sc-card:hover{background:rgba(249,250,250,.06)}
   .comp-b:not(.on):hover,.lay-b:not(.on):hover,.view-b:not(.on):hover{color:#F9FAFA;background:rgba(249,250,250,.08)}
   .comp-b:active,.lay-b:active,.view-b:active{transform:scale(.96)}
-  .lg-head:hover{opacity:.85}
 }
 @media (max-width:812px){
   :root{--gutter:16px}
   .tbl-title{display:none}
   #table{display:none}
   .m-standings{display:flex}
-  /* squad: заголовки групп 18, карточки — горизонтальной каруселью */
-  .sq-h{font-size:18px;margin-bottom:var(--spacer-sm)}
-  .sq-cards{gap:var(--spacer-xl)}
-  .sq-grid{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
-    margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter)}
-  .sq-grid::-webkit-scrollbar{display:none}
-  /* списочный вид squad на мобиле — tile4 вместо таблицы */
-  .sq-table{display:none}
-  .mq:not([hidden]){display:flex}
 
   /* ===== Schedule · мобила (Figma Schedule 3.0, экран A 11182:266, 30.11.2026) =====
      Шапка как внутренняя страница лиги в Scores (без фото), табы с подчёркиванием,
@@ -1444,7 +1192,6 @@ html.embed::-webkit-scrollbar{display:none}
     background:transparent;transition:background-color .2s linear}
   /* шапка темнеет сразу при скролле (Figma 11270:71212: #080E12 80% + blur 21) и остаётся прилипшей */
   html.m-moved .mh{background:rgba(8,14,18,.8);-webkit-backdrop-filter:blur(21px);backdrop-filter:blur(21px)}
-  .mh-logo,.mh-season-wrap,.mh-follow{display:none !important}
   .mh-acts{display:flex;align-items:center;gap:12px;flex:0 0 auto}  /* content-right gap 12 (Figma) */
   .mh-star{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer}
   .mh-star svg{display:block}
@@ -1506,21 +1253,9 @@ html.embed::-webkit-scrollbar{display:none}
   .mh-back{flex:0 0 24px;width:24px;height:24px;padding:4px 8px 3px 6px}
   .mh-back svg{display:block}
   .mh-id{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px}
-  .mh-logo{flex:0 0 32px;width:32px;height:32px;display:flex;align-items:center;justify-content:center}
-  .mh-logo img{max-width:32px;max-height:32px;width:auto;height:auto;object-fit:contain}
   .mh-tt{min-width:0;display:flex;flex-direction:column;gap:2px}
   .mh-tt b{font-weight:var(--weight-bold);font-size:16px;line-height:1.38;color:var(--semantic-base-text-default);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mh-season-wrap{position:relative;align-self:flex-start}
-  .mh-season{display:flex;align-items:center;gap:2px;height:24px;padding:0;border:0;background:none;cursor:pointer;
-    font-family:inherit;font-weight:400;font-size:14px;line-height:1.5;color:var(--semantic-base-text-default)}
-  .mh-season svg{display:block;flex:0 0 24px;transition:transform .15s ease-out}
-  .mh-season[aria-expanded="true"] svg{transform:rotate(180deg)}
-  /* дропдаун сезона (.Dropdown) под триггером, по левому краю */
-  .mh-season-wrap .sc-menu{top:calc(100% + 8px);left:0;right:auto}
-  /* desktop/button size=xs primary: p8, h32, r8, 12 Bold */
-  .mh-follow{flex:0 0 auto;height:32px;padding:0 8px;border:0;border-radius:8px;background:#F9FAFA;cursor:pointer;
-    font-family:inherit;font-weight:var(--weight-bold);font-size:12px;line-height:1;letter-spacing:.01em;color:#080E12}
 
   /* Navigation 11270:51456: 60, p12 16, gap 8; Tag 36, p6 16, gap 6, r8, #242D33, иконка 24 + 14 Bold;
      выбранный #F9FAFA / #080E12. Прилипает под шапкой 56; в припине — та же подложка 80% + blur */
@@ -1567,7 +1302,6 @@ html.embed::-webkit-scrollbar{display:none}
   .sc-wnav{flex:1 1 auto;min-width:0;gap:0;justify-content:space-between}
   .sc-today{display:none !important}
   .sc-left,.sc-tabs{display:none !important}
-  .sc-comp[data-comp="f1"] .sc-rmenu{display:none !important}
   .sc-wtab{cursor:default;background:none !important;border-radius:0}
   .sc-wtab{flex:1 1 auto;min-width:0;padding:0;gap:2px}
   .sc-wtab b{font-size:16px;line-height:1.38}
@@ -1682,7 +1416,6 @@ html.embed::-webkit-scrollbar{display:none}
    только под табами) и справа два дропдауна (пилюли 43, gap 16); 07.12.2026: не прилипает (Марко) */
 .tm-bar{position:relative;z-index:40;display:flex;align-items:center;
   justify-content:space-between;height:64px;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter)}
-.tm-bar.is-stuck{background:var(--semantic-base-surface-full-color-default)}
 .tm-tabs{display:flex;box-shadow:inset 0 -1px 0 rgba(249,250,250,.2)}
 .tm-tab{width:120px;height:63px;padding:8px 12px;border:0;background:none;cursor:pointer;
   font-family:inherit;font-weight:var(--weight-bold);font-size:16px;line-height:normal;color:#C5C7CA;
@@ -1713,8 +1446,6 @@ html.embed::-webkit-scrollbar{display:none}
 .tm-menu .sc-opt:active{background:rgba(195,209,219,.16)}
 .tm-ol{width:24px;height:24px;flex:0 0 24px;display:flex;align-items:center;justify-content:center}
 .tm-ol img{max-width:24px;max-height:24px;object-fit:contain}
-.tm-ol.is-all{border-radius:6px;background:rgba(249,250,250,.08)}
-.tm-ol.is-all svg{display:block}
 /* группа = блок соревнования: surface/container-1, r18, p24, gap 24; заголовок — лого 28 + heading/h6 */
 .tm-list{display:flex;flex-direction:column;gap:32px;min-height:240px}
 .tm-group{display:flex;flex-direction:column;gap:var(--spacer-lg);padding:var(--spacer-lg);border-radius:18px;background:#0C161C}
@@ -1739,9 +1470,6 @@ button.tm-gt:active{opacity:.7}
 .tm[data-lg="nfl"] .sc-col,.tm[data-lg="nba"] .sc-col,.tm[data-lg="nhl"] .sc-col{width:200px;flex-basis:200px}
 /* гербы еврокубковых соперников (обрезаны по знаку): «contain» в 56, знак ~38 как у DS */
 .sc-logo.is-eu img{width:56px;height:56px;object-fit:contain;transform:scale(.68)}
-/* команды в строках — ссылки на свою страницу (кроме текущей и еврокубковых) */
-.tm .sc-team.tm-link .sc-tname,.tm .sc-team.tm-link .sc-logo{cursor:pointer}
-.tm .sc-team.tm-link:hover .sc-tname{text-decoration:underline;text-underline-offset:3px}
 /* кнопки строки: ховер / нажатие */
 .tm .sc-watch{transition:background-color .12s linear,transform .08s ease-out}
 .tm .sc-watch:hover{background:#DADDDE}
@@ -1869,21 +1597,16 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     </div>
 
     <!-- мобила ≤812: шапка как внутренняя страница лиги в Scores (titles 11182:277):
-         назад 24, лого 32, название + сезон-триггер дропдауна, Follow xs -->
+         назад 24 и название; справа — звезда и аватар (02.12.2026) -->
     <header class="mh">
       <div class="mh-comp">
         <a class="mh-back" href="#" aria-label="Back"><svg width="10" height="17" viewBox="0 0 10 17" aria-hidden="true"><path d="M8.41 16.82 0 8.41 8.41 0l1.41 1.41-7 7 7 7-1.41 1.41Z" fill="#F9FAFA"/></svg></a>
         <div class="mh-id">
-          <span class="mh-logo"><img id="mLogo" src="assets/mobile/pl-logo-mobile.png" alt="Premier League"></span>
           <div class="mh-tt">
             <b id="mTitle">Premier League</b>
-            <div class="mh-season-wrap" id="mSeasonWrap">
-              <button class="mh-season" id="mSeason" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="mSeasonLbl">2026/27</span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10.41 1.41-1.41 3.3 3.29L15 9l1.41 1.41-4.7 4.71Z" fill="#F9FAFA"/></svg></button>
-            </div>
           </div>
         </div>
       </div>
-      <button class="mh-follow" type="button">Follow</button>
       <!-- мобила 02.12.2026 (Figma 11270:74787, header-mobile-native): звезда + аватар DAZN Bet -->
       <div class="mh-acts"><button class="mh-star" type="button" aria-label="Follow"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.47 5.3 5.83.66-4.33 3.97 1.2 5.74L12 16.36l-5.17 2.9 1.2-5.73L3.7 9.56l5.83-.66Z" fill="none" stroke="#F9FAFA" stroke-width="1.6" stroke-linejoin="round"/></svg></button><span class="mh-av" aria-label="Profile"><b>B</b></span></div>
     </header>
@@ -20408,10 +20131,10 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
     // перетаскивание вниз: с граббера / шапки панели — всегда; со списка — когда он прокручен до верха
-    var y0 = 0, t0 = 0, dy = 0, drag = false, lastY = 0, lastT = 0, v = 0;
+    var y0 = 0, dy = 0, drag = false, lastY = 0, lastT = 0, v = 0;
     panel.addEventListener('pointerdown', function(e){
       if (e.target.closest('.msheet-list') && list.scrollTop > 0) return;
-      drag = true; y0 = lastY = e.clientY; t0 = lastT = e.timeStamp; dy = 0; v = 0;
+      drag = true; y0 = lastY = e.clientY; lastT = e.timeStamp; dy = 0; v = 0;
     });
     window.addEventListener('pointermove', function(e){
       if (!drag) return;
@@ -20451,8 +20174,8 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     // фактический, чтобы не разъезжалось при правках вёрстки.
     var gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
     document.documentElement.style.setProperty('--head-top', (TB() + strip.offsetHeight + gap) + 'px');
-    // в карточном виде Squad липкой шапки таблицы нет — шторка заканчивается
-    // на нижней кромке полосы табов; в табличных видах — на линии шапки
+    // в расписании липкой шапки таблицы нет — шторка заканчивается
+    // на нижней кромке полосы табов; в таблице — на линии шапки
     var noHead = view === 'schedule';
     var coverH = noHead ? (TB() + strip.offsetHeight) : (TB() + strip.offsetHeight + gap);
     document.documentElement.style.setProperty('--cover-h', coverH + 'px');
@@ -20504,14 +20227,6 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       + ' \u00b7 y ' + Math.round(y)
       + ' \u00b7 ' + (y >= D - 0.5 ? 'pinned' : 'free');
   }
-
-  var lgT = document.getElementById('lgToggle'), lgB = document.getElementById('lgBody');
-  lgT.addEventListener('click', function(){
-    var open = lgB.hidden;
-    lgB.hidden = !open;
-    lgT.setAttribute('aria-expanded', open ? 'true' : 'false');
-    lgT.classList.toggle('open', open);
-  });
 
   // ---- мобильный переключатель Full/Short ----
   var mF = document.getElementById('mFull'), mS = document.getElementById('mShort');
@@ -20769,7 +20484,6 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     var select = function(v){
       opts.forEach(function(x){ x.setAttribute('aria-selected', x.dataset.season === v); });
       sBtn.querySelector('span').textContent = 'Season ' + v;
-      if (!root.hidden) mSeasonLbl.textContent = v;
       var none = v !== CUR;
       empty.hidden = !none;
       root.querySelector('.sc-empty-title').textContent = 'No ' + v + ' fixtures in this prototype';
@@ -20782,20 +20496,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       } else show(idx, {anim:false, scroll:false});
     };
     root.querySelector('.sc-empty-btn').addEventListener('click', function(){ select(CUR); });
-    // одно меню на два триггера: пилюля Season в хедере тура (десктоп) и
-    // «2026/27 ▾» в мобильной шапке — меню переезжает под тот, что его открыл
-    var wrap = root.querySelector('.sc-season-wrap'), opener = sBtn;
+    // меню сезона под пилюлей Season (на мобиле вместо него — боттом-шит)
     var open = function(o){
-      menu.hidden = !o; opener.setAttribute('aria-expanded', o);
+      menu.hidden = !o; sBtn.setAttribute('aria-expanded', o);
       if (o) { var sel = menu.querySelector('[aria-selected="true"]') || opts[0]; menuCenter(menu, sel); sel.focus({preventScroll:true}); }
     };
-    var toggleFrom = function(btn, host){
-      if (!menu.hidden && opener === btn) { open(false); return; }
-      if (!menu.hidden) open(false);
-      opener = btn; if (menu.parentNode !== host) host.appendChild(menu);
-      open(true);
-    };
-    root._season = { toggle: toggleFrom, close: function(){ if (!menu.hidden) open(false); } };
+    root._season = { close: function(){ if (!menu.hidden) open(false); } };
     sBtn.addEventListener('click', function(e){
       e.stopPropagation(); root._round.close();
       if (MQ.matches) {
@@ -20803,20 +20509,18 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
         openSheet(opts.map(function(o){ return { label: o.dataset.season }; }), cur, function(i){ select(opts[i].dataset.season); }, sBtn, 'Season');
         return;
       }
-      toggleFrom(sBtn, wrap);
+      open(menu.hidden);
     });
     opts.forEach(function(o, i){
-      o.addEventListener('click', function(){ select(o.dataset.season); open(false); opener.focus({preventScroll:true}); });
+      o.addEventListener('click', function(){ select(o.dataset.season); open(false); sBtn.focus({preventScroll:true}); });
       o.addEventListener('keydown', function(e){
         if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(opts.length - 1, i + 1)].focus(); }
         if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(0, i - 1)].focus(); }
       });
     });
     document.addEventListener('click', function(e){ if (!menu.hidden && !menu.contains(e.target)) open(false); });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); opener.focus({preventScroll:true}); } });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); sBtn.focus({preventScroll:true}); } });
   }
-  var mSeasonBtn = document.getElementById('mSeason'), mSeasonLbl = document.getElementById('mSeasonLbl');
-  var mSeasonWrap = document.getElementById('mSeasonWrap');
   var compEls = [].slice.call(document.querySelectorAll('.sc-comp'));
   compEls.forEach(initComp);
   // ---- навигация туров: Strip (полоса, по умолчанию) / Classic (?nav=classic), SD6 08.12.2026 ----
@@ -20832,7 +20536,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
   }
   navBtns.forEach(function(b){ b.addEventListener('click', function(){ setNav(b.dataset.nav); }); });
   if (/[?&]nav=classic(&|$)/.test(location.search)) setNav('classic');
-  var HERO = {"pl": {"name": "Premier League", "sub": "Arsenal - Manchester City | Sunday, 16:30", "logo": "assets/pl/pl-logo.png", "mlogo": "assets/mobile/pl-logo-mobile.png"}, "nfl": {"name": "NFL", "sub": "Cincinnati Bengals - Pittsburgh Steelers | Today, 21:05", "logo": "assets/logos/leagues/nfl.svg", "mlogo": "assets/logos/leagues/nfl.svg"}, "nba": {"name": "NBA", "sub": "Memphis Grizzlies - Washington Wizards | Today, 02:00", "logo": "assets/logos/leagues/nba.svg", "mlogo": "assets/logos/leagues/nba.svg"}, "nhl": {"name": "NHL", "sub": "Pittsburgh Penguins - New York Islanders | Today, 02:00", "logo": "assets/logos/leagues/nhl.svg", "mlogo": "assets/logos/leagues/nhl.svg"}, "f1": {"name": "F1", "sub": "Qatar Grand Prix | Race Sunday at 14:00", "logo": "assets/f1/f1-logo.svg", "mlogo": "assets/f1/f1-logo.svg"}};
+  var HERO = {"pl": {"name": "Premier League", "sub": "Arsenal - Manchester City | Sunday, 16:30", "logo": "assets/pl/pl-logo.png"}, "nfl": {"name": "NFL", "sub": "Cincinnati Bengals - Pittsburgh Steelers | Today, 21:05", "logo": "assets/logos/leagues/nfl.svg"}, "nba": {"name": "NBA", "sub": "Memphis Grizzlies - Washington Wizards | Today, 02:00", "logo": "assets/logos/leagues/nba.svg"}, "nhl": {"name": "NHL", "sub": "Pittsburgh Penguins - New York Islanders | Today, 02:00", "logo": "assets/logos/leagues/nhl.svg"}, "f1": {"name": "F1", "sub": "Qatar Grand Prix | Race Sunday at 14:00", "logo": "assets/f1/f1-logo.svg"}};
   var compBtns = [].slice.call(document.querySelectorAll('.comp-b'));
   function setComp(k){
     if (!HERO[k]) k = 'pl';
@@ -20846,13 +20550,9 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     document.getElementById('mHeroTitle').textContent = h.name;
     document.getElementById('heroSub').textContent = h.sub;
     var lg = document.getElementById('heroLogo'); lg.src = h.logo; lg.alt = h.name;
-    // мобильная шапка: лого, название, сезон выбранного соревнования
+    // мобильная шапка: название выбранного соревнования
     compEls.forEach(function(e){ if (e._season) e._season.close(); });
-    var ml = document.getElementById('mLogo'); ml.src = h.mlogo; ml.alt = h.name;
     document.getElementById('mTitle').textContent = h.name;
-    var act = compEls.filter(function(e){ return e.dataset.comp === k; })[0];
-    var cs = act.querySelector('.sc-opt[data-season][aria-selected="true"]');
-    mSeasonLbl.textContent = cs ? cs.dataset.season : act.dataset.season;
     // Table есть только у АПЛ (скоуп мультиспорта — Schedule)
     tabS.hidden = k !== 'pl';
     if (k !== 'pl' && view === 'standings') setView('schedule');
@@ -20925,11 +20625,6 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     mkStage.classList.toggle('max', mkDev === 'max'); mkFit();
   }); });
   window.addEventListener('resize', function(){ if (document.documentElement.classList.contains('is-mock')) mkFit(); });
-  mSeasonBtn.addEventListener('click', function(e){
-    e.stopPropagation();
-    var act = compEls.filter(function(x){ return !x.hidden; })[0];
-    act._season.toggle(mSeasonBtn, mSeasonWrap);
-  });
   // смена брейкпоинта с открытым меню — закрыть (триггер другого вида скрыт)
   var mqOn = function(){ compEls.forEach(function(e){ e._season.close(); });
     var ck = document.documentElement.dataset.comp || 'pl';
@@ -20972,13 +20667,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       if (nav.getBoundingClientRect().top >= st - 0.5) return;
       window.scrollTo(0, nav.getBoundingClientRect().top + window.scrollY - st);
     }
-    function stuck(){}
-    function setTab(k){ f = k; render(); toTop(); onScroll(); stuck(); }
+    function setTab(k){ f = k; render(); toTop(); onScroll(); }
     function selectGP(i){
       idx = Math.max(0, Math.min(pages.length - 1, i));
       // в открытом табе у этого этапа пусто (прошедший — Upcoming, будущий — Previous) — на другой таб
       if (list(idx, f).dataset.n === '0') f = f === 'up' ? 'prev' : 'up';
-      render(); toTop(); onScroll(); stuck();
+      render(); toTop(); onScroll();
     }
     tabs.forEach(function(t){ t.addEventListener('click', function(){ setTab(t.dataset.f); }); });
     root.addEventListener('click', function(e){
@@ -21014,10 +20708,8 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       if (!root.hidden && emptyS.hidden && pages[idx].hidden) render();
     });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !menu.hidden) { open(false); gpBtn.focus({preventScroll:true}); } });
-    window.addEventListener('scroll', stuck, {passive:true});
-    window.addEventListener('resize', stuck);
-    compBtns.forEach(function(b){ b.addEventListener('click', function(){ open(false); stuck(); }); });
-    render(); stuck();
+    compBtns.forEach(function(b){ b.addEventListener('click', function(){ open(false); }); });
+    render();
   });
 
   // ---- колокольчик уведомлений: контур ↔ заливка + «Звонок» (SD2): nb-ring при включении, nb-dip при выключении ----
@@ -21360,7 +21052,6 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     var dds = [].slice.call(viewT.querySelectorAll('.tm-dd'));
     var cDD = dds[0], sDD = dds[1], cMenu = cDD.querySelector('.tm-menu'), sMenu = sDD.querySelector('.tm-menu');
     var cLbl = cDD.querySelector('.tm-dd-lbl'), cIc = cDD.querySelector('.tm-dd-ic'), seasonLbl = sDD.querySelector('.tm-dd-lbl');
-    var ALL_IC = '<span class="tm-ol is-all"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12" stroke="#C5C7CA" stroke-width="1.6" stroke-linecap="round"/></svg></span>';
     function opt(v, label, sel, ic){ return '<button class="sc-opt" type="button" role="option" aria-selected="' + sel + '" data-v="' + v + '">' + (ic || '') + '<span>' + label + '</span></button>'; }
     function fillCompMenu(present){
       cMenu.innerHTML = opt('', 'All Competitions', !st.comp) + present.map(function(c){
