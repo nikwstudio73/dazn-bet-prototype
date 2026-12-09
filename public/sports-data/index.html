@@ -20381,8 +20381,13 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     prev.addEventListener('click', function(){ show(idx - 1); });
     next.addEventListener('click', function(){ show(idx + 1); });
     show(idx, {anim:false, scroll:false});
-    // шрифт Oscine догружается позже — пересчитать центровку полосы по настоящей ширине плашек
-    if (tabsEl && document.fonts) document.fonts.ready.then(function(){ if (!tabsEl.hidden) renderTabs(false); });
+    // шрифт Oscine догружается позже — пересчитать полосу по настоящей ширине плашек; замер,
+    // сделанный запасным шрифтом, сбросить, иначе ширина зависит от скорости загрузки (738 / 796 у PL)
+    if (tabsEl && document.fonts) {
+      var refit = function(){ tabsEl._minW = 0; if (!tabsEl.hidden) renderTabs(false); };
+      document.fonts.ready.then(refit);
+      document.fonts.addEventListener('loadingdone', refit);
+    }
     // дропдаун туров / дней — тот же компонент, что меню сезона
     var rOpen = function(o){
       if (!rMenu) return;
