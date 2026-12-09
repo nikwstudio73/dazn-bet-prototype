@@ -337,13 +337,23 @@ const GROUPS = [
      before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]], m:[[4,62.5,92,8]] } },
               { label:'Manchester City', src:'dazn.com · Manchester City', d:'img/d-mci-01.jpg', m:'img/m-mci-01.jpg', hl:{ d:[[4.5,59.5,91,6.6]] } } ],
      vars:[['Season',0,0,{ bench:[{ d:'bm/s11/t3-season-1-premierleague.jpg', m:'bm/s11/t3-season-1-premierleague-m.jpg', cap:'premierleague.com — every season in one panel' },
-            { d:'bm/s11/t3-season-2-fotmob.jpg', m:'bm/s11/t3-season-2-fotmob-m.jpg', cap:'FotMob — the season dropdown next to the round' },
-            { d:'bm/s11/t3-season-3-seriea.jpg', m:'bm/s11/t3-season-3-seriea-m.jpg', cap:'Serie A — matchday and season in one row' }],
+                                   { d:'bm/pl-badge.jpg', m:'bm/pl-matchweek-m.jpg', cap:'premierleague.com — competition, season, matchweek and club in one row' },
+                                   { d:'bm/s11/t3-season-2-fotmob.jpg', m:'bm/s11/t3-season-2-fotmob-m.jpg', cap:'FotMob — the season dropdown next to the round' },
+                                   { d:'bm/s11/t3-season-3-seriea.jpg', m:'bm/s11/t3-season-3-seriea-m.jpg', cap:'Serie A — matchday and season in one row' },
+                                   { d:'bm/acb.jpg', m:'bm/acb-m.jpg', cap:'Liga Endesa — competition, season, round and team in one row' },
+                                   { d:'bm/euro.jpg', m:'bm/euro-m.jpg', cap:'EuroLeague — season and phase over the strip of rounds' },
+                                   { d:'bm/nrl-round.jpg', m:'bm/nrl-round-m.jpg', cap:'NRL — competition, season, team and round' },
+                                   { d:'bm/afl-filters.jpg', cap:'AFL — competition, season, team, venue and city' }],
                            today:'The only control is a bar of months, for the current season only.',
                            hyp:'A season filter next to the matchweek: past seasons are one tap away.' }],
-           ['Team',1,1,{ bench:[{ d:'bm/s11/t3-team-1-espn.jpg', m:'bm/s11/t3-team-1-espn-m.jpg', cap:'ESPN — Manchester City fixtures, All Competitions, a column for the competition' },
-            { d:'bm/s11/t3-team-2-fotmob.jpg', m:'bm/s11/t3-team-2-fotmob-m.jpg', cap:'FotMob — all of a team’s matches in one list, each with its competition' },
-            { d:'bm/s11/t3-team-3-mancity.jpg', m:'bm/s11/t3-team-3-mancity-m.jpg', cap:'mancity.com — all competitions in one fixtures list' }],
+           ['Team',1,1,{ bench:[{ d:'bm/s11/t3-team-1-espn.jpg', m:'bm/s11/t3-team-1-espn-m.jpg', cap:'ESPN — Manchester City fixtures: All Competitions, and a column for the competition' },
+                                 { d:'bm/fotmob-fixtures.jpg', cap:'FotMob — by date, by round or by team' },
+                                 { d:'bm/s11/t3-team-2-fotmob.jpg', m:'bm/s11/t3-team-2-fotmob-m.jpg', cap:'FotMob — a team’s matches in every competition, one list' },
+                                 { d:'bm/mls.jpg', m:'bm/mls-m.jpg', cap:'MLS — All Competitions and All Clubs over one schedule' },
+                                 { d:'bm/euro.jpg', m:'bm/euro-m.jpg', cap:'EuroLeague — Select team, next to season and phase' },
+                                 { d:'bm/acb.jpg', m:'bm/acb-m.jpg', cap:'Liga Endesa — All teams, next to competition, season and round' },
+                                 { d:'bm/nrl-round.jpg', m:'bm/nrl-round-m.jpg', cap:'NRL — All Teams, next to competition, season and round' },
+                                 { d:'bm/afl-filters.jpg', cap:'AFL — a team filter over one schedule' }],
                          today:'The team page lists matches by month. Competitions are only labels above the rows, with no filter.',
                          hyp:'The team’s whole season in one list, across all competitions, with a competition filter.' }]],
      after:[ { label:'Season', q:'', hl:['.sc-season-wrap'], demo:SEASON_DEMO },
@@ -676,7 +686,7 @@ function hints(fr, v, d){ const demo = v && v.demo && v.demo[d]; if (demo) presc
 
 /* bump when the deck needs a newer stand (e.g. the sdDemo hook): a cached old stand can't be reused */
 const STAND_V = '20261208a';
-const BM_V = '20261209a';   /* benchmark screenshots: bump when img/bm changes */
+const BM_V = '20261209b';   /* benchmark screenshots: bump when img/bm changes */
 function frameUrl(v){ return STAND + '?embed&v=' + STAND_V + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
 function decorate(fr, v, d){
