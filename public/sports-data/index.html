@@ -559,6 +559,30 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
 .sc-jump[aria-expanded="true"]{background:rgba(249,250,250,.12)}
 .sc-tabs{position:relative;display:flex;align-items:center;justify-content:center;gap:8px}
 .sc-lens{position:absolute;top:0;height:100%;border-radius:12px;background:rgba(249,250,250,.12);pointer-events:none}
+/* SD6 10.12.2026 — «Lane on the left» (Figma 🧪 Explorations, Option 5a/5b 11556:36720 / 11556:40407), только туры:
+   календарь 44 → (Today) → лента всех туров на всю строку до сезона (через 16), лента листается; по краям
+   затухания 72 (цвет страницы 100% → 85% на 45% → 0) и на них стрелки 32 — только с той стороны, где есть ещё туры.
+   Плашка: «Matchweek 12» 18 Bold (как в 5b; в 5a — 16) + даты 14 Bold, 56, p12 16, r12, через 8; выбранная — белый 16%. */
+@media (min-width:813px){
+  .nav-lane .sc-comp[data-nav="round"] .sc-week{display:flex;align-items:center;gap:16px}
+  .nav-lane .sc-comp[data-nav="round"] .sc-left,.nav-lane .sc-comp[data-nav="round"] .sc-season-wrap{flex:0 0 auto}
+  .nav-lane .sc-comp[data-nav="round"] .sc-wnav{position:relative;flex:1 1 auto;min-width:0;gap:0}
+  .nav-lane .sc-comp[data-nav="round"] .sc-tabs{flex:1 1 auto;min-width:0;justify-content:flex-start;overflow-x:auto;
+    scrollbar-width:none;overscroll-behavior-x:contain}
+  .nav-lane .sc-comp[data-nav="round"] .sc-tabs::-webkit-scrollbar{display:none}
+  .nav-lane .sc-comp[data-nav="round"] .sc-ptab{flex:0 0 auto}
+  .nav-lane .sc-comp[data-nav="round"] .sc-ptab.is-sel{background:rgba(249,250,250,.16)}
+  .nav-lane .sc-comp[data-nav="round"] .sc-arrow{position:absolute;top:50%;margin-top:-16px;z-index:2}
+  .nav-lane .sc-comp[data-nav="round"] .sc-prev{left:0}
+  .nav-lane .sc-comp[data-nav="round"] .sc-next{right:0}
+  .nav-lane .sc-comp[data-nav="round"] .sc-arrow:disabled{visibility:hidden}
+  .nav-lane .sc-comp[data-nav="round"] .sc-wnav::before,.nav-lane .sc-comp[data-nav="round"] .sc-wnav::after{content:"";position:absolute;
+    top:0;bottom:0;width:72px;z-index:1;pointer-events:none;opacity:0;transition:opacity .15s linear}
+  .nav-lane .sc-comp[data-nav="round"] .sc-wnav::before{left:0;background:linear-gradient(90deg,#080E12,rgba(8,14,18,.85) 45%,rgba(8,14,18,0))}
+  .nav-lane .sc-comp[data-nav="round"] .sc-wnav::after{right:0;background:linear-gradient(270deg,#080E12,rgba(8,14,18,.85) 45%,rgba(8,14,18,0))}
+  .nav-lane .sc-comp[data-nav="round"] .sc-wnav.has-l::before,.nav-lane .sc-comp[data-nav="round"] .sc-wnav.has-r::after{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.sc-wnav::before,.sc-wnav::after{transition:none}}
 .sc-ptab.is-ghost{position:absolute;top:0;pointer-events:none}
 .sc-tabs[hidden]{display:none}
 .sc-ptab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
@@ -2800,7 +2824,8 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
             <button class="view-b" type="button" data-view="mobile" aria-pressed="false">Mobile</button>
           </div>
           <div class="lay-sw nav-sw" role="group" aria-label="Nav">
-            <button class="nav-b on" type="button" data-nav="strip" aria-pressed="true">Strip</button>
+            <button class="nav-b on" type="button" data-nav="lane" aria-pressed="true">Lane</button>
+            <button class="nav-b" type="button" data-nav="strip" aria-pressed="false">Strip</button>
             <button class="nav-b" type="button" data-nav="classic" aria-pressed="false">Classic</button>
           </div>
           <div class="lay-sw lay-ab" role="group" aria-label="Layout">
@@ -20280,8 +20305,46 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     // анимация полосы — вариант A «Morph» (демо stand/lab/sd6-strip-motion.html, выбор Nik 08.12.2026):
     // полоса сдвигается на одну плашку, старая выбранная сжимается до номера, новая раскрывается
     // в «название + даты»; крайние плашки въезжают и уходят с затуханием. 260 мс, cubic-bezier(.2,0,0,1)
+    // «Lane on the left» (SD6 10.12.2026): все туры в одной ленте, выбранный прокручен в середину,
+    // стрелки на краях листают ленту на один тур и видны, только если с той стороны есть ещё туры
+    var wnav = root.querySelector('.sc-wnav');
+    var laneOn = function(){ return !isDay && !!tabsEl && document.documentElement.classList.contains('nav-lane'); };
+    var laneEdges = function(){
+      var max = tabsEl.scrollWidth - tabsEl.clientWidth, l = tabsEl.scrollLeft > 1, r = tabsEl.scrollLeft < max - 1;
+      wnav.classList.toggle('has-l', l); wnav.classList.toggle('has-r', r);
+      prev.disabled = !l; next.disabled = !r;
+    };
+    var renderLane = function(anim){
+      var btns = tabsEl.querySelectorAll('.sc-ptab[data-i]');
+      if (!tabsEl._lane || btns.length !== pages.length) {
+        var h = '';
+        pages.forEach(function(pg, j){
+          var t = pg.dataset.title;
+          h += '<button class="sc-ptab" type="button" data-i="' + j + '" aria-label="' + t + ', ' + rng(pg.dataset.dates || '') + '"><b>' + t + '</b><span>' + rng(pg.dataset.dates || '') + '</span></button>';
+        });
+        tabsEl.innerHTML = h; tabsEl._lane = true; anim = false;
+        btns = tabsEl.querySelectorAll('.sc-ptab[data-i]');
+      }
+      tabsEl.hidden = false; tabsEl.style.left = '0px'; tabsEl.style.minWidth = '';
+      [].forEach.call(btns, function(b, j){
+        var sel = j === idx;
+        b.classList.toggle('is-sel', sel); b.classList.toggle('is-now', j === CUR_I);
+        if (sel) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      tabsEl._measured = tabsEl.clientWidth > 0;
+      var sb = btns[idx];
+      if (sb && tabsEl.clientWidth) {
+        var max = tabsEl.scrollWidth - tabsEl.clientWidth;
+        var x = Math.max(0, Math.min(max, sb.offsetLeft + sb.offsetWidth / 2 - tabsEl.clientWidth / 2));
+        tabsEl.scrollTo({ left: x, behavior: anim && !RM ? 'smooth' : 'instant' });
+      }
+      laneEdges();
+    };
+    if (tabsEl) tabsEl.addEventListener('scroll', function(){ if (laneOn()) laneEdges(); }, { passive: true });
     var renderTabs = function(anim, dir){
       if (!tabsEl) return;
+      if (laneOn()) return renderLane(anim);
+      if (tabsEl._lane) { tabsEl._lane = false; tabsEl.innerHTML = ''; tabsEl.scrollLeft = 0; wnav.classList.remove('has-l', 'has-r'); anim = false; }
       var before = {}, nb;
       if (anim) [].slice.call(tabsEl.querySelectorAll('.sc-ptab[data-i]')).forEach(function(e){ before[e.dataset.i] = { r: e.getBoundingClientRect(), el: e }; });
       var h = '';
@@ -20335,6 +20398,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       });
     };
     if (tabsEl) window.addEventListener('resize', function(){ tabsEl._minW = 0; if (!tabsEl.hidden && tabsEl.offsetParent) renderTabs(false); });
+    root._relayout = function(){ if (!tabsEl || tabsEl.hidden) return; tabsEl._minW = 0; renderTabs(false); };
     // полоса нарисована, пока лига скрыта (нулевые размеры) — перемерить, когда её покажут
     if (tabsEl && window.ResizeObserver) new ResizeObserver(function(){ if (!tabsEl._measured && !tabsEl.hidden && tabsEl.offsetParent) renderTabs(false); }).observe(tabsEl);
     if (tabsEl) tabsEl.addEventListener('click', function(e){
@@ -20377,8 +20441,12 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
         animT = setTimeout(swap, 140);
       } else swap();
     };
-    prev.addEventListener('click', function(){ show(idx - 1); });
-    next.addEventListener('click', function(){ show(idx + 1); });
+    var laneStep = function(d){
+      var b = tabsEl.querySelector('.sc-ptab[data-i]'), w = b ? b.offsetWidth + 8 : 150;
+      tabsEl.scrollBy({ left: d * w, behavior: RM ? 'instant' : 'smooth' });
+    };
+    prev.addEventListener('click', function(){ if (laneOn()) laneStep(-1); else show(idx - 1); });
+    next.addEventListener('click', function(){ if (laneOn()) laneStep(1); else show(idx + 1); });
     show(idx, {anim:false, scroll:false});
     // шрифт Oscine догружается позже — пересчитать полосу по настоящей ширине плашек; замер,
     // сделанный запасным шрифтом, сбросить, иначе ширина зависит от скорости загрузки (738 / 796 у PL)
@@ -20532,14 +20600,16 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
   function setNav(v){
     var c = v === 'classic';
     document.documentElement.classList.toggle('nav-classic', c);
+    document.documentElement.classList.toggle('nav-lane', v === 'lane');
     navBtns.forEach(function(b){ var on = b.dataset.nav === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    compEls.forEach(function(r){ if (r._nav) r._nav(c); });
+    compEls.forEach(function(r){ if (r._nav) r._nav(c); if (r._relayout) r._relayout(); });
     var u = new URL(location.href);
-    if (c) u.searchParams.set('nav', 'classic'); else u.searchParams.delete('nav');
+    if (v !== 'lane') u.searchParams.set('nav', v); else u.searchParams.delete('nav');
     if (history.replaceState) history.replaceState(null, '', u.pathname + u.search + u.hash);
   }
   navBtns.forEach(function(b){ b.addEventListener('click', function(){ setNav(b.dataset.nav); }); });
-  if (/[?&]nav=classic(&|$)/.test(location.search)) setNav('classic');
+  var navQ = /[?&]nav=(strip|classic)(&|$)/.exec(location.search);
+  setNav(navQ ? navQ[1] : 'lane');
   var HERO = {"pl": {"name": "Premier League", "sub": "Arsenal - Manchester City | Sunday, 16:30", "logo": "assets/pl/pl-logo.png"}, "nfl": {"name": "NFL", "sub": "Cincinnati Bengals - Pittsburgh Steelers | Today, 21:05", "logo": "assets/logos/leagues/nfl.svg"}, "nba": {"name": "NBA", "sub": "Memphis Grizzlies - Washington Wizards | Today, 02:00", "logo": "assets/logos/leagues/nba.svg"}, "nhl": {"name": "NHL", "sub": "Pittsburgh Penguins - New York Islanders | Today, 02:00", "logo": "assets/logos/leagues/nhl.svg"}, "f1": {"name": "F1", "sub": "Qatar Grand Prix | Race Sunday at 14:00", "logo": "assets/f1/f1-logo.svg"}};
   var compBtns = [].slice.call(document.querySelectorAll('.comp-b'));
   function setComp(k){
