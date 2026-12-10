@@ -582,6 +582,8 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-prev{left:0}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-next{right:0}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-arrow:disabled{visibility:hidden}
+  /* Nik 10.12: «попробуем без стрелок» — в ленте стрелок нет, остаются затухания; листается тачпадом/колёсиком, клик по туру у края */
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-arrow{display:none}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav::before,.nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav::after{content:"";position:absolute;
     top:0;bottom:0;width:72px;z-index:1;pointer-events:none;opacity:0;transition:opacity .15s linear}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav::before{left:0;background:linear-gradient(90deg,#080E12,rgba(8,14,18,.85) 45%,rgba(8,14,18,0))}
