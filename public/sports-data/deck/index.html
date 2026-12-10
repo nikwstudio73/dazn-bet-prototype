@@ -232,6 +232,8 @@ const PREV_M = '.msheet-o:has(+ .msheet-o[aria-selected="true"])';     /* previo
 /* desktop jump list: matchweeks / weeks in a menu (PL, NFL), days in a calendar (NBA, NHL).
    The prototype holds 5 weeks / days around today, so the demo steps forward once and then back: it never runs off the data */
 const JUMP_PREV = '.sc-rmenu .sc-ropt:has(+ .sc-ropt[aria-selected="true"]), .sc-cal .sc-cday[data-i]:has(+ .sc-cday.is-sel)';
+/* SD6 Lane (stand 9bb5f2c) is the default for PL / NFL: its arrows scroll the lane and keep the matchweek.
+   The nav (PL, NFL) and result (PL) slides stay on the centred strip with nav=strip until Nik confirms the lane */
 const NAV_DEMO = {   /* next unit with the arrow, back with a chip on the strip, then the full list behind the calendar button */
   d:[ ['tap','.sc-next'], ['wait',1100], ['tap','.sc-ptab:has(+ .sc-ptab.is-sel)'], ['wait',1100], ['tap','.sc-jump'], ['wait',900], ['tap',JUMP_PREV], ['wait',1600] ],
   m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',NEXT_M], ['wait',1600] ] };
@@ -320,8 +322,8 @@ const GROUPS = [
                         today:'NHL.TV has no schedule at all: one rail of full replays and no upcoming games.',
                         hyp:'Day, the same as the NBA: every game of the day with its time, score and Watch.' }]],
      after:[
-      { label:'Premier League', q:'', hl:['.sc-week'], demo:NAV_DEMO },
-      { label:'NFL', q:'comp=nfl', hl:['.sc-week'], demo:NAV_DEMO },
+      { label:'Premier League', q:'nav=strip', hl:['.sc-week'], demo:NAV_DEMO },
+      { label:'NFL', q:'comp=nfl&nav=strip', hl:['.sc-week'], demo:NAV_DEMO },
       { label:'NBA', q:'comp=nba', hl:['.sc-week'], demo:NAV_DEMO },
       { label:'NHL', q:'comp=nhl', hl:['.sc-week'], demo:NAV_DEMO } ] },
    { id:'knockout', t:'Knockouts inside Fixtures',
@@ -386,7 +388,7 @@ const GROUPS = [
             { d:'bm/s11/t6-3-espn.jpg', m:'bm/s11/t6-3-espn-m.jpg', cap:'ESPN — an arrow at the winner’s score' }],
      today:'Both scores look the same.',
      before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[43.5,73,13,5.5]], m:[[83,80.5,9,9]] } } ],
-     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft .sc-score','.mt.is-ft .mt-teams'], demo:RESULT_DEMO } ] } ] } ] },
+     after:[ { label:'Premier League', q:'nav=strip', hl:['.sc-card.is-ft .sc-score','.mt.is-ft .mt-teams'], demo:RESULT_DEMO } ] } ] } ] },
 
  { id:'evt', name:'Event based', sections:[
   { name:'Navigation', topics:[
@@ -685,7 +687,7 @@ async function loopDemo(fr, v, d){
 function hints(fr, v, d){ const demo = v && v.demo && v.demo[d]; if (demo) prescroll(fr, demo); }
 
 /* bump when the deck needs a newer stand (e.g. the sdDemo hook): a cached old stand can't be reused */
-const STAND_V = '20261210a';
+const STAND_V = '20261210b';
 const BM_V = '20261209b';   /* benchmark screenshots: bump when img/bm changes */
 function frameUrl(v){ return STAND + '?embed&v=' + STAND_V + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
