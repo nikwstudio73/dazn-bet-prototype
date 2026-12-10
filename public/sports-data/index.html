@@ -568,7 +568,11 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-left,.nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-season-wrap{flex:0 0 auto}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav{position:relative;flex:1 1 auto;min-width:0;gap:0}
   /* Nik 10.12: лента не на всю строку — видно 3–4 тура (ширину на 4 средние плашки ставит JS), сезон справа */
-  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-season-wrap{margin-left:auto}
+  /* Nik 10.12: календарь и Today — справа, перед сезоном (Today, календарь, сезон); лента — от левого края */
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav{order:0}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-left{order:1;margin-left:auto;flex-direction:row-reverse}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-season-wrap{order:2}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-jump-wrap .sc-rmenu{left:auto;right:0}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-tabs{flex:1 1 auto;min-width:0;justify-content:flex-start;overflow-x:auto;
     scrollbar-width:none;overscroll-behavior-x:contain}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-tabs::-webkit-scrollbar{display:none}
