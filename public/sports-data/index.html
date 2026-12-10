@@ -567,6 +567,8 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-week{display:flex;align-items:center;gap:16px}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-left,.nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-season-wrap{flex:0 0 auto}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav{position:relative;flex:1 1 auto;min-width:0;gap:0}
+  /* Nik 10.12: лента не на всю строку — видно 3–4 тура (ширину на 4 средние плашки ставит JS), сезон справа */
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-season-wrap{margin-left:auto}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-tabs{flex:1 1 auto;min-width:0;justify-content:flex-start;overflow-x:auto;
     scrollbar-width:none;overscroll-behavior-x:contain}
   .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-tabs::-webkit-scrollbar{display:none}
@@ -20305,7 +20307,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     // анимация полосы — вариант A «Morph» (демо stand/lab/sd6-strip-motion.html, выбор Nik 08.12.2026):
     // полоса сдвигается на одну плашку, старая выбранная сжимается до номера, новая раскрывается
     // в «название + даты»; крайние плашки въезжают и уходят с затуханием. 260 мс, cubic-bezier(.2,0,0,1)
-    // «Lane on the left» (SD6 10.12.2026): все туры в одной ленте, выбранный прокручен в середину,
+    // «Lane on the left» (SD6 10.12.2026): все туры в одной ленте, выбранный — слева (сразу за затуханием),
     // стрелки на краях листают ленту на один тур и видны, только если с той стороны есть ещё туры
     var wnav = root.querySelector('.sc-wnav');
     var laneOn = function(){ return !isDay && !!tabsEl && document.documentElement.classList.contains('nav-lane'); };
@@ -20327,6 +20329,8 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
         btns = tabsEl.querySelectorAll('.sc-ptab[data-i]');
       }
       tabsEl.hidden = false; tabsEl.style.left = '0px'; tabsEl.style.minWidth = '';
+      var sumW = 0; [].forEach.call(btns, function(b){ sumW += b.offsetWidth; });
+      if (sumW) wnav.style.maxWidth = Math.round(4 * sumW / btns.length + 3 * 8) + 'px';
       [].forEach.call(btns, function(b, j){
         var sel = j === idx;
         b.classList.toggle('is-sel', sel); b.classList.toggle('is-now', j === CUR_I);
@@ -20336,7 +20340,8 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       var sb = btns[idx];
       if (sb && tabsEl.clientWidth) {
         var max = tabsEl.scrollWidth - tabsEl.clientWidth;
-        var x = Math.max(0, Math.min(max, sb.offsetLeft + sb.offsetWidth / 2 - tabsEl.clientWidth / 2));
+        // Nik 10.12: выбранный тур — слева ленты, сразу за затуханием со стрелкой (72); на первом туре лента с него и начинается
+        var x = Math.max(0, Math.min(max, sb.offsetLeft - (idx ? 72 : 0)));
         tabsEl.scrollTo({ left: x, behavior: anim && !RM ? 'smooth' : 'instant' });
       }
       laneEdges();
@@ -20345,7 +20350,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     var renderTabs = function(anim, dir){
       if (!tabsEl) return;
       if (laneOn()) return renderLane(anim);
-      if (tabsEl._lane) { tabsEl._lane = false; tabsEl.innerHTML = ''; tabsEl.scrollLeft = 0; wnav.classList.remove('has-l', 'has-r'); anim = false; }
+      if (tabsEl._lane) { tabsEl._lane = false; tabsEl.innerHTML = ''; tabsEl.scrollLeft = 0; wnav.classList.remove('has-l', 'has-r'); wnav.style.maxWidth = ''; anim = false; }
       if (!pages.every(function(p){ return p.hidden; })) { prev.disabled = idx === 0; next.disabled = idx === pages.length - 1; }
       var before = {}, nb;
       if (anim) [].slice.call(tabsEl.querySelectorAll('.sc-ptab[data-i]')).forEach(function(e){ before[e.dataset.i] = { r: e.getBoundingClientRect(), el: e }; });
