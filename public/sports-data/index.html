@@ -564,23 +564,23 @@ html{scroll-padding-top:calc(var(--strip-bottom,140px) + 98px)}
    затухания 72 (цвет страницы 100% → 85% на 45% → 0) и на них стрелки 32 — только с той стороны, где есть ещё туры.
    Плашка: «Matchweek 12» 18 Bold (как в 5b; в 5a — 16) + даты 14 Bold, 56, p12 16, r12, через 8; выбранная — белый 16%. */
 @media (min-width:813px){
-  .nav-lane .sc-comp[data-nav="round"] .sc-week{display:flex;align-items:center;gap:16px}
-  .nav-lane .sc-comp[data-nav="round"] .sc-left,.nav-lane .sc-comp[data-nav="round"] .sc-season-wrap{flex:0 0 auto}
-  .nav-lane .sc-comp[data-nav="round"] .sc-wnav{position:relative;flex:1 1 auto;min-width:0;gap:0}
-  .nav-lane .sc-comp[data-nav="round"] .sc-tabs{flex:1 1 auto;min-width:0;justify-content:flex-start;overflow-x:auto;
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-week{display:flex;align-items:center;gap:16px}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-left,.nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-season-wrap{flex:0 0 auto}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav{position:relative;flex:1 1 auto;min-width:0;gap:0}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-tabs{flex:1 1 auto;min-width:0;justify-content:flex-start;overflow-x:auto;
     scrollbar-width:none;overscroll-behavior-x:contain}
-  .nav-lane .sc-comp[data-nav="round"] .sc-tabs::-webkit-scrollbar{display:none}
-  .nav-lane .sc-comp[data-nav="round"] .sc-ptab{flex:0 0 auto}
-  .nav-lane .sc-comp[data-nav="round"] .sc-ptab.is-sel{background:rgba(249,250,250,.16)}
-  .nav-lane .sc-comp[data-nav="round"] .sc-arrow{position:absolute;top:50%;margin-top:-16px;z-index:2}
-  .nav-lane .sc-comp[data-nav="round"] .sc-prev{left:0}
-  .nav-lane .sc-comp[data-nav="round"] .sc-next{right:0}
-  .nav-lane .sc-comp[data-nav="round"] .sc-arrow:disabled{visibility:hidden}
-  .nav-lane .sc-comp[data-nav="round"] .sc-wnav::before,.nav-lane .sc-comp[data-nav="round"] .sc-wnav::after{content:"";position:absolute;
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-tabs::-webkit-scrollbar{display:none}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-ptab{flex:0 0 auto}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-ptab.is-sel{background:rgba(249,250,250,.16)}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-arrow{position:absolute;top:50%;margin-top:-16px;z-index:2}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-prev{left:0}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-next{right:0}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-arrow:disabled{visibility:hidden}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav::before,.nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav::after{content:"";position:absolute;
     top:0;bottom:0;width:72px;z-index:1;pointer-events:none;opacity:0;transition:opacity .15s linear}
-  .nav-lane .sc-comp[data-nav="round"] .sc-wnav::before{left:0;background:linear-gradient(90deg,#080E12,rgba(8,14,18,.85) 45%,rgba(8,14,18,0))}
-  .nav-lane .sc-comp[data-nav="round"] .sc-wnav::after{right:0;background:linear-gradient(270deg,#080E12,rgba(8,14,18,.85) 45%,rgba(8,14,18,0))}
-  .nav-lane .sc-comp[data-nav="round"] .sc-wnav.has-l::before,.nav-lane .sc-comp[data-nav="round"] .sc-wnav.has-r::after{opacity:1}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav::before{left:0;background:linear-gradient(90deg,#080E12,rgba(8,14,18,.85) 45%,rgba(8,14,18,0))}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav::after{right:0;background:linear-gradient(270deg,#080E12,rgba(8,14,18,.85) 45%,rgba(8,14,18,0))}
+  .nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav.has-l::before,.nav-lane .sc-comp[data-nav="round"]:not([data-comp="f1"]) .sc-wnav.has-r::after{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){.sc-wnav::before,.sc-wnav::after{transition:none}}
 .sc-ptab.is-ghost{position:absolute;top:0;pointer-events:none}
@@ -20310,6 +20310,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
     var wnav = root.querySelector('.sc-wnav');
     var laneOn = function(){ return !isDay && !!tabsEl && document.documentElement.classList.contains('nav-lane'); };
     var laneEdges = function(){
+      if (!tabsEl.clientWidth) return;
       var max = tabsEl.scrollWidth - tabsEl.clientWidth, l = tabsEl.scrollLeft > 1, r = tabsEl.scrollLeft < max - 1;
       wnav.classList.toggle('has-l', l); wnav.classList.toggle('has-r', r);
       prev.disabled = !l; next.disabled = !r;
@@ -20345,6 +20346,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       if (!tabsEl) return;
       if (laneOn()) return renderLane(anim);
       if (tabsEl._lane) { tabsEl._lane = false; tabsEl.innerHTML = ''; tabsEl.scrollLeft = 0; wnav.classList.remove('has-l', 'has-r'); anim = false; }
+      if (!pages.every(function(p){ return p.hidden; })) { prev.disabled = idx === 0; next.disabled = idx === pages.length - 1; }
       var before = {}, nb;
       if (anim) [].slice.call(tabsEl.querySelectorAll('.sc-ptab[data-i]')).forEach(function(e){ before[e.dataset.i] = { r: e.getBoundingClientRect(), el: e }; });
       var h = '';
@@ -20442,7 +20444,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
       } else swap();
     };
     var laneStep = function(d){
-      var b = tabsEl.querySelector('.sc-ptab[data-i]'), w = b ? b.offsetWidth + 8 : 150;
+      var n = tabsEl.querySelectorAll('.sc-ptab[data-i]').length, w = n ? (tabsEl.scrollWidth + 8) / n : 150;
       tabsEl.scrollBy({ left: d * w, behavior: RM ? 'instant' : 'smooth' });
     };
     prev.addEventListener('click', function(){ if (laneOn()) laneStep(-1); else show(idx - 1); });
@@ -20564,7 +20566,7 @@ html[data-team][data-team].tm-photo :is(.bg-img,.cover-img,.cbg-img){
         prev.disabled = next.disabled = true;
         tEl.textContent = 'Season ' + v; setDates('No data');
         updToday(true);
-        if (tabsEl) tabsEl.hidden = true;
+        if (tabsEl) { tabsEl.hidden = true; wnav.classList.remove('has-l', 'has-r'); }
       } else show(idx, {anim:false, scroll:false});
     };
     root.querySelector('.sc-empty-btn').addEventListener('click', function(){ select(CUR); });
