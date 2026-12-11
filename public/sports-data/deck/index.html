@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Schedule Hypotheses</title>
-<script>/* relative paths need a trailing slash: /sports-data/deck → /sports-data/deck/ */
-if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
 <style>
 @font-face{font-family:"DAZN Oscine";font-weight:400;src:url("../../assets/fonts/DAZN-Oscine-Regular.woff2") format("woff2")}
 @font-face{font-family:"DAZN Oscine";font-weight:700;src:url("../../assets/fonts/DAZN-Oscine-Bold.woff2") format("woff2")}
@@ -14,109 +12,18 @@ if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname +
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#E9E8EC;font-family:"DAZN Oscine","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 button{font:inherit}
-
-/* type scale (stage px): 64 title · 24 topics · 20 body and the main switch · 16 captions and buttons · 13 caps labels.
-   Caps: 700, tracking .12em. Spacing on an 8 px grid. */
-/* 1920×1080 stage, scaled to the window */
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;
   background:radial-gradient(1100px 820px at 78% 18%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),linear-gradient(100deg,#ECEBEF 0%,#F2F1F4 45%,#E4E3E8 100%)}
 #logo{position:absolute;left:72px;bottom:48px;width:44px;opacity:.9}
-.deck-name{position:absolute;left:140px;bottom:56px;padding-left:24px;box-shadow:inset 1px 0 0 var(--hair2);font-size:13px;line-height:32px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-/* mode switch under the screens (7 Dec 2026, Nik): Prototype — click it yourself, nothing plays;
-   Demo — the ghost touch shows how the screen works, in a loop. Same pill switch as Desktop / Mobile. */
-.auto{position:absolute;right:72px;bottom:52px}
-
-/* group switch = title */
-.groups{position:absolute;left:72px;top:48px;display:flex;gap:40px;align-items:baseline}
-.grp{all:unset;cursor:pointer;font-size:64px;font-weight:700;line-height:1.05;letter-spacing:-.02em;color:rgba(17,17,17,.22);transition:color .3s}
-.grp:hover{color:rgba(17,17,17,.45)}
-.grp.on{color:var(--ink)}
-.grp.on span{background:linear-gradient(transparent 72%,var(--yellow) 72%)}
-
-/* left column */
-.side{position:absolute;left:72px;top:150px;width:476px;bottom:110px;display:flex;flex-direction:column;gap:32px;overflow:hidden}
-.k{font-size:13px;line-height:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-left:8px;margin-bottom:8px}
-.topics{display:flex;flex-direction:column;gap:2px;margin-left:-4px}
-.tp{all:unset;box-sizing:border-box;display:grid;grid-template-columns:38px minmax(0,1fr);gap:16px;align-items:start;padding:12px 18px 12px 12px;border-radius:16px;cursor:pointer;transition:background .45s var(--ease),box-shadow .45s var(--ease)}
-.tp .n{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--hair2);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--ink);transition:background .4s var(--ease),color .4s var(--ease)}
-.tp .t{display:flex;flex-direction:column;line-height:38px}
-.tp b{font-size:24px;font-weight:700;color:var(--mute);transition:color .3s}
-.tp:hover b{color:var(--ink)}
-.tp.on{background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px var(--hair),0 1px 0 rgba(255,255,255,.8) inset}
-.tp.on .n{background:var(--ink);color:#fff;box-shadow:none}
-.tp.on b{color:var(--ink)}
-/* active topic: restart button on the card, Controls panel under it */
-.tpw{position:relative}
-.rst{all:unset;position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2);background:#fff}
-.rst svg{width:16px;height:16px}
-.rst:hover{background:var(--ink);color:#fff;box-shadow:none}
-.tpw .tp{width:100%}
-.tpw .tp.on b{padding-right:40px}
-.ctrls{margin:8px 0;padding:16px;border-radius:16px;background:rgba(17,17,17,.045);display:flex;flex-direction:column;gap:12px;animation:in .45s var(--ease) both}
-.ctrls:empty{display:none}
-.ctrls .ch{font-size:13px;line-height:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.ctrls .chips{flex-wrap:wrap;gap:8px}
-
-/* main */
-.main{position:absolute;left:600px;right:72px;top:150px;bottom:40px}
-/* desktop: one window, Production / Proposed switch centred above it */
-.ba{display:flex;justify-content:center;gap:8px;height:48px;margin-bottom:24px}
-/* mobile: the switch moves next to Desktop / Mobile; Production and Proposed are one choice there (two phones) */
-#stage[data-dev="m"] .ba{position:absolute;top:-92px;right:268px;margin:0}
-#stage[data-dev="m"] .ba [data-s="before"]{display:none}
-.ba .lm,#stage[data-dev="m"] .ba .ld{display:none}
-#stage[data-dev="m"] .ba .lm{display:inline}
-.ba button[hidden]{display:none!important}
-/* benchmarks */
-#stage[data-side="bench"] .view{display:none!important}
-#noteB{display:none}
-#stage[data-side="bench"] #noteB{display:block}
-#stage[data-dev="m"] #noteB{text-align:center;max-width:none}
-.bench{display:none;position:relative;justify-content:center}
-#stage[data-side="bench"] .bench{display:flex}
-#stage[data-dev="m"] .bench{margin-top:42px}
-.bench .browser .scr,.bench .phone .scr{background:#0c0f12}
-.bench .bshot{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;animation:in .45s var(--ease) both}
-.bench .dots{margin-left:auto;display:flex;gap:6px;align-items:center}
-.bench .dots em{width:7px;height:7px;border-radius:50%;background:#c9c9ce}
-.bench .dots em.on{background:#111}
-.bench[data-kind="phone"] .dots em{background:rgba(17,17,17,.2)}
-.bench[data-kind="phone"] .dots em.on{background:#111}
-.bench[data-kind="phone"] .dots{position:absolute;left:0;right:0;top:-24px;justify-content:center;margin:0}
-/* arrows: round buttons over the left and right edge of the screen */
-.bnav{all:unset;position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 8px 24px -8px rgba(0,0,0,.35),0 0 0 1px rgba(17,17,17,.08);z-index:5}
-.bnav svg{width:22px;height:22px}
-.bnav:hover{background:var(--ink);color:#fff}
-.bnav.prev{left:-26px}.bnav.next{right:-26px}
-.bench[data-kind="phone"] .bnav.prev{left:calc(50% - 160px - 84px)}
-.bench[data-kind="phone"] .bnav.next{right:calc(50% - 160px - 84px)}
-.bnav[hidden]{display:none}
-#noteB b{font-weight:700;color:var(--ink)}
-#stage[data-dev="m"] .ba [data-s="after"] small{display:none}
-.bm figcaption b{color:var(--ink);font-weight:700}
-.ba button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px 0 20px;border-radius:999px;cursor:pointer;font-size:20px;font-weight:700;color:var(--mute);box-shadow:inset 0 0 0 1px var(--hair2);user-select:none;transition:background .3s,color .3s}
-.ba button small{font-size:20px;font-weight:400;color:var(--soft)}
-.ba button:hover{color:var(--ink)}
-.ba button.on{background:var(--ink);color:#fff;box-shadow:inset 0 -3px 0 var(--yellow)}
-.ba button.on small{color:rgba(255,255,255,.5)}
-.ctl{position:absolute;right:72px;top:58px;display:flex;align-items:center;gap:16px}
 .seg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:rgba(17,17,17,.06);box-shadow:inset 0 0 0 1px rgba(17,17,17,.06)}
 .seg button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:16px;font-weight:700;color:var(--mute);user-select:none}
 .seg button svg{width:16px;height:16px}
-.seg button:hover{color:var(--ink)}
+@media (min-width:813px){.seg button:hover{color:var(--ink)}}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(17,17,17,.14),inset 0 0 0 1px rgba(17,17,17,.08)}
-
-/* side header: caption + variant chips */
-.sh{display:flex;align-items:center;gap:12px;min-width:0}
-.cap{display:flex;align-items:baseline;gap:8px;font-size:16px;font-weight:700;white-space:nowrap}
-.cap a{margin-left:auto;flex:none;font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
-.cap a:hover{text-decoration:underline}
-.cap em{font-style:normal;font-weight:400;color:var(--mute)}
 .chips{display:flex;gap:6px;flex-wrap:nowrap}
 .chip{all:unset;cursor:pointer;height:36px;padding:0 16px;border-radius:999px;font-size:16px;font-weight:700;color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--hair);display:inline-flex;align-items:center;white-space:nowrap}
 .chip:hover{color:var(--ink)}
 .chip.on{background:var(--ink);color:#fff;box-shadow:none}
-
 /* screens */
 .view{display:none}
 #stage[data-dev="d"] .view.d,#stage[data-dev="m"] .view.m{display:flex}
@@ -131,10 +38,6 @@ button{font:inherit}
 .browser .bb a:hover{color:#000}
 .browser .bb a[hidden]{display:none}
 .browser .scr{height:640px}
-/* the text of the hypothesis sits under the screens: Today under production, the hypothesis under proposed */
-.note{margin:16px 0 0;font-size:20px;line-height:28px;color:var(--ink);max-width:1080px}
-.note.today{color:var(--mute)}
-.view.m .note{width:440px;text-align:center}
 .shot{position:relative}
 .scr.swap .shot{animation:in .6s var(--ease) both}
 .shot img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
@@ -168,75 +71,227 @@ button{font:inherit}
 .phone .scr{width:300px;height:651px;border-radius:35px}
 .phone::after{content:"";position:absolute;top:18px;left:50%;width:72px;height:19px;margin-left:-36px;border-radius:12px;background:#000;z-index:3;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.hl,.live,.ctrls,.view.d .pane.on{animation:none;transition:none}}
+.bench{display:none;position:relative;justify-content:center}
+#stage[data-side="bench"] .bench{display:flex}
+#stage[data-dev="m"] .bench{margin-top:42px}
+.bench .browser .scr,.bench .phone .scr{background:#0c0f12}
+.bench .bshot{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;animation:in .45s var(--ease) both}
+.bench .dots{margin-left:auto;display:flex;gap:6px;align-items:center}
+.bench .dots em{width:7px;height:7px;border-radius:50%;background:#c9c9ce}
+.bench .dots em.on{background:#111}
+.bench[data-kind="phone"] .dots em{background:rgba(17,17,17,.2)}
+.bench[data-kind="phone"] .dots em.on{background:#111}
+.bench[data-kind="phone"] .dots{position:absolute;left:0;right:0;top:-24px;justify-content:center;margin:0}
+/* arrows: round buttons over the left and right edge of the screen */
+.bnav{all:unset;position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#fff;color:var(--ink);box-shadow:0 8px 24px -8px rgba(0,0,0,.35),0 0 0 1px rgba(17,17,17,.08);z-index:5}
+.bnav svg{width:22px;height:22px}
+.bnav:hover{background:var(--ink);color:#fff}
+.bnav.prev{left:-26px}.bnav.next{right:-26px}
+.bench[data-kind="phone"] .bnav.prev{left:calc(50% - 160px - 84px)}
+.bench[data-kind="phone"] .bnav.next{right:calc(50% - 160px - 84px)}
+.bnav[hidden]{display:none}
+#noteB b{font-weight:700;color:var(--ink)}
+.bm figcaption b{color:var(--ink);font-weight:700}
+.ba button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px 0 20px;border-radius:999px;cursor:pointer;font-size:20px;font-weight:700;color:var(--mute);box-shadow:inset 0 0 0 1px var(--hair2);user-select:none;transition:background .3s,color .3s}
+.ba button small{font-size:20px;font-weight:400;color:var(--soft)}
+.ba button:hover{color:var(--ink)}
+.ba button.on{background:var(--ink);color:#fff;box-shadow:inset 0 -3px 0 var(--yellow)}
+.ba button.on small{color:rgba(255,255,255,.5)}
+
+/* ================= shell draft (10 Dec 2026): the screen in the centre, navigation in a panel that opens on click (Arc sidebar) ================= */
+/* the stage fills the whole window: its width (or height) follows the window, the 1920×1080 layout stays centred in it.
+   --oy = extra height above the layout when the window is taller than 16:9 */
+#logo{transition:opacity .3s var(--ease);left:32px;bottom:auto;top:calc(var(--oy,0px) + 963px)}
+#stage.open #logo{opacity:0}
+
+/* the screen: a 1440 window on the 1920 stage, 240 free on each side */
+/* the window's top edge = the panel card's top edge (48); its bottom stays at 876, so the screen grows by 16 (Nik, 10 Dec) */
+.main{position:absolute;left:50%;margin-left:-672px;   /* v5 (Nik, 11 Dec): the window moves 48 right so the panel can be 256 wide */ width:1440px;top:calc(var(--oy,0px) + 48px);height:1032px}
+.browser{width:1440px}
+.browser .scr{height:796px}
+.view{display:none}
+#stage[data-dev="d"] .view.d,#stage[data-dev="m"] .view.m{display:flex}
+.view.d .pane,.view.m .pane{display:none}
+.view.d .pane.on{display:block;animation:in .45s var(--ease) both}
+/* mobile: one phone in the centre, a caption over it in place of the browser's address bar */
+.view.m{justify-content:center;padding-top:64px}
+.view.m .pane.on{display:flex;flex-direction:column;align-items:center;gap:16px;animation:in .45s var(--ease) both}
+.capm{height:32px;font-size:16px;line-height:32px;font-weight:700;color:var(--ink);white-space:nowrap}
+.capm em{font-style:normal;font-weight:400;color:var(--mute)}
+#stage[data-side="bench"] .view{display:none!important}
+.bench .browser .scr{height:796px}
+#stage[data-dev="m"] .bench{margin-top:112px}
+
+/* under the screen: one line of the thesis, then the row with the switch */
+.note{position:absolute;left:0;right:0;top:852px;margin:0;font-size:20px;line-height:28px;color:var(--ink);text-align:center}
+.note.today{color:var(--mute)}
+.note b{font-weight:700;color:var(--ink)}
+.under{position:absolute;left:0;right:0;top:912px;height:48px;display:flex;align-items:center;justify-content:center}
+.ba{display:flex;justify-content:center;gap:8px;height:48px}
+.ba button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px 0 20px;border-radius:999px;cursor:pointer;font-size:20px;font-weight:700;color:var(--mute);box-shadow:inset 0 0 0 1px var(--hair2);user-select:none;transition:background .3s,color .3s}
+.ba button small{font-size:20px;font-weight:400;color:var(--soft)}
+.ba button:hover{color:var(--ink)}
+.ba button.on{background:var(--ink);color:#fff;box-shadow:inset 0 -3px 0 var(--yellow)}
+.ba button.on small{color:rgba(255,255,255,.5)}
+.ba button[hidden]{display:none!important}
+/* left end of the row: Open prototype; right end: play from the start + Prototype / Demo. Only for Proposed */
+.under .l{position:absolute;left:0;display:flex;align-items:center}
+.under .r{position:absolute;right:0;display:flex;align-items:center;gap:16px}
+.under [hidden]{display:none!important}
+/* v5: no Demo mode (Nik, 11 Dec): the only control on the right is Open prototype — a pill as high as the row */
+.under .openp{box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap;background:rgba(17,17,17,.06);box-shadow:inset 0 0 0 1px rgba(17,17,17,.06)}
+@media (min-width:813px){.under .openp:hover{background:var(--ink);color:#fff;box-shadow:none}}
+.under .openp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rst{all:unset;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair2);background:#fff}
+.rst svg{width:16px;height:16px}
+.rst:hover{background:var(--ink);color:#fff;box-shadow:none}
+
+/* ---- the panel button, top left (sidebar icon, as in Arc) ---- */
+.pbtn{display:none!important;all:unset;position:absolute;left:32px;top:calc(var(--oy,0px) + 64px);z-index:21;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--hair2)}
+.pbtn svg{width:20px;height:20px}
+.pbtn:hover{background:var(--ink);color:#fff;box-shadow:none}
+#stage.open .pbtn{background:var(--ink);color:#fff;box-shadow:none}
+
+/* ---- the panel: stands in the free left field (240), the screen does not move ---- */
+.panel{position:absolute;left:calc(50% - 944px);top:calc(var(--oy,0px) + 48px);height:auto;width:256px;z-index:20;border-radius:16px;background:rgba(17,17,17,.045);   /* no stroke; one small step darker than the page — the tint of the deck's Controls panel (index.html .ctrls) */
+  padding:16px;display:flex;flex-direction:column;gap:16px;overflow:visible;   /* v5 (Nik, 11 Dec): as tall as its content, not the whole screen */
+  opacity:0;visibility:hidden;transform:translateX(-16px);transition:opacity .3s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
+#stage.open .panel{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease),transform .45s var(--ease),visibility 0s}
+/* spacing by proximity (picked by eye on the live page, 10 Dec), between line boxes:
+   topic lines 16/22 · heading → first topic 12 · topic → topic 16 · section → section 48 · chips 10 under their topic, 16 to the next */
+.pscroll{flex:none;display:flex;flex-direction:column;gap:16px}
+.pscroll::-webkit-scrollbar{display:none}
+/* folders: open and close like folders in Arc */
+/* sections are quiet labels, always open (Nik, option A, 10 Dec): no folder icon, no chevron, not clickable.
+   Same style as the sport headings in the league list */
+.sec{font-size:20px;line-height:26px;font-weight:700;color:var(--ink);user-select:none}   /* v5 (Nik, 11 Dec): Team vs team / Event based are the two main points of the panel */
+.grp{display:flex;flex-direction:column;gap:14px}
+.fold{display:flex;flex-direction:column;gap:12px}
+.fb{display:flex;flex-direction:column}
+/* league accordion: one card; the button shows the league, the list opens under it and pushes the topics down */
+/* one league card at the foot of the panel, over Desktop / Mobile; its list opens upward over the panel (Nik, 10 Dec) */
+.dd{position:relative;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--hair)}
+.dd-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px 0 14px;gap:6px;border-radius:12px;cursor:pointer;font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap}   /* 17: «Manchester City» stays on one line (120 of 126 px) */
+@media (min-width:813px){.dd:not(.is-static) .dd-btn:hover{background:rgba(17,17,17,.04)}}
+.dd-btn svg{flex:none;width:16px;height:16px;margin-left:auto;color:var(--mute);transition:transform .3s var(--ease)}   /* down when closed: the list opens downward */
+.dd.is-open .dd-btn svg{transform:rotate(180deg)}                                                                                               /* down when open */
+.dd.is-static .dd-btn{cursor:default}                     /* one league in the section: a plain card, nothing to open */
+.dd-menu{display:none;position:absolute;left:0;width:max-content;min-width:100%;top:48px;z-index:5;padding:6px;border-radius:16px;background:#fff;box-shadow:0 8px 24px -8px rgba(0,0,0,.35),0 0 0 1px rgba(17,17,17,.08)}
+.dd.is-open .dd-menu{display:block;animation:in .2s var(--ease) both}
+/* sport headings: small sentence-case labels, so long names stay on one line and the leagues lead */
+.dd-g{margin-top:8px;padding:14px 12px 6px;border-top:1px solid var(--hair);font-size:14px;line-height:18px;font-weight:700;color:var(--mute)}
+.dd-g:first-child{margin-top:0;padding-top:10px;border-top:0}
+.dd-o{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;margin-top:2px;border-radius:12px;cursor:pointer;font-size:17px;line-height:24px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap}
+@media (min-width:813px){.dd-o:hover{background:rgba(17,17,17,.04)}}
+.dd-o svg{width:16px;height:16px;flex:none}   /* the chosen one: a check, so it never looks like a hovered row */
+.dd-o.sub{margin-top:0;padding:4px 12px 10px 24px;font-weight:400;color:var(--mute)}   /* the team page: Regular, under its league, tight to it */
+.dd-o.sub.on{color:var(--ink);font-weight:700}
+.dd-o[disabled]{color:var(--soft);cursor:default;background:none}
+.chip[disabled]{opacity:.35;cursor:default}
+.items{display:flex;flex-direction:column;gap:0}   /* the pills' own 8 + 8 make the space between the topics */
+/* v4 (Nik, 11 Dec): the league is chosen at the foot and applies to every topic; the topics are few, so they are large.
+   20 on the stage = 16 on a 1512 laptop. Steps of a topic are chips, printed under it always, so nothing moves */
+.tg{display:flex;flex-direction:column;gap:12px}
+.it{all:unset;box-sizing:border-box;display:block;width:100%;white-space:nowrap;padding:8px 14px;transition:background-color .15s var(--ease);border-radius:12px;cursor:pointer;font-size:20px;line-height:26px;font-weight:700;color:var(--mute)}   /* all Bold (Nik): the current topic differs by colour only */
+/* the type switch on top (Nik, 11 Dec): Matches | Events; the same two topics under it */
+.ptype{display:flex;width:100%}
+.ptype button{flex:1;justify-content:center;padding:0 8px;font-size:18px}
+.inote{margin-top:-8px;font-size:16px;line-height:20px;font-weight:400;color:var(--mute)}
+/* the current topic is marked by its text only: ink and Bold; no fill, dot or line (Nik, 10 Dec) */
+.it.on{color:var(--ink);font-weight:700}
+@media (min-width:813px){.it:hover{background:rgba(255,255,255,.55)}}   /* the pill on hover, the current topic too; its colour does not change */
+/* choices inside the active topic that are not a sport (Season / Team, Upcoming / Previous) */
+/* steps of a topic: rows under it, indented; always printed, so nothing moves. 17 on the stage = 13.4 on a laptop */
+.subs{display:flex;flex-direction:column;gap:2px;margin-top:-2px}
+.si{all:unset;box-sizing:border-box;display:block;padding:3px 0 3px 16px;cursor:pointer;font-size:17px;line-height:22px;font-weight:700;color:var(--mute)}
+.si.on{color:var(--ink)}
+@media (min-width:813px){.si:hover{color:var(--ink)}}
+.it:focus-visible,.si:focus-visible,.dd-btn:focus-visible,.dd-o:focus-visible,.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* the panel title, next to the button */
+.ptitle{position:absolute;left:32px;top:calc(var(--oy,0px) + 64px);z-index:21;height:16px;line-height:16px;pointer-events:none;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pfoot{flex:none;display:flex;flex-direction:column;gap:8px}
+.pfoot[hidden]{display:none}
+.pfoot .seg{display:flex;width:100%}
+.pfoot .seg button{flex:1;justify-content:center;padding:0 8px;gap:6px}
+.pfoot .seg button svg{display:none}   /* 176 px is too narrow for icon + word twice */
+@media (prefers-reduced-motion:reduce){.dd-btn svg{transition:none}.dd.is-open .dd-menu{animation:none}.panel,#stage.open .panel,#logo{transition:none}.view.m .pane.on{animation:none}}
 </style>
 </head>
 <body>
-<div id="stage" data-dev="d">
-  <div class="groups" id="groups"></div>
-  <aside class="side" id="side"></aside>
-
-  <div class="ctl">
-    <div class="seg" id="dev">
-      <button type="button" data-d="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button>
-      <button type="button" data-d="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobile</button>
+<div id="stage" class="open" data-dev="d">
+  <button type="button" class="pbtn" id="pbtn" aria-expanded="false" aria-controls="panel" title="Topics">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></svg>
+  </button>
+  <nav class="panel" id="panel" aria-label="Navigation">
+    <div class="pscroll" id="pscroll"></div>
+    <div class="pfoot">
+      <div id="lg"></div>
     </div>
-  </div>
+  </nav>
 
   <div class="main">
-    <div class="ba" id="ba">
-      <button type="button" data-s="before"><small>01</small>Production</button>
-      <button type="button" data-s="after"><small>02</small><span class="ld">Proposed</span><span class="lm">Production · Proposed</span></button>
-      <button type="button" data-s="bench"><small>03</small>Benchmarks</button>
-    </div>
-
-    <!-- desktop: one 1440 × 864 window, production or proposed -->
+    <!-- desktop: one 1440 window, production or proposed -->
     <div class="view d"><div>
-      <div class="browser"><div class="bb"><i></i><i></i><i></i><span id="url"></span><a id="open" target="_blank" rel="noopener" hidden>Open prototype ↗</a></div>
+      <div class="browser"><div class="bb"><i></i><i></i><i></i><span id="url"></span></div>
         <div class="pane" data-side="before"><div class="scr" id="dBefore"></div></div>
-        <div class="pane" data-side="after"><div class="scr" id="dAfter"><iframe class="live" id="fD" title="Prototype, desktop" width="1440" height="738"></iframe><div class="empty" hidden></div></div></div>
+        <div class="pane" data-side="after"><div class="scr" id="dAfter"><iframe class="live" id="fD" title="Prototype, desktop" width="1440" height="796"></iframe><div class="empty" hidden></div></div></div>
       </div>
-      <p class="note" id="noteD"></p>
     </div></div>
 
-    <!-- 03 Benchmarks: how other sports products already do it -->
-    <div class="bench" id="bench"></div>
-    <p class="note hyp" id="noteB"></p>
-
+    <!-- mobile: one phone in the centre -->
     <div class="view m">
-      <div class="pane" data-side="before"><div class="sh" id="shMB"></div><div class="phone"><div class="scr" id="mBefore"></div></div><p class="note today" id="noteMB"></p></div>
-      <div class="pane" data-side="after"><div class="sh" id="shMA"></div><div class="phone"><div class="scr" id="mAfter"><div class="sbar"><span>9:41</span><svg viewBox="0 0 57 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.35" d="M38.3838 0.429077H52.6006C53.621 0.4293 54.4481 1.25627 54.4482 2.27673V7.3949C54.4482 8.41537 53.621 9.24233 52.6006 9.24255H38.3838C37.3632 9.24246 36.5362 8.41545 36.5361 7.3949V2.27673C36.5362 1.25619 37.3632 0.429174 38.3838 0.429077Z" stroke="#F9FAFA" stroke-width="0.852972"/><path opacity="0.4" d="M55.7275 3.12988V6.54177C56.414 6.25281 56.8603 5.58059 56.8603 4.83583C56.8603 4.09107 56.414 3.41885 55.7275 3.12988Z" fill="#F9FAFA"/><path d="M37.8154 2.84555C37.8154 2.21744 38.3246 1.70825 38.9527 1.70825H52.0316C52.6597 1.70825 53.1689 2.21744 53.1689 2.84555V6.82609C53.1689 7.4542 52.6597 7.96338 52.0316 7.96338H38.9527C38.3246 7.96338 37.8154 7.4542 37.8154 6.82609V2.84555Z" fill="#F9FAFA"/><path d="M23.4175 7.16524C24.5054 6.24513 26.099 6.24517 27.187 7.16524C27.2417 7.21471 27.2734 7.28485 27.2749 7.3586C27.2764 7.43234 27.2474 7.5032 27.1948 7.55489L25.4917 9.27461C25.4418 9.32514 25.3733 9.35371 25.3023 9.35371C25.2312 9.3537 25.1627 9.32513 25.1128 9.27461L23.4097 7.55489C23.3571 7.50315 23.328 7.43237 23.3296 7.3586C23.3312 7.28483 23.3627 7.21469 23.4175 7.16524ZM21.144 4.87227C23.4882 2.69174 27.1183 2.69174 29.4624 4.87227C29.5152 4.92337 29.5456 4.99312 29.5464 5.0666C29.5471 5.14016 29.5182 5.2107 29.4663 5.26289L28.4819 6.25801C28.3804 6.35963 28.2159 6.36182 28.1118 6.26289C27.3421 5.56604 26.3406 5.17982 25.3023 5.17989C24.2646 5.18036 23.2638 5.56642 22.4946 6.26289C22.3905 6.36182 22.227 6.35963 22.1255 6.25801L21.1401 5.26289C21.0884 5.21081 21.0594 5.14003 21.0601 5.0666C21.0608 4.9932 21.0913 4.92334 21.144 4.87227ZM18.8706 2.58418C22.466 -0.861372 28.1386 -0.861417 31.7339 2.58418C31.7859 2.63537 31.8155 2.70555 31.8159 2.77852C31.8163 2.85148 31.7873 2.92206 31.7358 2.97383L30.7495 3.96895C30.6479 4.07073 30.4834 4.07133 30.3804 3.9709C29.0106 2.66864 27.1923 1.94266 25.3023 1.94258C23.4121 1.94261 21.5941 2.66868 20.2241 3.9709C20.121 4.0716 19.9555 4.07122 19.854 3.96895L18.8677 2.97383C18.8163 2.92204 18.7881 2.85146 18.7886 2.77852C18.7891 2.70552 18.8185 2.63533 18.8706 2.58418Z" fill="#F9FAFA"/><path d="M1.70605 5.97314C2.17701 5.97318 2.55845 6.35475 2.55859 6.82568V8.53174C2.55859 9.0028 2.1771 9.38521 1.70605 9.38525H0.852539C0.381671 9.385 0 9.00267 0 8.53174V6.82568C0.00014854 6.35488 0.381763 5.9734 0.852539 5.97314H1.70605ZM5.68652 4.26709C6.15748 4.26709 6.53886 4.64872 6.53906 5.11963V8.53174C6.53906 9.00282 6.15761 9.38525 5.68652 9.38525H4.83398C4.3629 9.38525 3.98047 9.00282 3.98047 8.53174V5.11963C3.98067 4.64872 4.36303 4.26709 4.83398 4.26709H5.68652ZM9.66699 2.27686C10.1379 2.27686 10.5203 2.65849 10.5205 3.12939V8.53174C10.5205 9.00282 10.1381 9.38525 9.66699 9.38525H8.81445C8.34337 9.38525 7.96094 9.00282 7.96094 8.53174V3.12939C7.96115 2.65849 8.3435 2.27686 8.81445 2.27686H9.66699ZM13.6475 0.286621C14.1184 0.286621 14.5008 0.668267 14.501 1.13916V8.53174C14.501 9.00282 14.1185 9.38525 13.6475 9.38525H12.7949C12.3238 9.38525 11.9414 9.00282 11.9414 8.53174V1.13916C11.9416 0.668267 12.324 0.286621 12.7949 0.286621H13.6475Z" fill="#F9FAFA"/></svg></div><iframe class="live" id="fM" title="Prototype, mobile" width="375" height="812"></iframe><div class="empty" hidden></div></div></div><p class="note hyp" id="noteMA"></p></div>
+      <div class="pane" data-side="before"><div class="capm" id="capMB"></div><div class="phone"><div class="scr" id="mBefore"></div></div></div>
+      <div class="pane" data-side="after"><div class="capm" id="capMA"></div><div class="phone"><div class="scr" id="mAfter"><div class="sbar"><span>9:41</span><svg viewBox="0 0 57 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.35" d="M38.3838 0.429077H52.6006C53.621 0.4293 54.4481 1.25627 54.4482 2.27673V7.3949C54.4482 8.41537 53.621 9.24233 52.6006 9.24255H38.3838C37.3632 9.24246 36.5362 8.41545 36.5361 7.3949V2.27673C36.5362 1.25619 37.3632 0.429174 38.3838 0.429077Z" stroke="#F9FAFA" stroke-width="0.852972"/><path opacity="0.4" d="M55.7275 3.12988V6.54177C56.414 6.25281 56.8603 5.58059 56.8603 4.83583C56.8603 4.09107 56.414 3.41885 55.7275 3.12988Z" fill="#F9FAFA"/><path d="M37.8154 2.84555C37.8154 2.21744 38.3246 1.70825 38.9527 1.70825H52.0316C52.6597 1.70825 53.1689 2.21744 53.1689 2.84555V6.82609C53.1689 7.4542 52.6597 7.96338 52.0316 7.96338H38.9527C38.3246 7.96338 37.8154 7.4542 37.8154 6.82609V2.84555Z" fill="#F9FAFA"/><path d="M23.4175 7.16524C24.5054 6.24513 26.099 6.24517 27.187 7.16524C27.2417 7.21471 27.2734 7.28485 27.2749 7.3586C27.2764 7.43234 27.2474 7.5032 27.1948 7.55489L25.4917 9.27461C25.4418 9.32514 25.3733 9.35371 25.3023 9.35371C25.2312 9.3537 25.1627 9.32513 25.1128 9.27461L23.4097 7.55489C23.3571 7.50315 23.328 7.43237 23.3296 7.3586C23.3312 7.28483 23.3627 7.21469 23.4175 7.16524ZM21.144 4.87227C23.4882 2.69174 27.1183 2.69174 29.4624 4.87227C29.5152 4.92337 29.5456 4.99312 29.5464 5.0666C29.5471 5.14016 29.5182 5.2107 29.4663 5.26289L28.4819 6.25801C28.3804 6.35963 28.2159 6.36182 28.1118 6.26289C27.3421 5.56604 26.3406 5.17982 25.3023 5.17989C24.2646 5.18036 23.2638 5.56642 22.4946 6.26289C22.3905 6.36182 22.227 6.35963 22.1255 6.25801L21.1401 5.26289C21.0884 5.21081 21.0594 5.14003 21.0601 5.0666C21.0608 4.9932 21.0913 4.92334 21.144 4.87227ZM18.8706 2.58418C22.466 -0.861372 28.1386 -0.861417 31.7339 2.58418C31.7859 2.63537 31.8155 2.70555 31.8159 2.77852C31.8163 2.85148 31.7873 2.92206 31.7358 2.97383L30.7495 3.96895C30.6479 4.07073 30.4834 4.07133 30.3804 3.9709C29.0106 2.66864 27.1923 1.94266 25.3023 1.94258C23.4121 1.94261 21.5941 2.66868 20.2241 3.9709C20.121 4.0716 19.9555 4.07122 19.854 3.96895L18.8677 2.97383C18.8163 2.92204 18.7881 2.85146 18.7886 2.77852C18.7891 2.70552 18.8185 2.63533 18.8706 2.58418Z" fill="#F9FAFA"/><path d="M1.70605 5.97314C2.17701 5.97318 2.55845 6.35475 2.55859 6.82568V8.53174C2.55859 9.0028 2.1771 9.38521 1.70605 9.38525H0.852539C0.381671 9.385 0 9.00267 0 8.53174V6.82568C0.00014854 6.35488 0.381763 5.9734 0.852539 5.97314H1.70605ZM5.68652 4.26709C6.15748 4.26709 6.53886 4.64872 6.53906 5.11963V8.53174C6.53906 9.00282 6.15761 9.38525 5.68652 9.38525H4.83398C4.3629 9.38525 3.98047 9.00282 3.98047 8.53174V5.11963C3.98067 4.64872 4.36303 4.26709 4.83398 4.26709H5.68652ZM9.66699 2.27686C10.1379 2.27686 10.5203 2.65849 10.5205 3.12939V8.53174C10.5205 9.00282 10.1381 9.38525 9.66699 9.38525H8.81445C8.34337 9.38525 7.96094 9.00282 7.96094 8.53174V3.12939C7.96115 2.65849 8.3435 2.27686 8.81445 2.27686H9.66699ZM13.6475 0.286621C14.1184 0.286621 14.5008 0.668267 14.501 1.13916V8.53174C14.501 9.00282 14.1185 9.38525 13.6475 9.38525H12.7949C12.3238 9.38525 11.9414 9.00282 11.9414 8.53174V1.13916C11.9416 0.668267 12.324 0.286621 12.7949 0.286621H13.6475Z" fill="#F9FAFA"/></svg></div><iframe class="live" id="fM" title="Prototype, mobile" width="375" height="812"></iframe><div class="empty" hidden></div></div></div></div>
+    </div>
+
+    <!-- 03 Benchmarks -->
+    <div class="bench" id="bench"></div>
+
+    <p class="note" id="note"></p>
+    <div class="under">
+      <div class="l">
+        <div class="seg" id="dev" role="group" aria-label="Device">
+          <button type="button" data-d="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button>
+          <button type="button" data-d="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobile</button>
+        </div>
+      </div>
+      <div class="ba" id="ba">
+        <button type="button" data-s="before"><small>01</small>Production</button>
+        <button type="button" data-s="after"><small>02</small>Proposed</button>
+        <button type="button" data-s="bench"><small>03</small>Benchmarks</button>
+      </div>
+      <div class="r" id="ur">
+        <a class="openp" id="openp" target="_blank" rel="noopener">Open prototype<span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 
   <img id="logo" src="img/logo.svg" alt="DAZN">
-  <div class="deck-name" title="Keys: ← → hypothesis · Space production / proposed · D / M device · A auto play">Schedule hypotheses</div>
-  <div class="seg auto" id="auto" role="group" aria-label="Mode (A)">
-    <button type="button" data-a="off" title="Prototype — click it yourself (A)"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4.6 4.6l15.2 6.1-6.7 2.4-2.4 6.7z"/></svg>Prototype</button>
-    <button type="button" data-a="on" title="Demo — shows how it works (A)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Demo</button>
-  </div>
 </div>
 
 <script>
-/* ---------------------------------------------------------------
-   Content. Texts follow the Figma frame «Hypothesis» (Schedule 3.0).
-   before: production screenshots (dazn.com, 2 Dec 2026 unless noted).
-     hl: highlight boxes in % of the image [x, y, w, h].
-   after: the live prototype. q = URL query, hl = CSS selectors
-     ([selector, how many]), prep = what to open first.
-   --------------------------------------------------------------- */
+/* Draft of the new shell (Nik, 10 Dec 2026). Content and the demo engine are copied from index.html as they are;
+   only the shell around them is new. Not published: local only. */
 /* demo = a ghost touch that shows how to use the screen, per device; it loops while Auto play is on.
    ['tap', sel, n] presses the n-th visible match for real · ['point', sel, n] hovers over it, no press
    ['swipe', px] drags the page · ['top'] scrolls back · ['wait', ms] · ['clean'] no reload needed */
 const NEXT_M = '.msheet-o[aria-selected="true"] + .msheet-o';            /* next option in the mobile sheet */
 const PREV_M = '.msheet-o:has(+ .msheet-o[aria-selected="true"])';     /* previous option in the mobile sheet */
-/* desktop jump list: matchweeks / weeks in a menu (PL, NFL), days in a calendar (NBA, NHL).
-   The prototype holds 5 weeks / days around today, so the demo steps forward once and then back: it never runs off the data */
-const JUMP_PREV = '.sc-rmenu .sc-ropt:has(+ .sc-ropt[aria-selected="true"]), .sc-cal .sc-cday[data-i]:has(+ .sc-cday.is-sel)';
-/* SD6 Lane (stand 9bb5f2c) is the default for PL / NFL: its arrows scroll the lane and keep the matchweek.
-   The nav (PL, NFL) and result (PL) slides stay on the centred strip with nav=strip until Nik confirms the lane */
-const NAV_DEMO = {   /* next unit with the arrow, back with a chip on the strip, then the full list behind the calendar button */
-  d:[ ['tap','.sc-next'], ['wait',1100], ['tap','.sc-ptab:has(+ .sc-ptab.is-sel)'], ['wait',1100], ['tap','.sc-jump'], ['wait',900], ['tap',JUMP_PREV], ['wait',1600] ],
-  m:[ ['tap','.sc-wtab'], ['wait',1100], ['tap',NEXT_M], ['wait',1600] ] };
+/* One league, one navigation (Nik, 10 Dec 2026; the stand's default since SD6): leagues with rounds — Premier League, NFL —
+   use the round switcher "‹ Matchweek 12 ˅ ›"; NBA and NHL use the strip of days. No slide pins another navigation with nav=….
+   So the desktop has two demos, one per control; on mobile both open the same sheet from the name of the unit. */
+const NAV_M = [ ['tap','.sc-wtab'], ['wait',1100], ['tap',NEXT_M], ['wait',1600] ];
+/* the round before today's one in the list of rounds: a round of results (the NFL data holds two weeks each side of today) */
+const ROUND_BEFORE = '.sc-rmenu .sc-ropt:has(+ .sc-ropt[data-cur])';
+const ROUND_DEMO = {   /* PL, NFL: the next round with the arrow, the list of rounds from the name, another round from the list, back with Today */
+  d:[ ['tap','.sc-next'], ['wait',1100], ['tap','.sc-wtab'], ['wait',900], ['tap',ROUND_BEFORE], ['wait',1400], ['tap','.sc-today'], ['wait',1600] ],
+  m:NAV_M };
+/* the day before the selected one in the calendar behind the calendar button. The prototype holds 7 days around today,
+   so the demo steps forward once and then back: it never runs off the data */
+const DAY_BEFORE = '.sc-cal .sc-cday[data-i]:has(+ .sc-cday.is-sel)';
+const DAY_DEMO = {     /* NBA, NHL: the next day with the arrow, back with a chip on the strip, then the calendar behind the calendar button */
+  d:[ ['tap','.sc-next'], ['wait',1100], ['tap','.sc-ptab:has(+ .sc-ptab.is-sel)'], ['wait',1100], ['tap','.sc-jump'], ['wait',900], ['tap',DAY_BEFORE], ['wait',1600] ],
+  m:NAV_M };
 /* the prototype has data for 2026/27 only: open the list, point at last season, keep the current one */
 const SEASON_DEMO = {
   d:[ ['tap','.sc-season'], ['wait',700], ['point','.sc-season-wrap .sc-opt[aria-selected="true"] + .sc-opt'], ['tap','.sc-season-wrap .sc-opt[aria-selected="true"]'], ['wait',1400], ['clean'] ],
@@ -287,6 +342,25 @@ const WEEKEND_DEMO = {   /* the session type leads each title: FP3, Qualifying, 
   d:[ ['point','.f1c .f1c-t',0,'|'], ['swipe',650], ['point','.f1c .f1c-t',3,'|'], ['swipe',890], ['point','.f1c .f1c-t',7,'|'], ['wait',600], ['back'] ],
   m:[ ['point','.f1t .f1t-t',0], ['point','.f1t .f1t-t',3], ['swipe',420], ['point','.f1t .f1t-t',7], ['wait',600], ['back'] ] };
 
+/* ---------- opening state (v3) ----------
+   Every topic opens on a screen that shows its claim. A proposed view can name that state in `open`: silent steps, played
+   when its page arrives and before it is shown. One list for both devices, or { d, m }:
+   ['click', sel, n] presses the n-th match (a visible one first) · ['show', sel, n, pad] scrolls it to `pad` px under the stuck header.
+   It runs in Prototype mode only: Demo mode starts from the page as it loads, which is what every demo script expects
+   (the frame reloads when the mode changes). `openInDemo` runs it before the demo too. */
+const NAV_OPEN = {     /* the navigation row right under the page's tabs, the schedule below it (where the nav demo starts, too) */
+  d:[ ['show','.sc-week',0,26] ], m:[ ['show','.sc-week',0,0] ] };
+const ROWS_OPEN = {    /* the top of the current matchweek: a finished row, two live rows (DAZN, a partner) and upcoming rows on one screen */
+  d:[ ['show','.sc-day',0,0] ], m:[ ['show','.sc-week',0,0] ] };
+const RESULT_OPEN = {  /* the matchweek before: every row is a result. On mobile the arrow is not drawn, but it is in the page */
+  d:[ ['click','.sc-comp[data-comp="pl"] .sc-prev'], ['show','.sc-week',0,16] ],
+  m:[ ['click','.sc-comp[data-comp="pl"] .sc-prev'], ['show','.sc-week',0,0] ] };
+const GP_OPEN = {      /* desktop: the list of Grand Prix is open — it covers only the photos, the cards stay readable. On mobile the list is a
+                          full-screen sheet, so the phone opens on the closed filter (no `m`: it starts where the demo would) */
+  d:[ ['show','.f1-nav',0,24], ['click','.f1-gp'] ] };
+const WEEKEND_OPEN = { /* three kinds of card together: a show, a session, a press conference (Qualifying Build-Up, Qualifying, Post-Qualifying) */
+  d:[ ['show','.f1c',2,16] ], m:[ ['show','.f1t',2,12] ] };
+
 const GROUPS = [
  { id:'tvt', name:'Team vs team', sections:[
   { name:'Navigation', topics:[
@@ -299,7 +373,10 @@ const GROUPS = [
       { label:'NFL', src:'dazn.com · NFL Game Pass', frames:[      /* two tabs, two kinds of schedule: they take turns */
           { tab:'Schedule', d:'img/d-nfls-02.jpg', m:'img/m-nfls-02.jpg', hl:{ d:[[12.2,11,17.6,3.8],[4.5,17.8,75.1,23]], m:[[33,8.3,64,4.8],[4,19,92,45]] } },
           { tab:'Games', d:'img/d-nflg-01.jpg', m:'img/m-nflg-02.jpg', hl:{ d:[[12.3,48.3,17.4,4],[4.5,56,91,30]], m:[[0.5,8.3,64,4.8],[3,17,94,78]] } } ] },
-      { label:'NHL', src:'dazn.com · NHL.TV', d:'img/d-nhl-01.jpg', m:'img/m-nhl-01.jpg', hl:{ d:[[4.4,56.5,91.2,30]], m:[[4,77,92,23]] } } ],
+      { label:'NHL', src:'dazn.com · NHL.TV', d:'img/d-nhl-01.jpg', m:'img/m-nhl-01.jpg', hl:{ d:[[4.4,56.5,91.2,30]], m:[[4,77,92,23]] } },
+      /* no capture of their own yet: Production is an empty window (Nik, 11 Dec) — never another competition's page */
+      { label:'Champions League', src:'dazn.com · UEFA Champions League', blank:true },
+      { label:'EuroLeague', src:'dazn.com · EuroLeague', blank:true } ],
      /* one choice compares the same sport on both sides: [label, production #, proposed #]; NBA has no production page, so basketball (BCL) stands in */
      vars:[['Premier League',0,0,{ bench:[{ d:'bm/s11/t1-pl-1-premierleague.jpg', m:'bm/s11/t1-pl-1-premierleague-m.jpg', cap:'premierleague.com — Matchweek 15 with arrows and its dates' },
             { d:'bm/s11/t1-pl-2-fotmob.jpg', m:'bm/s11/t1-pl-2-fotmob-m.jpg', cap:'FotMob — by round: Round 15 with arrows' },
@@ -320,12 +397,22 @@ const GROUPS = [
             { d:'bm/s11/t1-nhl-2-espn.jpg', m:'bm/s11/t1-nhl-2-espn-m.jpg', cap:'ESPN — a strip of days and a calendar' },
             { d:'bm/s11/t1-nhl-3-cbs.jpg', m:'bm/s11/t1-nhl-3-cbs-m.jpg', cap:'CBS Sports — Dec 7, Dec 8, Today' }],
                         today:'NHL.TV has no schedule at all: one rail of full replays and no upcoming games.',
-                        hyp:'Day, the same as the NBA: every game of the day with its time, score and Watch.' }]],
+                        hyp:'Day, the same as the NBA: every game of the day with its time, score and Watch.' }],
+           ['Champions League',4,4,{ today:'Matches are grouped by month: a bar of months, and each month mixes several matchdays.',
+                        hyp:'Stage, the unit of the Champions League: Matchday 1–8 of the league phase, then Play-offs to the Final, one stage at a time.' }],
+           ['EuroLeague',5,5,{ today:'Basketball (Champions League shown) uses yet another date picker: a strip of days plus a separate month switcher, two controls for one date.',
+                        hyp:'Round, the unit of the EuroLeague: the schedule moves one round at a time; Play-In, Playoffs and the Final Four follow the regular season.' }],
+           ['FIBA Champions League',1,6,{ today:'A strip of days plus a separate month switcher: two controls for one date.',
+                        hyp:'Game day, the unit of the Champions League: only the days with games, one tap away.' }]],
      after:[
-      { label:'Premier League', q:'nav=strip', hl:['.sc-week'], demo:NAV_DEMO },
-      { label:'NFL', q:'comp=nfl&nav=strip', hl:['.sc-week'], demo:NAV_DEMO },
-      { label:'NBA', q:'comp=nba', hl:['.sc-week'], demo:NAV_DEMO },
-      { label:'NHL', q:'comp=nhl', hl:['.sc-week'], demo:NAV_DEMO } ] },
+      { label:'Premier League', q:'', hl:['.sc-week'], demo:ROUND_DEMO },
+      { label:'NFL', q:'comp=nfl', hl:['.sc-week'], demo:ROUND_DEMO },
+      { label:'NBA', q:'comp=nba', hl:['.sc-week'], demo:DAY_DEMO },
+      { label:'NHL', q:'comp=nhl', hl:['.sc-week'], demo:DAY_DEMO },
+      /* Nik, 11 Dec: the new leagues of the stand (Figma section 11615:98583) */
+      { label:'Champions League', q:'comp=ucl', hl:['.sc-week'], demo:ROUND_DEMO },
+      { label:'EuroLeague', q:'comp=el', hl:['.sc-week'], demo:ROUND_DEMO },
+      { label:'FIBA Champions League', q:'comp=fiba', hl:['.sc-week'], demo:DAY_DEMO } ] },
    { id:'knockout', t:'Knockouts inside Fixtures',
      hyp:'No separate tabs for the regular season and the knockout phase. Knockouts become another view inside the Fixtures tab once they start.',
      before:[], after:[],
@@ -370,7 +457,7 @@ const GROUPS = [
      today:'The reminder is on the far left and Watch is a thumbnail on the far right. The thumbnail repeats both crests and club colours, and cuts team names on mobile.',
      before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
                 hl:{ d:[[4.6,30,4.6,70],[86.4,30,9,70]], m:[[7.5,34.5,14,45],[36.5,39.5,22,28],[63.5,34.5,29.5,45]] } } ],
-     after:[ { label:'Premier League', q:'', hl:[['.sc-card .sc-col-r',6],['.mt .mt-watch',6]], demo:ACTIONS_DEMO } ] },
+     after:[ { label:'Premier League', q:'', open:ROWS_OPEN, hl:[['.sc-card .sc-col-r',6],['.mt .mt-watch',6]], demo:ACTIONS_DEMO } ] },
    { id:'states', t:'The row follows the match',
      hyp:'The row shows what you can do right now: Upcoming – time and reminder, Live – live status, score and Watch, FT – final score and Watch Replay, not on DAZN – where to watch it.',
      bench:[{ d:'bm/s11/t5-1-uefa.jpg', m:'bm/s11/t5-1-uefa-m.jpg', cap:'UEFA — a played matchday: the final score and a replay in the row' },
@@ -380,7 +467,7 @@ const GROUPS = [
      today:'The row looks the same before, during and after the match. A row without rights has no action and no explanation.',
      before:[ { label:'Champions League', src:'dazn.com · UEFA Champions League', d:'img/d-ucl-02.jpg', m:'img/m-ucl-02.jpg',
                 hl:{ d:[[4.5,66.8,91,7]], m:[[4,82,92,10.8]] } } ],
-     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft','.sc-card.is-live:has(.sc-partner)','.sc-card.is-live:not(:has(.sc-partner))','.mt.is-ft','.mt.is-live:has(.is-partner)','.mt.is-live:not(:has(.is-partner))'], demo:STATES_DEMO } ] },
+     after:[ { label:'Premier League', q:'', hl:['.sc-card.is-ft','.sc-card.is-live:has(.sc-partner)','.sc-card.is-live:not(:has(.sc-partner))',['.sc-card.is-time',0],'.mt.is-ft','.mt.is-live:has(.is-partner)','.mt.is-live:not(:has(.is-partner))',['.mt.is-time',0]], demo:STATES_DEMO, open:ROWS_OPEN } ] },
    { id:'result', t:'The result at a glance',
      hyp:'The result reads at a glance: the loser’s score is greyed.',
      bench:[{ d:'bm/s11/t6-1-fox.jpg', m:'bm/s11/t6-1-fox-m.jpg', cap:'FOX Sports — the winner in bold, the loser in grey' },
@@ -388,7 +475,7 @@ const GROUPS = [
             { d:'bm/s11/t6-3-espn.jpg', m:'bm/s11/t6-3-espn-m.jpg', cap:'ESPN — an arrow at the winner’s score' }],
      today:'Both scores look the same.',
      before:[ { label:'Premier League', src:'dazn.com · Premier League', d:'img/d-pl-01.jpg', m:'img/m-pl-01.jpg', hl:{ d:[[43.5,73,13,5.5]], m:[[83,80.5,9,9]] } } ],
-     after:[ { label:'Premier League', q:'nav=strip', hl:['.sc-card.is-ft .sc-score','.mt.is-ft .mt-teams'], demo:RESULT_DEMO } ] } ] } ] },
+     after:[ { label:'Premier League', q:'', open:RESULT_OPEN, hl:['.sc-card.is-ft .sc-score','.mt.is-ft .mt-teams'], demo:RESULT_DEMO } ] } ] } ] },
 
  { id:'evt', name:'Event based', sections:[
   { name:'Navigation', topics:[
@@ -408,7 +495,7 @@ const GROUPS = [
             { d:'bm/s11/e2-2-motorsport.jpg', m:'bm/s11/e2-2-motorsport-m.jpg', cap:'Motorsport.com — a season filter and an event-type filter' },
             { d:'bm/s11/e2-3-skysports.jpg', m:'bm/s11/e2-3-skysports-m.jpg', cap:'Sky Sports — results grouped by Grand Prix' }],
      before:[ { label:'F1', src:'dazn.com (ES) · F1 · 26 Nov 2026', d:'img/d-f1-sched.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[4.5,32.8,75,28]] } } ],
-     after:[ { label:'F1', q:'comp=f1', hl:['.f1-gp-wrap','.sc-comp[data-comp="f1"] .sc-week'], demo:GP_DEMO } ] } ] },
+     after:[ { label:'F1', q:'comp=f1', open:GP_OPEN, hl:['.f1-gp-wrap','.sc-comp[data-comp="f1"] .sc-week'], demo:GP_DEMO } ] } ] },
   { name:'Event card', topics:[
    { id:'session', t:'The card follows the session',
      hyp:'The card follows the session: reminder before, Watch and a live highlight during, Watch Replay after.',
@@ -417,7 +504,7 @@ const GROUPS = [
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[6.2,22,13.5,5.5],[6.2,51.8,13.5,5.5],[6.2,81.6,13.5,5.5]] } } ],
      after:[ { label:'Upcoming', q:'comp=f1', hl:['.f1c.is-live',['.f1c.is-time',1],'.f1t.is-live',['.f1t.is-time',1]], demo:SESSION_UP_DEMO },
-             { label:'Previous', q:'comp=f1', hl:[['.f1c',2],['.f1t',2]], demo:SESSION_PREV_DEMO } ],
+             { label:'Previous', q:'comp=f1', open:[['click','.f1-tab[data-f="prev"]']], openInDemo:true, hl:[['.f1c',2],['.f1t',2]], demo:SESSION_PREV_DEMO } ],
      vars:[['Upcoming',0,0],['Previous',0,1]] },
    { id:'weekend', t:'The whole event on one screen',
      hyp:'All sessions of an event fit on one screen: compact cards with the session type as a label (Race, Qualifying, Show).',
@@ -426,34 +513,73 @@ const GROUPS = [
      bench:[{ d:'bm/f1-cards.jpg', m:'bm/f1-cards-m.jpg', cap:'formula1.com — a whole race weekend as one card with its dates' }],
      before:[
       { label:'F1', src:'dazn.com (ES) · F1 · 27 Nov 2026', d:'img/d-f1-cards.jpg', m:'img/m-f1-sched.jpg', hl:{ d:[[11.6,7,30.5,7.5],[11.6,36.8,30.5,7.5],[11.6,66.6,30.5,7.5]] } } ],
-     after:[ { label:'F1', q:'comp=f1', hl:[['.f1c .f1c-t',8],['.f1t .f1t-t',8]], demo:WEEKEND_DEMO } ] } ] } ] },
+     after:[ { label:'F1', q:'comp=f1', open:WEEKEND_OPEN, hl:[['.f1c .f1c-t',8],['.f1t .f1t-t',8]], demo:WEEKEND_DEMO } ] } ] } ] },
 ];
+
+const CHEV_D = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pad = n => String(n).padStart(2,'0');
-const store = (k,v) => { try{ localStorage.setItem(k,v) }catch(e){} };
-const load = k => { try{ return localStorage.getItem(k) }catch(e){ return null } };
+const store = (k,v) => { try{ localStorage.setItem('sdsh-' + k, v) }catch(e){} };
+const load = k => { try{ return localStorage.getItem('sdsh-' + k) }catch(e){ return null } };
 const STAND = location.pathname.includes('/sports-data/') ? '../index.html' : '../../stand/standings-scroll.html';
 const ALL = []; GROUPS.forEach((g,gi) => g.sections.forEach(s => s.topics.forEach(t => { t.g = gi; ALL.push(t); })));
+const byId = id => ALL.findIndex(t => t.id === id);
 
 const stage = $('#stage');
-let cur = 0, side = 'after', dev = 'd', vi = 0, scale = 1;
+let cur = 0, side = 'after', dev = 'd', scale = 1;
+let ddOpen = false;                                        /* is the league list open */
 
-/* ---------- left column ---------- */
-$('#groups').innerHTML = GROUPS.map((g,i) => `<button type="button" class="grp" data-g="${i}"><span>${esc(g.name)}</span></button>`).join('');
-const RST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
-function renderSide(){
-  const g = GROUPS[ALL[cur].g];
-  let n = 0;
-  $('#side').innerHTML = g.sections.map(s => `<div><div class="k">${esc(s.name)}</div><div class="topics">${
-    s.topics.map(t => { n++; const i = ALL.indexOf(t);
-      const card = `<button type="button" class="tp${i===cur?' on':''}" data-i="${i}"><div class="n">${pad(n)}</div><div class="t"><b>${esc(t.t)}</b></div></button>`;
-      /* the active topic gets a restart button and the Controls panel under it */
-      return i !== cur ? card : `<div class="tpw">${card}${t.after.some(v => v.demo) ? `<button type="button" class="rst" title="Play from the start" aria-label="Play from the start">${RST}</button>` : ''}</div><div class="ctrls" id="ctrls"></div>`; }).join('')
-  }</div></div>`).join('');
-  document.querySelectorAll('.grp').forEach(b => b.classList.toggle('on', +b.dataset.g === ALL[cur].g));
+/* ---------- structure (Nik, 11 Dec 2026): the league sits on top of the topics ----------
+   The card at the foot of the panel picks the league; the same topics then show that league.
+   Team vs team and Event based are no longer two groups: F1 is one more league, its topics fold into the same three.
+   The three row topics (states, actions, result) are one topic with three steps. Hypothesis sentences are untouched. */
+/* v5 (Nik, 11 Dec): two topics and no steps — the states of the row are shown by hand in the prototype.
+   The list of leagues is grouped by type (Team vs team, Event based); the team page sits under its league. */
+/* the list is grouped by the unit the schedule moves by (Nik, 11 Dec): rounds (matchweek, week, stage, round) or days */
+const LEAGUES = [
+  { k:'pl',   name:'Premier League',        group:'Team vs team', unit:'By round', q:'' },
+  { k:'mci',  name:'Manchester City',       group:'Team vs team', unit:'By round', q:'team=manchester-city', sub:true },
+  { k:'nfl',  name:'NFL',                   group:'Team vs team', unit:'By round', q:'comp=nfl' },
+  { k:'ucl',  name:'UEFA Champions League', group:'Team vs team', unit:'By round', q:'comp=ucl' },
+  { k:'el',   name:'EuroLeague',            group:'Team vs team', unit:'By round', q:'comp=el' },
+  { k:'nba',  name:'NBA',                   group:'Team vs team', unit:'By day',   q:'comp=nba' },
+  { k:'nhl',  name:'NHL',                   group:'Team vs team', unit:'By day',   q:'comp=nhl' },
+  { k:'fiba', name:'FIBA Champions League', group:'Team vs team', unit:'By day',   q:'comp=fiba' },
+  { k:'f1',   name:'F1',                    group:'Event based',  q:'comp=f1' } ];
+const TOPICS = [
+  { k:'nav', t:'Navigation' },
+  { k:'row', t:'Fixture component', f1:'Event card' } ];
+const NOCAP = 'No production capture for this league yet.';
+/* one step = one screen: { id: topic of the data, vi: its variant, label: chip, mine: a prototype view of another league } */
+function stepsOf(l, k){
+  if (l === 'pl')  return ({ nav:[{ id:'nav', vi:0 }],     row:[{ id:'states' }] })[k] || null;
+  if (l === 'f1')  return ({ nav:[{ id:'prev' }],          row:[{ id:'session', vi:0 }] })[k] || null;
+  if (l === 'mci') return ({ nav:[{ id:'filters', vi:1 }],  /* the team's whole season: production team page, Team hypothesis */
+                             row:[{ id:'states', mine:{ label:'Manchester City', q:'team=manchester-city', hl:['.sc-card.is-ft','.sc-card.is-live','.mt.is-ft','.mt.is-live'], demo:ACTIONS_DEMO,
+                                   open:{ d:[['show','.tm-tabs',0,16]], m:[['show','.tm-tabs',0,8]] } } }] })[k] || null;   /* straight to the list: Upcoming / Previous and the rows */
+  /* NFL, NBA, NHL: navigation has its own production capture; the row shows the prototype of that league only */
+  const L = LEAGUES.find(x => x.k === l);
+  return ({
+    nav: [{ id:'nav', vi:{ nfl:1, nba:2, nhl:3, ucl:4, el:5, fiba:6 }[l] }],
+    row: [{ id:'states', mine:{ label:L.name, q:L.q, hl:['.sc-card.is-ft','.sc-card.is-live','.mt.is-ft','.mt.is-live'], demo:ACTIONS_DEMO, open:ROWS_OPEN } }] })[k] || null;
+}
+const topicsOf = l => TOPICS.filter(T => stepsOf(l, T.k)).map(T => T.k);
+const GRP = [...new Set(LEAGUES.map(x => x.group))];         /* Team vs team, Event based */
+const memLg = {};                                           /* the last league chosen in each group */
+const lgOf = g => memLg[g] || LEAGUES.find(x => x.group === g).k;
+const TYPE = { 'Team vs team':'Matches', 'Event based':'Events' };   /* the switch's words: the full names do not fit 176 px at 16 */
+let lgK = 'pl', tk = 'nav', st = 0, CV = null;
+const mem = {};                                            /* last step of each topic, per league */
+/* everything the stage needs for the current step */
+function resolveView(){
+  const S = stepsOf(lgK, tk)[st], t = ALL[byId(S.id)];
+  const V = t.vars && t.vars[S.vi || 0], own = (V && V[3]) || {};
+  const bi = V ? V[1] : 0, ai = V ? V[2] : 0;
+  if (S.mine) return { t, b:null, a:S.mine, hyp:t.hyp, hypM:t.hypM, today:null, todayM:null, bench:own.bench || t.bench, emptyBefore:NOCAP, emptyAfter:t.emptyAfter };
+  return { t, b:t.before[bi], a:t.after[ai], hyp:own.hyp || t.hyp, hypM:own.hypM || t.hypM, today:own.today || t.today, todayM:own.todayM || t.todayM,
+           bench:own.bench || t.bench, emptyBefore:t.emptyBefore, emptyAfter:t.emptyAfter };
 }
 
 /* ---------- before: screenshots ---------- */
@@ -467,7 +593,8 @@ function shot(el, v, d, onTab){
 }
 function shot1(el, v, d){
   el.scrollTop = 0;
-  if (!v || !v[d]) { el.innerHTML = `<div class="empty"><b>Production</b><span>${esc(ALL[cur].emptyBefore || 'No capture for this view.')}</span></div>`; return; }
+  if (v && v.blank) { el.innerHTML = ''; return; }
+  if (!v || !v[d]) { el.innerHTML = `<div class="empty"><b>Production</b><span>${esc((CV && CV.emptyBefore) || 'No capture for this view.')}</span></div>`; return; }
   const boxes = (v.hl && v.hl[d]) || [];
   el.innerHTML = `<div class="shot"><img src="${v[d]}" alt="${esc(v.src)}" draggable="false">${boxes.map(b => `<i class="hl" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></i>`).join('')}</div>`;
   const img = el.querySelector('img');
@@ -485,7 +612,8 @@ const CSS = '.dev-bar,.tm-dev{display:none!important}'
   /* the exact point of the tap: a small dot that appears at the squeeze */
   + '.dk-dot{width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.35)}'
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
-let AUTO = false;                                  /* opens in Prototype mode (Nik, 7 Dec 2026); Demo — by the switch or ↻ */
+let AUTO = false;
+let PLAYS = 0;                                     /* no demo playback (Nik, 11 Dec, final): the prototype opens on its opening state and is the presenter's */                                  /* opens in Prototype mode (Nik, 7 Dec 2026); Demo — by the switch or ↻ */
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* a demo run can be paused (Auto play off) and resumed where it stopped */
 const hold = run => new Promise(r => { const f = () => (run.stop || !run.paused) ? r() : setTimeout(f, 80); f(); });
@@ -599,7 +727,7 @@ async function runDemo(fr, steps, d){
       const da = play(dot, [{ transform:T2(.4), opacity:0, offset:0 }, { transform:T2(.4), opacity:0, offset:at - .12 }, { transform:T2(1), opacity:1, offset:at }, { transform:T2(1), opacity:1, offset:1 }], ms);
       /* click exactly at the squeeze: wait on the ring's own clock, not a timer */
       await done(r.animate([], { duration:ms * at })); if (run.stop) break;
-      el.click(); fr.dataset.dirty = '1';
+      el.click(); fr.dataset.dirty = '1'; deckFocus(fr);
       /* the page reacts under the ring: let the dot go at once and the ring release quickly, so nothing lingers on the new screen */
       da.cancel(); play(dot, [{ transform:T2(1), opacity:1 }, { transform:T2(.6), opacity:0 }], 140);
       ra.playbackRate = 2.2;
@@ -668,7 +796,8 @@ function prescroll(fr, steps){
 async function loopDemo(fr, v, d){
   const ok = await runDemo(fr, v.demo[d], d), run = fr._demo;
   if (!ok) return;
-  await runSleep(run, 2000); await hold(run);
+  if (PLAYS > 0) PLAYS--;
+  await runSleep(run, PLAYS > 0 || AUTO ? 2000 : 900); await hold(run);
   if (run.stop || fr._demo !== run) return;
   if (!fr.dataset.dirty && Math.abs(fr.contentWindow.scrollY - run.y0) > 2) {   /* only scrolled: glide back, no reload */
     fr.contentWindow.scrollTo({ top:run.y0, behavior:'smooth' }); await sleep(700); if (run.stop) return; }
@@ -680,14 +809,15 @@ async function loopDemo(fr, v, d){
     try { fr.contentWindow.scrollTo(0, 0); } catch(e) {}
     fr.contentWindow.location.reload();
     setTimeout(() => { if (fr.style.opacity === '0') fr.style.opacity = ''; }, 2500);   /* never leave the screen faded out */
-  } else loopDemo(fr, v, d);
+  } else if (AUTO || PLAYS > 0) loopDemo(fr, v, d);
+  else decorate(fr, v, d);                        /* plays done: the opening state, then the page is the user's */
 }
 
 /* Auto play off: nothing is drawn on the prototype; it just starts where the demo would */
 function hints(fr, v, d){ const demo = v && v.demo && v.demo[d]; if (demo) prescroll(fr, demo); }
 
 /* bump when the deck needs a newer stand (e.g. the sdDemo hook): a cached old stand can't be reused */
-const STAND_V = '20261210b';
+const STAND_V = '20261211a';   /* stand 88c5b50 in the hub (11 Dec): new leagues, nav to Figma */
 const BM_V = '20261209b';   /* benchmark screenshots: bump when img/bm changes */
 function frameUrl(v){ return STAND + '?embed&v=' + STAND_V + (v.q ? '&' + v.q : ''); }
 function openUrl(v){ return STAND + (v.q ? '?' + v.q : ''); }
@@ -698,13 +828,70 @@ function decorate(fr, v, d){
   try { fr.contentWindow.history.scrollRestoration = 'manual'; } catch(e) {}   /* every loop starts from the same place */
   if (!doc.getElementById('dk-css')) { const s = doc.createElement('style'); s.id = 'dk-css'; s.textContent = CSS; doc.head.appendChild(s);
     /* a real click in the prototype hands it over to the viewer: Auto play goes off */
-    doc.addEventListener('pointerdown', () => { fr.dataset.dirty = '1'; demoStop(fr); if (AUTO) setAuto(false, true); }, true); }
+    doc.addEventListener('pointerdown', () => { fr.dataset.dirty = '1'; PLAYS = 0; demoStop(fr); if (AUTO) setAuto(false, true); }, true); }
   demoStop(fr);
-  if (v.prep) { const p = pickIn(doc, v.prep); if (p) { p.click(); fr.dataset.dirty = '1'; } }
-  const tok = fr._tok = {};
-  if (v.demo && v.demo[d] && AUTO && !RM.matches) { prescroll(fr, v.demo[d]); setTimeout(() => { if (fr._tok === tok) loopDemo(fr, v, d); }, 700); }
-  else setTimeout(() => hints(fr, v, d), v.prep ? 250 : 60);
+  const tok = fr._tok = {}, demo = !!(v.demo && v.demo[d] && (AUTO || PLAYS > 0) && !RM.matches), steps = openOf(v, d, demo);
+  const start = () => { if (demo) { prescroll(fr, v.demo[d]); setTimeout(() => { if (fr._tok === tok) loopDemo(fr, v, d); }, 700); } };
+  if (!steps) { fr.style.opacity = ''; if (demo) start(); else setTimeout(() => { hints(fr, v, d); setTimeout(() => { if (fr._tok === tok) spotTopic(fr, v, d); }, 120); }, 60); return; }
+  /* a page that has just loaded is kept dark until its opening state is in place (see live); on a page that is already
+     on the screen the state changes in place, like a click */
+  openAt(fr, steps, tok).then(placed => { if (fr._tok !== tok) return; fr.style.opacity = '';
+    if (demo) start(); else { if (!placed) hints(fr, v, d); setTimeout(() => { if (fr._tok === tok) spotTopic(fr, v, d); }, 120); } });   /* no scroll of its own: it starts where the demo would */
 }
+/* v5 (Nik, 11 Dec): on entering a topic the prototype shows what to look at: its subject (the view's `hl`: the navigation row,
+   or the match rows) stays lit while the rest dims for ~2.5 s. A click on the current topic shows it again. */
+function spotTopic(fr, v, d){
+  let doc, win; try { doc = fr.contentDocument; win = fr.contentWindow; } catch(e) { return; }
+  if (!doc || !doc.body || !v) return;
+  doc.querySelectorAll('.dk-intro').forEach(e => e.remove());
+  const H = win.innerHeight, top0 = stickyBottom(doc, win);
+  const inView = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > top0 + 8 && r.top < H - 8; };
+  let els = [];
+  /* Fixture component / Event card: one match only (Nik, 11 Dec) — the live one on DAZN, else live, else finished, else the first */
+  const ONE = ['.sc-card.is-live:not(:has(.sc-partner))', '.sc-card.is-live', '.sc-card.is-ft', '.sc-card',
+               '.mt.is-live:not(:has(.is-partner))', '.mt.is-live', '.mt.is-ft', '.mt', '.f1c.is-live', '.f1c', '.f1t.is-live', '.f1t'];
+  if (tk === 'row') { for (const sel of ONE) { let e = null; try { e = [...doc.querySelectorAll(sel)].filter(isVis).find(inView); } catch(x) {} if (e) { els = [e]; break; } } }
+  if (!els.length) (v.hl || []).forEach(h => { const [sel, n] = Array.isArray(h) ? h : [h, null]; let L = [];
+    try { L = [...doc.querySelectorAll(sel)].filter(isVis); } catch(e) {}
+    if (n != null) L = L[n] ? [L[n]] : [];
+    els.push(...L.filter(inView)); });
+  if (!els.length) { try { els = [...doc.querySelectorAll('.sc-card,.mt,.f1c,.f1t')].filter(inView).slice(0, 3); } catch(e) {} }   /* a page without its lit rows (e.g. a team's Upcoming tab): the first rows */
+  if (!els.length) return;
+  const one = els.length === 1, R = els.map(e => e.getBoundingClientRect()), P = one ? 4 : 8;
+  const x0 = Math.max(4, Math.min(...R.map(r => r.left)) - P), y0 = Math.max(top0 + 4, Math.min(...R.map(r => r.top)) - P);
+  const x1 = Math.min(win.innerWidth - 4, Math.max(...R.map(r => r.right)) + P), y1 = Math.min(H - 4, Math.max(...R.map(r => r.bottom)) + P);
+  const sp = doc.createElement('div'); sp.className = 'dk-spot dk-intro';
+  const rad = one ? (parseFloat(getComputedStyle(els[0]).borderTopLeftRadius) || 12) + P : 18;   /* the hole follows the card's own corners */
+  Object.assign(sp.style, { left:x0 + 'px', top:y0 + 'px', width:(x1 - x0) + 'px', height:(y1 - y0) + 'px', borderRadius:rad + 'px' });
+  doc.body.appendChild(sp);
+  /* Nik, 11 Dec (final): no demo, only this — the background dims and the subject stays lit for ~2.5 s, then it fades out.
+     A click or a scroll inside the prototype ends it at once */
+  const a = RM.matches ? sp.animate([{ opacity:1 }, { opacity:1 }], { duration:2500, fill:'forwards' })
+                       : sp.animate([{ opacity:0 }, { opacity:1, offset:.1 }, { opacity:1, offset:.84 }, { opacity:0 }], { duration:2900, easing:'ease-in-out', fill:'forwards' });
+  let gone = false;
+  const off = () => { if (gone) return; gone = true; try { a.cancel(); } catch(e) {} sp.remove();
+    doc.removeEventListener('pointerdown', off, true); win.removeEventListener('wheel', off); win.removeEventListener('scroll', off); };
+  a.finished.then(off, () => {});
+  doc.addEventListener('pointerdown', off, true); win.addEventListener('wheel', off, { passive:true });
+  setTimeout(() => { if (!gone) win.addEventListener('scroll', off, { passive:true }); }, 200);
+}
+/* the opening steps of a view on this device, if they run in this mode */
+function openOf(v, d, demo){ const o = v && v.open; if (!o || (demo && !v.openInDemo)) return null; return Array.isArray(o) ? o : (o[d] || null); }
+/* plays them without a trace; resolves true if one of them placed the scroll */
+async function openAt(fr, steps, tok){
+  const doc = fr.contentDocument, win = fr.contentWindow; let placed = false;
+  for (const [kind, sel, n, pad] of steps) {
+    if (fr._tok !== tok) break;
+    let el = pickIn(doc, sel, n); if (!el) { try { el = doc.querySelectorAll(sel)[n || 0]; } catch(e) {} } if (!el) continue;
+    if (kind === 'click') { el.click(); fr.dataset.dirty = '1'; await sleep(320); }      /* the page redraws; measure after it has settled */
+    else if (kind === 'show') { win.scrollTo(0, Math.max(0, Math.round(win.scrollY + el.getBoundingClientRect().top - stickyBottom(doc, win) - (pad || 0)))); placed = true; }
+  }
+  deckFocus(fr);
+  return placed;
+}
+/* a list that opens in the prototype takes the keyboard focus into its frame. When the deck pressed it (an opening step,
+   a demo tap), the focus comes back, so the deck's own keys (arrows, Space, A, D, M) keep working */
+function deckFocus(fr){ if (document.activeElement === fr) { fr.blur(); window.focus(); } }
 function onFrameLoad(){ const fr = this; fr._loading = false; setTimeout(() => decorate(fr, fr._v, fr._d), 350); }
 function live(fr, wrap, v, d){
   const empty = wrap.querySelector('.empty');
@@ -712,37 +899,22 @@ function live(fr, wrap, v, d){
   fr.hidden = false; empty.hidden = true;
   const url = frameUrl(v);
   fr._v = v; fr._d = d;                            /* what the frame should show now: read again when it finishes loading */
-  /* reload when the page differs, or when it was changed by a click or a prep step */
+  /* reload when the page differs, or when it was changed by a click or an opening step */
   if (fr.dataset.url !== url || fr.dataset.dirty) {
     fr.dataset.url = url; delete fr.dataset.dirty;
     fr._loading = true; fr.onload = onFrameLoad;
-    if (AUTO && !RM.matches && v.demo && v.demo[d]) { fr.style.opacity = 0;   /* show it only once it sits at its start position */
+    const demo = !!((AUTO || PLAYS > 0) && !RM.matches && v.demo && v.demo[d]);
+    if (demo || openOf(v, d, demo)) { fr.style.opacity = 0;   /* show it only once it sits at its start position / in its opening state */
       setTimeout(() => { if (fr.style.opacity === '0') fr.style.opacity = ''; }, 3000); }   /* never stay dark if the page fails to load */
     fr.src = url;
   } else if (!fr._loading) { try { fr.contentWindow.scrollTo(0, 0); } catch(e) {} decorate(fr, v, d); }
 }
 function fitFrames(){
   /* desktop prototype: 1440 wide, as tall as the window shows */
-  const fd = $('#fD'), w = $('#dAfter').clientWidth || 1248, k = w / 1440;
-  fd.style.transform = `scale(${k})`; fd.style.height = (($('#dAfter').clientHeight || 640) / k) + 'px';
+  const fd = $('#fD'), w = $('#dAfter').clientWidth || 1440, k = w / 1440;
+  fd.style.transform = `scale(${k})`; fd.style.height = (($('#dAfter').clientHeight || 796) / k) + 'px';
   const fm = $('#fM'), wm = $('#mAfter').clientWidth || 300;
   fm.style.transform = `scale(${wm / 375})`; fm.style.height = ((($('#mAfter').clientHeight || 651) - 35.2) / (wm / 375)) + 'px';   /* below the 35.2 px status bar */
-}
-
-/* ---------- headers with chips ---------- */
-/* mobile captions over the phones: «01 Production» and «02 Proposed» */
-/* the chosen pair: one label, a production capture and a proposed view of the same thing */
-function pair(t){ const V = t.vars || [[null, 0, 0]], [, bi, ai] = V[vi] || V[0]; return [t.before[bi], t.after[ai]]; }
-function header(kind, v){
-  return kind === 'before'
-    ? `<div class="cap">Production<em>${v ? esc(v.src.replace(/^dazn\.com(?: \(\w+\))? · /, '')) : ''}</em></div>`
-    : `<div class="cap after">Proposed${v ? `<a href="${openUrl(v)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div>`;
-}
-/* Controls under the active topic: one row of choices, each compares the same thing on both sides */
-function renderCtrls(){
-  const el = $('#ctrls'); if (!el) return;
-  const V = ALL[cur].vars;
-  el.innerHTML = V && V.length > 1 ? `<div class="ch">Controls</div><div class="chips">${V.map(([label], i) => `<button type="button" class="chip${i === vi ? ' on' : ''}" data-v="${i}">${esc(label)}</button>`).join('')}</div>` : '';
 }
 
 /* ---------- 03 Benchmarks: one big capture in the same frame as 01 / 02, arrows and dots; Auto play turns the pages ---------- */
@@ -759,8 +931,8 @@ function benchShow(){
       ? `<div class="phone"><div class="scr">${img}</div></div>${dots}`
       : `<div class="browser"><div class="bb"><i></i><i></i><i></i><span>${esc(who)}</span>${dots}</div><div class="scr">${img}</div></div>`)
     + (L.length > 1 ? `<button type="button" class="bnav prev" data-b="-1" aria-label="Previous">${CHEV('l')}</button><button type="button" class="bnav next" data-b="1" aria-label="Next">${CHEV('r')}</button>` : '');
-  $('#noteB').className = 'note hyp'; $('#noteB').hidden = false;
-  $('#noteB').innerHTML = `<b>${esc(who)}</b>${what ? ' — ' + esc(what) : ''}`;
+  $('#note').className = 'note hyp'; $('#note').hidden = false;
+  $('#note').innerHTML = `<b>${esc(who)}</b>${what ? ' — ' + esc(what) : ''}`;
 }
 function benchStart(list){
   clearInterval(benchTimer);
@@ -770,90 +942,125 @@ function benchStart(list){
   if (AUTO && !RM.matches && benchList.length > 1) benchTimer = setInterval(() => { bi++; benchShow(); }, 5000);
 }
 
+/* ---------- panel ---------- */
+function renderPanel(){
+  const L = LEAGUES.find(x => x.k === lgK); memLg[L.group] = lgK;
+  $('#pscroll').innerHTML = `<div class="seg ptype" role="group" aria-label="Type">${GRP.map(g => `<button type="button" data-g="${esc(g)}"${g === L.group ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${esc(TYPE[g])}</button>`).join('')}</div>`
+    + '<div class="items">' + topicsOf(lgK).map(k => {
+      const D = TOPICS.find(x => x.k === k), on = k === tk, title = (lgK === 'f1' && D.f1) || D.t;
+      return `<button type="button" class="it${on ? ' on' : ''}" data-g="${esc(L.group)}" data-k="${k}"${on ? ' aria-current="true"' : ''}>${esc(title)}</button>`; }).join('') + '</div>';
+  /* the league card shows the leagues of the current group only; one league (Event based: F1) = a plain card, nothing to open */
+  const inG = LEAGUES.filter(x => x.group === L.group);
+  /* Events has one league (F1): no card at all — a card that opens nothing looked broken */
+  if (inG.length === 1) ddOpen = false;
+  $('.pfoot').hidden = inG.length === 1;
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  $('#lg').innerHTML = inG.length === 1 ? ''
+    : `<div class="dd${ddOpen ? ' is-open' : ''}"><div class="dd-menu" role="listbox">${inG.map((x, i) => (x.unit && (i === 0 || inG[i - 1].unit !== x.unit) ? `<div class="dd-g">${esc(x.unit)}</div>` : '') + `<button type="button" class="dd-o${x.sub ? ' sub' : ''}${x.k === lgK ? ' on' : ''}" role="option" aria-selected="${x.k === lgK}" data-lg="${x.k}"><span>${esc(x.name)}</span>${x.k === lgK ? CHECK : ''}</button>`).join('')}</div>
+    <button type="button" class="dd-btn" aria-expanded="${ddOpen}"><span>${esc(L.name)}</span>${CHEV_D}</button></div>`;
+}
+/* the panel always stays open (Nik, 10 Dec 2026): no toggle button; Esc and choosing a topic keep it */
+function setPanel(open){ open = true; stage.classList.toggle('open', open); $('#pbtn').setAttribute('aria-expanded', String(open)); if (open) renderPanel(); }
+/* Esc also works when the focus is inside the prototype */
+[$('#fD'), $('#fM')].forEach(fr => fr.addEventListener('load', () => { try { const doc = fr.contentDocument; doc.addEventListener('keydown', e => { if (e.key === 'Escape' && ddOpen) { ddOpen = false; renderPanel(); } });
+    doc.addEventListener('pointerdown', () => { if (ddOpen) { ddOpen = false; renderPanel(); } }, true);   /* a click in the prototype also closes the league list */ } catch(e) {} }));
+
 /* ---------- render ---------- */
+const srcShort = s => s.replace(/^dazn\.com(?: \(\w+\))? · /, '');
 function render(){
-  const t = ALL[cur], [b, a] = pair(t);
+  const v = CV = resolveView(), b = v.b, a = v.a, bench = v.bench;
   clearInterval(benchTimer);
-  const Vb = t.vars && (t.vars[vi] || t.vars[0]), bench = (Vb && Vb[3] && Vb[3].bench) || t.bench;
+  /* no capture, no prototype, no benchmarks: that button is not shown (no dead controls) */
+  $('#ba [data-s="before"]').hidden = !b;
+  $('#ba [data-s="after"]').hidden = !a;
   $('#ba [data-s="bench"]').hidden = !bench;
-  if (side === 'bench' && !bench) side = 'after';
-  stage.dataset.side = side === 'bench' ? 'bench' : '';
+  let sd = side;                                   /* the side shown; the chosen one is kept for the next topic */
+  if (sd === 'before' && !b) sd = a ? 'after' : 'bench';
+  if (sd === 'after' && !a) sd = b ? 'before' : 'bench';
+  if (sd === 'bench' && !bench) sd = a ? 'after' : 'before';
+  stage.dataset.side = sd === 'bench' ? 'bench' : '';
   [$('#dBefore'), $('#mBefore')].forEach(e => clearInterval(e._alt));
   stage.dataset.dev = dev;
-  renderCtrls();
   document.querySelectorAll('#dev button').forEach(x => x.classList.toggle('on', x.dataset.d === dev));
-  document.querySelectorAll('#ba button').forEach(x => x.classList.toggle('on', dev === 'm' && x.dataset.s === 'after' ? side !== 'bench' : x.dataset.s === side));
-  if (side === 'bench') {                       /* 03: the proofs, with the hypothesis under them */
-    benchStart(bench);
-  }
-  const V = t.vars && (t.vars[vi] || t.vars[0]), own = V && V[3] || {};     /* a variant can have its own texts */
-  const note = (el, kind) => { const m = dev === 'm';    /* mobile can have its own wording where the phone layout differs */
-    const txt = kind === 'hyp' ? ((m && (own.hypM || t.hypM)) || own.hyp || t.hyp) : ((m && (own.todayM || t.todayM)) || own.today || t.today); el.className = 'note ' + kind; el.hidden = !txt;
-    el.textContent = txt || ''; };
-  if (side === 'bench') { fitFrames(); return; }   /* the prototype and captures wait off screen; #noteB carries the caption */
-  if (dev === 'd') {
-    note($('#noteD'), side === 'before' ? 'today' : 'hyp');
-    document.querySelectorAll('.view.d .pane').forEach(p => p.classList.toggle('on', p.dataset.side === side));
-    $('#url').textContent = side === 'before' ? (b ? b.src : '') : 'prototype · Sports Data';
-    $('#open').hidden = side === 'before' || !a; if (a) $('#open').href = openUrl(a);
-    if (side === 'before') shot($('#dBefore'), b, 'd', tab => { $('#url').textContent = b.src + ' · ' + tab; }); else live($('#fD'), $('#dAfter'), a, 'd');
+  document.querySelectorAll('#ba button').forEach(x => x.classList.toggle('on', x.dataset.s === sd));
+  if (a) $('#openp').href = openUrl(a);
+  $('#ur').hidden = sd !== 'after' || !a;          /* the prototype control belongs to the proposed screen only */
+  if (sd === 'bench') { benchStart(bench); fitFrames(); return; }
+  const m = dev === 'm', kind = sd === 'before' ? 'today' : 'hyp';
+  const txt = kind === 'hyp' ? ((m && v.hypM) || v.hyp) : (b && b.blank ? '' : ((m && v.todayM) || v.today));
+  const n = $('#note'); n.className = 'note ' + kind; n.hidden = !txt; n.textContent = txt || '';
+  const view = m ? '.view.m' : '.view.d';
+  document.querySelectorAll(view + ' .pane').forEach(p => p.classList.toggle('on', p.dataset.side === sd));
+  if (!m) {
+    $('#url').textContent = sd === 'before' ? (b ? b.src : '') : 'prototype · ' + LEAGUES.find(x => x.k === lgK).name;   /* the stage names the league */
+    if (sd === 'before') shot($('#dBefore'), b, 'd', tab => { $('#url').textContent = b.src + ' · ' + tab; }); else live($('#fD'), $('#dAfter'), a, 'd');
+  } else if (sd === 'before') {
+    $('#capMB').innerHTML = b ? `Production <em>${esc(srcShort(b.src))}</em>` : 'Production';
+    shot($('#mBefore'), b, 'm', tab => { $('#capMB').innerHTML = `Production <em>${esc(srcShort(b.src))} · ${esc(tab)}</em>`; });
   } else {
-    note($('#noteMB'), 'today'); note($('#noteMA'), 'hyp');
-    $('#shMB').innerHTML = header('before', b);
-    $('#shMA').innerHTML = header('after', a);
-    shot($('#mBefore'), b, 'm', tab => { const em = $('#shMB em'); if (em) em.textContent = b.src.replace(/^dazn\.com(?: \(\w+\))? · /, '') + ' · ' + tab; });
+    $('#capMA').innerHTML = `Proposed <em>${a ? esc(a.label) : ''}</em>`;
     live($('#fM'), $('#mAfter'), a, 'm');
   }
   fitFrames();
 }
-function setTopic(i){ cur = (i + ALL.length) % ALL.length; vi = 0; bi = 0; renderSide(); render(); store('sdh-topic', ALL[cur].id); history.replaceState(null, '', '#' + ALL[cur].id); }
-function setDev(d){ dev = d; store('sdh-dev', d); render(); }
-function setSide(sd){ side = sd; store('sdh-side', sd); render(); }
-/* ↻ on the active topic: play the proposed demo from the start */
+/* go to a league, a topic and a step; a topic the league does not have falls back to Navigation */
+function go(l, k, s){
+  lgK = LEAGUES.some(x => x.k === l) ? l : 'pl';
+  tk = topicsOf(lgK).includes(k) ? k : 'nav';
+  const n = stepsOf(lgK, tk).length;
+  st = Math.min(Math.max(s == null ? (mem[lgK + '/' + tk] || 0) : s, 0), n - 1);
+  mem[lgK + '/' + tk] = st;
+  cur = byId(stepsOf(lgK, tk)[st].id); bi = 0;
+  store('lg', lgK); history.replaceState(null, '', '#' + lgK + '/' + tk + (n > 1 ? '/' + (st + 1) : ''));
+  renderPanel(); render();
+}
+/* ↑ ↓ ← → walk the stops of the league; no wrap at the ends */
+/* ↑ ↓ ← → walk the four topics, group by group; no wrap at the ends */
+function step(d){ const S = GRP.flatMap(g => topicsOf(lgOf(g)).map(k => [g, k])), g0 = LEAGUES.find(x => x.k === lgK).group,
+  p = S.findIndex(([g, k]) => g === g0 && k === tk), q = Math.min(Math.max(p + d, 0), S.length - 1); if (q !== p) go(lgOf(S[q][0]), S[q][1]); }
+function setDev(d){ dev = d; store('dev', d); render(); }
+function setSide(sd){ side = sd; store('side', sd); render(); }
 function restart(){
   [$('#fD'), $('#fM')].forEach(fr => { demoStop(fr); fr.dataset.dirty = '1'; });
-  if (dev === 'd') side = 'after';
-  if (!AUTO) { AUTO = true; store('sdh-auto', 'on'); syncAuto(); }
+  side = 'after';
+  if (!AUTO) { AUTO = true; store('auto', 'on'); syncAuto(); }
   render();
 }
-/* fromFrame: the viewer clicked inside the prototype; leave the screen as it is */
-/* mode switch: Demo = AUTO on, Prototype = AUTO off */
 function syncAuto(){ document.querySelectorAll('#auto button').forEach(b => { const on = (b.dataset.a === 'on') === AUTO; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }); }
 function setAuto(on, fromFrame){
   if (on === AUTO) return;
-  AUTO = on; store('sdh-auto', on ? 'on' : 'off'); syncAuto();
+  AUTO = on; store('auto', on ? 'on' : 'off'); syncAuto();
   if (side === 'bench') { clearInterval(benchTimer); if (on && benchList.length > 1) benchTimer = setInterval(() => { bi++; benchShow(); }, 5000); }
   if (fromFrame) return;
   const frs = [$('#fD'), $('#fM')], cur = dev === 'd' ? frs[0] : frs[1];
-  if (!on) {                                       /* Prototype: stop the demo and give a clean screen to click */
-    frs.forEach(fr => { demoStop(fr); fr.dataset.dirty = '1'; });
-    render();
-    return;
-  }
-  if (resumeRun(cur)) { resumeRun(frs[0]); resumeRun(frs[1]); return; }   /* resume where it stopped */
-  frs.forEach(fr => { demoStop(fr); fr.dataset.dirty = '1'; });         /* nothing to resume: start over */
+  if (!on) { frs.forEach(fr => { demoStop(fr); fr.dataset.dirty = '1'; }); render(); return; }
+  if (resumeRun(cur)) { resumeRun(frs[0]); resumeRun(frs[1]); return; }
+  frs.forEach(fr => { demoStop(fr); fr.dataset.dirty = '1'; });
   render();
 }
 
+document.addEventListener('mousedown', e => {
+  if (!e.target.closest('#panel button, #ba button, #dev button')) return;
+  e.preventDefault();
+  const f = document.activeElement; if (f && f.tagName === 'IFRAME') f.blur();
+}, true);
 document.addEventListener('click', e => {
-  const tp = e.target.closest('.tp'); if (tp) return setTopic(+tp.dataset.i);
-  const g = e.target.closest('.grp'); if (g) return setTopic(ALL.findIndex(t => t.g === +g.dataset.g));
-  const d = e.target.closest('#dev button'); if (d) return setDev(d.dataset.d);
-  const c = e.target.closest('.chip[data-v]'); if (c) { vi = +c.dataset.v; bi = 0; return render(); }
+  if (e.target.closest('#pbtn')) return setPanel(!stage.classList.contains('open'));
+  const ty = e.target.closest('.ptype button[data-g]'); if (ty) { ddOpen = false; return go(lgOf(ty.dataset.g), tk); }   /* same topic, the other type */
+  const it = e.target.closest('.it[data-k]'); if (it) { if (it.classList.contains('on')) { if (!$('#ur').hidden) spotTopic(dev === 'd' ? $('#fD') : $('#fM'), CV.a, dev); return; }   /* the current topic: show its subject again */   /* the current topic: show its subject again, nothing resets */
+    ddOpen = false; return go(lgOf(it.dataset.g), it.dataset.k); }
+  const dd = e.target.closest('button.dd-btn'); if (dd) { ddOpen = !ddOpen; return renderPanel(); }
+  if (ddOpen && !e.target.closest('.dd-menu')) { ddOpen = false; renderPanel(); }   /* a click anywhere else closes the list */
+  const o = e.target.closest('.dd-o[data-lg]'); if (o) { ddOpen = false; return go(o.dataset.lg, tk, st); }   /* same topic and step, another league */
+  const c = e.target.closest('.si[data-k]'); if (c) { ddOpen = false; return go(lgK, c.dataset.k, +c.dataset.s); }
+  const d = e.target.closest('#dev button'); if (d) { setDev(d.dataset.d); return; }
   const bn = e.target.closest('.bnav'); if (bn) { bi += +bn.dataset.b; benchShow(); if (benchTimer) { clearInterval(benchTimer); benchTimer = setInterval(() => { bi++; benchShow(); }, 5000); } return; }
   const sb = e.target.closest('#ba button'); if (sb) return setSide(sb.dataset.s);
-  if (e.target.closest('.rst')) return restart();
+  if (e.target.closest('#rst')) return restart();
   const ab = e.target.closest('#auto button'); if (ab) return setAuto(ab.dataset.a === 'on');
 });
-addEventListener('keydown', e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (['ArrowDown','ArrowRight','PageDown'].includes(e.key)) { setTopic(cur + 1); e.preventDefault(); }
-  else if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)) { setTopic(cur - 1); e.preventDefault(); }
-  else if (e.key === 'd' || e.key === 'D') setDev('d');
-  else if (e.key === 'm' || e.key === 'M') setDev('m');
-  else if (e.key === 'a' || e.key === 'A') setAuto(!AUTO);
-  else if (e.key === ' ') { if (dev === 'd') setSide(side === 'before' ? 'after' : 'before'); e.preventDefault(); }
-});
+/* no keyboard shortcuts (Nik, 11 Dec 2026): the deck is driven by the mouse only. Esc still closes an open league list */
+addEventListener('keydown', e => { if (e.key === 'Escape' && ddOpen) { ddOpen = false; renderPanel(); } });
 
 /* drag to scroll a screenshot */
 document.addEventListener('pointerdown', e => {
@@ -864,15 +1071,21 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', mv); addEventListener('pointerup', up);
 });
 
-function fit(){ scale = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${scale})`; }
+function fit(){ scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const W = Math.max(1920, innerWidth / scale), H = Math.max(1080, innerHeight / scale);
+  stage.style.width = W + 'px'; stage.style.height = H + 'px'; stage.style.setProperty('--oy', (H - 1080) / 2 + 'px');
+  stage.style.transform = `translate(-50%,-50%) scale(${scale})`; }
 addEventListener('resize', fit); fit();
 
-dev = load('sdh-dev') === 'm' ? 'm' : 'd';
-side = load('sdh-side') === 'before' ? 'before' : 'after';
+dev = load('dev') === 'm' ? 'm' : 'd';
+side = ['before','bench'].includes(load('side')) ? load('side') : 'after';
 syncAuto();
-const want = location.hash.slice(1) || load('sdh-topic');
-const start = ALL.findIndex(t => t.id === want);
-setTopic(start >= 0 ? start : 0);
+/* #pl/row/2 · old links (#states, #session …) still open the same screen */
+const LEGACY = { nav:['pl','nav'], filters:['mci','nav'], states:['pl','row'], actions:['pl','row'], result:['pl','row'], knockout:['pl','nav'],
+                 prev:['f1','nav'], gp:['f1','nav'], session:['f1','row'], weekend:['f1','row'] };
+const h = location.hash.slice(1).split('/');
+if (LEGACY[h[0]]) go(...LEGACY[h[0]]);
+else go(h[0] || load('lg') || 'pl', h[1] || 'nav', h[2] ? h[2] - 1 : undefined);
 </script>
 </body>
 </html>
